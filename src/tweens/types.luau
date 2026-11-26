@@ -3,33 +3,42 @@
 const memory = require("../core_memory/types")
 const state = require("../core_state/types")
 
-export type EasingStyle = {
-	Out: (number) -> number,
-	In: (number) -> number,
-	InOut: (number) -> number,
-}
-
+export type EasingStyle = (number) -> number
 export type EasingStyles = {
-	linear: (number) -> number,
-
-	constant: EasingStyle,
-	exponential: EasingStyle,
-	circular: EasingStyle,
-	sine: EasingStyle,
-
-	back: EasingStyle,
-	elastic: EasingStyle,
-
-	quad: EasingStyle,
-	cubic: EasingStyle,
-	quart: EasingStyle,
-	quint: EasingStyle,
-
-	create: {
-		exponent: (exponent: number) -> EasingStyle,
-		overshoot: (amplitude: number) -> EasingStyle,
-		elastic: (period: number) -> EasingStyle,
-	},
+	linear: EasingStyle,
+	constant_out: EasingStyle,
+	constant_in: EasingStyle,
+	constant_inout: EasingStyle,
+	exponential_out: EasingStyle,
+	exponential_in: EasingStyle,
+	exponential_inout: EasingStyle,
+	circular_out: EasingStyle,
+	circular_in: EasingStyle,
+	circular_inout: EasingStyle,
+	sine_out: EasingStyle,
+	sine_in: EasingStyle,
+	sine_inout: EasingStyle,
+	bounce_out: EasingStyle,
+	bounce_in: EasingStyle,
+	bound_inout: EasingStyle,
+	back_out: EasingStyle,
+	back_in: EasingStyle,
+	back_inout: EasingStyle,
+	elastic_out: EasingStyle,
+	elastic_in: EasingStyle,
+	elastic_inout: EasingStyle,
+	quad_out: EasingStyle,
+	quad_in: EasingStyle,
+	quad_inout: EasingStyle,
+	cubic_out: EasingStyle,
+	cubic_in: EasingStyle,
+	cubic_inout: EasingStyle,
+	quart_out: EasingStyle,
+	quart_in: EasingStyle,
+	quart_inout: EasingStyle,
+	quint_out: EasingStyle,
+	quint_in: EasingStyle,
+	quint_inout: EasingStyle,
 }
 
 -- not to be confused with TweenInfo, this is TweenInfo. got that?
