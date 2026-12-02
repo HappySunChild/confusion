@@ -4,12 +4,12 @@ const composition = require("../composition/types")
 const memory = require("../core_memory/types")
 const state = require("../core_state/types")
 
+--- A function that creates a `Mover` that converges to a specified goal.
+export type Transition = (goal: { number }, space: composition.Space) -> Mover
 --- A function that generates a `Curve` based off the initial parameters given to it.
 export type Mover = (initial_values: { { number } }) -> Curve
 --- A function that calculates the displacement, velocity, acceleration, etc. of a curve at a specific time.
 export type Curve = (time_elapsed: number) -> { { number } }
---- A function that creates a `Mover` that converges to a specified goal.
-export type Transition = (goal: { number }, space: composition.Space) -> Mover
 
 export type Motion<T> = {
 	set_derivative: (self: Motion<T>, degree: number, value: T) -> (),

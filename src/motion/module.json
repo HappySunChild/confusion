@@ -1,7 +1,7 @@
 {
     "$schema": "../../.vscode/module-schema.json",
     "name": "Motion",
-    "description": "Provides a reactive motion primitive for animating values over time.",
+    "description": "Provides a reactive motion primitive for evolving values over time.",
     "author": "HappySunChild (Eli)",
     "dependencies": [
         "core_external",
