@@ -1,7 +1,7 @@
 {
     "$schema": "../../.vscode/module-schema.json",
     "name": "Motion: Tweens",
-    "description": "Provides a convenience constructor for creating tween-driven motion with configurable timing and easing.",
+    "description": "WIP",
     "author": "HappySunChild (Eli)",
     "dependencies": [
         "core_memory",
@@ -18,6 +18,14 @@
         "differential_easing_styles": {
             "source": "differential_easing_styles.luau",
             "type": "motion_tweens.DifferentialEasingStyles"
+        },
+        "tween_mover": {
+            "source": "tween_mover.luau",
+            "type": "motion_tweens.TweenMover"
+        },
+        "DifferentialTweenInfo": {
+            "source": "DifferentialTweenInfo.luau",
+            "type": "motion_tweens.DifferentialTweenInfoConstructor"
         }
     },
     "external_consumers": [
