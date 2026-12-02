@@ -1,7 +1,7 @@
 {
 	"$schema": "../../.vscode/module-schema.json",
 	"name": "Tweens",
-	"description": "WIP",
+	"description": "Provides a constructor for creating specialized tween-driven state with configurable timing and easing.",
 	"author": "HappySunChild (Eli)",
 	"dependencies": [
 		"core_external",

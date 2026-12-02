@@ -53,7 +53,7 @@ export type TweenInfo = {
 }
 export type TweenInfoConstructor = (
 	time: number?,
-	easing: ((number) -> number)?,
+	easing: EasingStyle?,
 	repeat_count: number?,
 	reverses: boolean?,
 	delay_time: number?

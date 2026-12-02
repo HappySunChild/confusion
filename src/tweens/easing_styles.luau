@@ -76,38 +76,31 @@ const function bounce_inout(x: number): number
 end
 
 const function back_out(x: number): number
-	return 1 + 2 * (x - 1) ^ 3 + (x - 1) ^ 2
+	return 1 + 1.70158 * (x - 1) ^ 2 + 2.70158 * (x - 1) ^ 3
 end
 
 const function back_in(x: number): number
-	return 2 * x ^ 3 - x ^ 2
+	return 2.70158 * x ^ 3 - 1.70158 * x ^ 2
 end
 
 const function back_inout(x: number): number
 	return if x < 0.5
-		then ((2 * x) ^ 2 * ((1.525 + 1) * 2 * x - 1.525)) / 2
-		else ((2 * x - 2) ^ 2 * ((1.525 + 1) * (x * 2 - 2) + 1.525) + 2) / 2
+		then ((2 * x) ^ 2 * (2.525 * 2 * x - 1.525)) / 2
+		else ((2 * x - 2) ^ 2 * (2.525 * (x * 2 - 2) + 1.525) + 2) / 2
 end
 
 const function elastic_out(x: number): number
-	return if x <= 0
-		then 0
-		elseif x >= 1 then 1
-		else 2 ^ (-10 * x) * math.sin((-x - (3 - x) * (0.3 / 12)) * (math.tau / 0.3)) + 1
+	return 1 - 2 ^ (-10 * x) * math.cos(20 * math.pi * x / 3)
 end
 
 const function elastic_in(x: number): number
-	return if x <= 0
-		then 0
-		elseif x >= 1 then 1
-		else -2 ^ (10 * (x - 1)) * math.sin((x - 1 - (2 + x) * (0.3 / 12)) * (math.tau / 0.3))
+	return -2 ^ (10 * (x - 1)) * math.sin(math.pi * (121 * x - 126) / 18)
 end
 
 const function elastic_inout(x: number): number
-	const shift = (1.5 - math.abs(x - 0.5)) * (0.3 / 6)
 	return if x < 0.5
-		then -2 ^ (10 * (2 * x - 1)) * math.sin((2 * x - 1 - shift) * (math.tau / 0.3)) * 0.5
-		else 2 ^ (-10 * (2 * x - 1)) * math.sin((2 * x - 1 + shift) * (math.tau / 0.3)) * -0.5 + 1
+		then -2 ^ (20 * x - 11) * math.sin(math.pi / 3 * (41 * x - 22))
+		else 1 - 2 ^ (-20 * x + 9) * math.sin(math.pi / 3 * (39 * x - 18))
 end
 
 const function quad_out(x: number): number
