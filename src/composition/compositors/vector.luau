@@ -4,11 +4,9 @@
 
 const composition = require("../types")
 
-const Oklab = require("../../colour/Oklab")
-const srgb_to_oklab, oklab_to_srgb = Oklab.srgb_to_oklab, Oklab.oklab_to_srgb
-
-const Linear = require("../../colour/Linear")
-const srgb_to_lrgb, lrgb_to_srgb = Linear.srgb_to_linear, Linear.linear_to_srgb
+const colour = require("../../colour/colour")
+const srgb_to_oklab, oklab_to_srgb = colour.srgb_to_oklab, colour.oklab_to_srgb
+const srgb_to_lrgb, lrgb_to_srgb = colour.srgb_to_linear, colour.linear_to_srgb
 
 const linear_space = require("../spaces/linear")
 
