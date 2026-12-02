@@ -3,7 +3,7 @@
 	"name": "Springs",
 	"author": "HappySunChild (Eli)",
 	"category": "animation",
-	"description": "WIP",
+	"description": "Provides a constructor for creating specialized spring-driven state with configurable parameters.",
 	"export_types": {
 		"Spring<T>": {
 			"internal_name": "Spring<T>"

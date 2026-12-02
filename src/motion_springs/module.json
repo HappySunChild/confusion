@@ -1,7 +1,7 @@
 {
     "$schema": "../../.vscode/module-schema.json",
     "name": "Motion: Springs",
-    "description": "Provides a convenience constructor for creating spring-driven motion with configurable spring parameters.",
+    "description": "WIP",
     "author": "HappySunChild (Eli)",
     "dependencies": [
         "core_external",
