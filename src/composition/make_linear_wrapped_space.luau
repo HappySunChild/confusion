@@ -2,9 +2,9 @@
 --!native
 --!optimize 2
 
-const composition = require("../types")
+const composition = require("./types")
 
-const function linear_wrapped(min: number, max: number): composition.Space
+const function make_linear_wrapped_space(min: number, max: number): composition.Space
 	const range = max - min
 	const half_range = range / 2
 
@@ -30,4 +30,4 @@ const function linear_wrapped(min: number, max: number): composition.Space
 	}
 end
 
-return linear_wrapped
+return make_linear_wrapped_space

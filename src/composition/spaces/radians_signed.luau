@@ -2,6 +2,6 @@
 --!native
 --!optimize 2
 
-const linear_wrapped = require("./linear_wrapped")
+const make_linear_wrapped_space = require("../make_linear_wrapped_space")
 
-return linear_wrapped(-math.pi, math.pi)
+return make_linear_wrapped_space(-math.pi, math.pi)

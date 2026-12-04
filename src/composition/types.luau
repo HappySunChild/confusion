@@ -10,4 +10,10 @@ export type Compositor<T> = {
 	space: Space,
 }
 
+export type CompositeRange = {
+	from: number,
+	to: number,
+	space: Space,
+}
+
 return nil

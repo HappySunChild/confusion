@@ -2,6 +2,6 @@
 --!native
 --!optimize 2
 
-const linear_wrapped = require("./linear_wrapped")
+const make_linear_wrapped_space = require("../make_linear_wrapped_space")
 
-return linear_wrapped(-180, 180)
+return make_linear_wrapped_space(-180, 180)
