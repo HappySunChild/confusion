@@ -4,26 +4,26 @@
 
 const motion_tweens = require("./types")
 
-const easing_styles = require("./easing_styles")
+const differential_easing_styles = require("./differential_easing_styles")
 
 const CLASS_MT = table.freeze({
 	__index = table.freeze({
-		type = "TweenInfo",
+		type = "DifferentialTweenInfo",
 		time = 1,
-		easing = easing_styles.linear,
+		easing = differential_easing_styles.linear,
 		repeat_count = 0,
 		reverses = false,
 		delay_time = 0,
 	}),
 })
 
-const function TweenInfo(
+const function DifferentialTweenInfo(
 	time: number?,
-	easing: ((number) -> number)?,
+	easing: motion_tweens.DifferentialEasingStyle?,
 	repeat_count: number?,
 	reverses: boolean?,
 	delay_time: number?
-): motion_tweens.TweenInfo
+): motion_tweens.DifferentialTweenInfo
 	return setmetatable({
 		time = time,
 		easing = easing,
@@ -33,4 +33,4 @@ const function TweenInfo(
 	}, CLASS_MT) :: any
 end
 
-return TweenInfo
+return DifferentialTweenInfo

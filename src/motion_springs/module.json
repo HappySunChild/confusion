@@ -1,7 +1,7 @@
 {
     "$schema": "../../.vscode/module-schema.json",
     "name": "Motion: Springs",
-    "description": "Provides a convenience constructor for creating spring-driven motion with configurable spring parameters.",
+    "description": "WIP",
     "author": "HappySunChild (Eli)",
     "dependencies": [
         "core_external",
@@ -9,13 +9,14 @@
         "core_memory",
         "core_state",
         "colour",
-        "motion"
+        "motion",
+        "springs"
     ],
     "export_types": {},
     "export_members": {
-        "Spring": {
-            "source": "Spring.luau",
-            "type": "motion_springs.SpringConstructor"
+        "spring_mover": {
+            "source": "spring_mover.luau",
+            "type": "motion_springs.SpringMover"
         }
     },
     "external_consumers": [

@@ -1,60 +1,60 @@
 --!strict
 
-const memory = require("../core_memory/types")
 const motion = require("../motion/types")
-const state = require("../core_state/types")
 
-export type TweenConstructor = <T>(
-	scope: memory.Scope,
-	goal: state.UsedAs<T>,
-	info: state.UsedAs<TweenInfo>
-) -> motion.Motion<T>
-
-export type EasingStyle = {
-	Out: (number) -> number,
-	In: (number) -> number,
-	InOut: (number) -> number,
+export type DifferentialEasingStyle = (number) -> ...number
+export type DifferentialEasingStyles = {
+	linear: DifferentialEasingStyle,
+	constant: DifferentialEasingStyle,
+	quad_out: DifferentialEasingStyle,
+	quad_in: DifferentialEasingStyle,
+	quad_inout: DifferentialEasingStyle,
+	cubic_out: DifferentialEasingStyle,
+	cubic_in: DifferentialEasingStyle,
+	cubic_inout: DifferentialEasingStyle,
+	quart_out: DifferentialEasingStyle,
+	quart_in: DifferentialEasingStyle,
+	quart_inout: DifferentialEasingStyle,
+	quint_out: DifferentialEasingStyle,
+	quint_in: DifferentialEasingStyle,
+	quint_inout: DifferentialEasingStyle,
+	sine_out: DifferentialEasingStyle,
+	sine_in: DifferentialEasingStyle,
+	sine_inout: DifferentialEasingStyle,
+	exponential_out: DifferentialEasingStyle,
+	exponential_in: DifferentialEasingStyle,
+	exponential_inout: DifferentialEasingStyle,
+	circular_out: DifferentialEasingStyle,
+	circular_in: DifferentialEasingStyle,
+	circular_inout: DifferentialEasingStyle,
+	back_out: DifferentialEasingStyle,
+	back_in: DifferentialEasingStyle,
+	back_inout: DifferentialEasingStyle,
+	elastic_out: DifferentialEasingStyle,
+	elastic_in: DifferentialEasingStyle,
+	elastic_inout: DifferentialEasingStyle,
+	bounce_out: DifferentialEasingStyle,
+	bounce_in: DifferentialEasingStyle,
+	bounce_inout: DifferentialEasingStyle,
 }
 
-export type EasingStyles = {
-	linear: (number) -> number,
-
-	constant: EasingStyle,
-	exponential: EasingStyle,
-	circular: EasingStyle,
-	sine: EasingStyle,
-
-	back: EasingStyle,
-	elastic: EasingStyle,
-
-	quad: EasingStyle,
-	cubic: EasingStyle,
-	quart: EasingStyle,
-	quint: EasingStyle,
-
-	create: {
-		exponent: (exponent: number) -> EasingStyle,
-		overshoot: (amplitude: number) -> EasingStyle,
-		elastic: (period: number) -> EasingStyle,
-	},
-}
-
--- not to be confused with TweenInfo, this is TweenInfo. got that?
-export type TweenInfo = {
-	type: "TweenInfo",
+export type DifferentialTweenInfo = {
+	type: "DifferentialTweenInfo",
 
 	time: number,
-	easing: (number) -> number,
+	easing: DifferentialEasingStyle,
 	repeat_count: number,
 	reverses: boolean,
 	delay_time: number,
 }
-export type TweenInfoConstructor = (
+export type DifferentialTweenInfoConstructor = (
 	time: number?,
-	easing: ((number) -> number)?,
+	easing: DifferentialEasingStyle?,
 	repeat_count: number?,
 	reverses: boolean?,
 	delay_time: number?
-) -> TweenInfo
+) -> DifferentialTweenInfo
+
+export type TweenMover = (tween_info: DifferentialTweenInfo) -> motion.Transition
 
 return nil
