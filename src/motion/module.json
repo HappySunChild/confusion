@@ -30,6 +30,10 @@
         "Motion": {
             "source": "Motion.luau",
             "type": "motion.MotionConstructor"
+        },
+        "with_goal": {
+            "source": "with_goal.luau",
+            "type": "motion.WithGoal"
         }
     },
     "external_consumers": [
