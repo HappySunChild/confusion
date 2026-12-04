@@ -16,18 +16,20 @@
         "Motion<T>": {
             "internal_name": "Motion<T>"
         },
+        "Transition": {
+            "internal_name": "Transition"
+        },
         "Mover": {
             "internal_name": "Mover"
+        },
+        "Curve": {
+            "internal_name": "Curve"
         }
     },
     "export_members": {
         "Motion": {
             "source": "Motion.luau",
             "type": "motion.MotionConstructor"
-        },
-        "OldMotion": {
-            "source": "OldMotion.luau",
-            "type": "motion.OldMotionConstructor"
         }
     },
     "external_consumers": [
