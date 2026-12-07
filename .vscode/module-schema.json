@@ -3,7 +3,6 @@
     "title": "confusion-module",
     "type": "object",
     "required": [
-        "description",
         "dependencies",
         "export_types",
         "export_members"
@@ -103,6 +102,29 @@
                 ]
             },
             "uniqueItems": true
+        },
+        "side_effects": {
+            "description": "A list of modules that perform side effects upon confusion's initialization.",
+            "type": [
+                "array",
+                "null"
+            ],
+            "items": {
+                "type": "object",
+                "properties": {
+                    "source": {
+                        "type": "string",
+                        "description": "The relative path to the Luau module that executes the side effect."
+                    },
+                    "priority": {
+                        "type": [
+                            "number",
+                            "null"
+                        ],
+                        "description": "The absolute priority of the side effect."
+                    }
+                }
+            }
         }
     }
 }
