@@ -14,7 +14,7 @@
     "export_types": {},
     "export_members": {
         "ForRange": {
-            "source": "ForRange",
+            "source": "ForRange.luau",
             "type": "iter_range.ForRangeConstructor"
         }
     }
