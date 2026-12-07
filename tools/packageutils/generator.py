@@ -57,11 +57,10 @@ def _generate_external_provisions_header(
         if debugger_src
         else "-- no external debugger",
     ], [
-        "external provider:",
-        f"\tmodule: {provider_mod.id}",
-        f"\thas scheduler: {'yes' if scheduler_src else 'no'}",
-        f"\thas logger: {'yes' if logger_src else 'no'}",
-        f"\thas debugger: {'yes' if debugger_src else 'no'}",
+        f"module: {provider_mod.id}",
+        f"has scheduler: {'yes' if scheduler_src else 'no'}",
+        f"has logger: {'yes' if logger_src else 'no'}",
+        f"has debugger: {'yes' if debugger_src else 'no'}",
     ]
 
 

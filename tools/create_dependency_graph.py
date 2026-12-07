@@ -1,7 +1,7 @@
 import pathlib
 from collections import Counter
 
-from packager import ConfusionModule, discover_available_modules
+from packageutils import ConfusionModule, discover_available_modules
 from pyvis.network import Network
 
 net = Network(directed=True, notebook=False)

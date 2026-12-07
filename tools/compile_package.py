@@ -4,7 +4,7 @@ import logging
 import sys
 from pathlib import Path
 
-from packager import (
+from packageutils import (
     ModulesValidationException,
     build_package,
     discover_available_modules,
@@ -35,7 +35,7 @@ parser.add_argument(
     "-f", "--overwrite", default=True, action=argparse.BooleanOptionalAction
 )
 parser.add_argument(
-    "-c", "--check", default=False, action=argparse.BooleanOptionalAction
+    "-dc", "--dry-check", default=False, action=argparse.BooleanOptionalAction
 )
 parser.add_argument(
     "--print-source", default=False, action=argparse.BooleanOptionalAction
@@ -63,26 +63,27 @@ package_repository: str = data["repository"]
 package_modules: list[str] = data["modules"]
 
 all_modules = discover_available_modules(Path(args.confusion_source_dir))
-specified_modules = {
-    mod_id: mod
-    for (mod_id, mod) in all_modules.items()
-    if mod_id in package_modules
-}
-
-if args.check:
-    try:
-        validate_modules(specified_modules)
-        logger.info("Check succeeded!")
-    except ModulesValidationException as e:
-        logger.error("Check failed: %s", e)
-
-    sys.exit()
+specified_modules = dict(
+    sorted(
+        (mod_id, mod)
+        for (mod_id, mod) in all_modules.items()
+        if mod_id in package_modules
+    )
+)
 
 if args.print_source:
     source = generator.generate_package_init_source(
         specified_modules, package_name, package_author, package_repository
     )
     print(source, flush=True)
+
+if args.dry_check:
+    try:
+        validate_modules(specified_modules)
+        logger.info("Check succeeded!")
+    except ModulesValidationException as e:
+        logger.error("Check failed: %s", e)
+
     sys.exit()
 
 build_package(
@@ -93,3 +94,5 @@ build_package(
     package_repository,
     overwrite=args.overwrite,
 )
+
+logger.info("Package built successfully!")
