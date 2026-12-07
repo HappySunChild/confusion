@@ -1,18 +1,20 @@
 import pathlib
 from collections import Counter
 
-from packageutils import Module, discover_modules
+from packager import ConfusionModule, discover_available_modules
 from pyvis.network import Network
 
 net = Network(directed=True, notebook=False)
 
-mods = [mod for mod in discover_modules(pathlib.Path("../src")).values()]
+mods = [
+    mod for mod in discover_available_modules(pathlib.Path("../src")).values()
+]
 mod_weights: Counter[str] = Counter(
     module_id for mod in mods for module_id in (mod.id, *mod.dependencies)
 )
 
 
-def get_color(module: Module) -> str:
+def get_color(module: ConfusionModule) -> str:
     return f"#{abs(hash(module.id)) % 16777215:x}"
 
 
