@@ -1,0 +1,20 @@
+name = "Motion: Tweens"
+description = "Provides a convenience constructor for creating tween-driven motion with configurable timing and easing."
+author = "HappySunChild (Eli)"
+dependencies = ["core_memory", "core_state", "lerp", "motion"]
+external_consumers = ["scheduler"]
+
+[export_types.TweenInfo]
+internal_name = "TweenInfo"
+
+[export_members.Tween]
+source = "Tween.luau"
+type = "motion_tweens.TweenConstructor"
+
+[export_members.TweenInfo]
+source = "TweenInfo.luau"
+type = "motion_tweens.TweenInfoConstructor"
+
+[export_members.easing_styles]
+source = "easing_styles.luau"
+type = "motion_tweens.EasingStyle"

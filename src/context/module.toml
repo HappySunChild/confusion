@@ -1,0 +1,11 @@
+name = "Context"
+description = "Provides a contextual state utility for sharing data across nested scopes."
+author = "HappySunChild (Eli)"
+dependencies = ["core_external", "core_logging"]
+
+[export_types."Contextual<T>"]
+internal_name = "Contextual<T>"
+
+[export_members.Contextual]
+source = "Contextual.luau"
+type = "context.ContextConstructor"
