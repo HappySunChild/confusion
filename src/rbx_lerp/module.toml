@@ -1,0 +1,9 @@
+name = "Roblox: Lerp"
+description = "N/A"
+runtime = "roblox"
+author = "HappySunChild (Eli)"
+dependencies = ["lerp", "colour"]
+
+[[exports.side_effects]]
+source = "register_lerp_types.luau"
+priority = 0
