@@ -3,8 +3,6 @@ from pathlib import Path
 
 from pydantic import BaseModel, Field
 
-TYPES_LUAU_FILE_NAME = "types.luau"
-
 
 class Runtime(enum.Enum):
     Luau = "luau"
@@ -20,15 +18,26 @@ class ModuleMemberExport(BaseModel):
     type: str
 
 
+class ModuleSideEffect(BaseModel):
+    source: str
+    priority: int = 0
+
+
+class ModuleExports(BaseModel):
+    types: dict[str, ModuleTypeExport] = Field(default_factory=dict)
+    members: dict[str, ModuleMemberExport] = Field(default_factory=dict)
+    side_effects: list[ModuleSideEffect] = Field(default_factory=list)
+
+
 class ModuleExternalProviders(BaseModel):
     logger_source: str | None = None
     scheduler_source: str | None = None
     debugger_source: str | None = None
 
 
-class ModuleSideEffect(BaseModel):
-    source: str
-    priority: int = 0
+class ModuleExternals(BaseModel):
+    providers: ModuleExternalProviders | None = None
+    consumers: set[str] = Field(default_factory=set)
 
 
 class ConfusionModule(BaseModel):
@@ -38,19 +47,12 @@ class ConfusionModule(BaseModel):
     name: str = Field(default_factory=lambda d: d["id"])
     description: str = "N/A"
     runtime: Runtime = Runtime.Luau
+    dependencies: set[str] = Field(default_factory=set)
 
-    external_providers: ModuleExternalProviders | None = None
-    dependencies: set[str]
+    exports: ModuleExports = Field(default_factory=ModuleExports)
+    external: ModuleExternals = Field(default_factory=ModuleExternals)
 
-    supplies_types: bool = Field(
-        default_factory=lambda d: (
-            d["source_dir"] / TYPES_LUAU_FILE_NAME
-        ).exists()
-    )
-
-    export_types: dict[str, ModuleTypeExport]
-    export_members: dict[str, ModuleMemberExport]
-    side_effects: list[ModuleSideEffect] = Field(default_factory=lambda _: [])
+    supplies_types: bool
 
     def require(self, source_path: str) -> str:
         return f'require("@self/{self.id}/{source_path.removesuffix(".luau")}")'

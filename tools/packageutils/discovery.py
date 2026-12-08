@@ -5,6 +5,7 @@ from pathlib import Path
 from .models import ConfusionModule
 
 MODULE_CONFIG_FILE_NAME = "module.toml"
+TYPES_LUAU_FILE_NAME = "types.luau"
 
 logger = logging.getLogger(__name__)
 
@@ -21,16 +22,17 @@ def discover_available_modules(modules_dir: Path) -> dict[str, ConfusionModule]:
         if not module_dir.is_dir():
             continue
 
-        mod_json_path = module_dir / MODULE_CONFIG_FILE_NAME
-        if not mod_json_path.is_file():
+        module_config_path = module_dir / MODULE_CONFIG_FILE_NAME
+        if not module_config_path.is_file():
             continue
 
         module_id = module_dir.name
 
-        with open(mod_json_path, "rb") as f:
+        with open(module_config_path, "rb") as f:
             collected_modules[module_id] = ConfusionModule(
                 id=module_id,
                 source_dir=module_dir,
+                supplies_types=(module_dir / TYPES_LUAU_FILE_NAME).is_file(),
                 **toml.load(f),
             )
     logger.info(

@@ -1,6 +1,7 @@
 from collections.abc import Iterable
 
-from .models import TYPES_LUAU_FILE_NAME, ConfusionModule
+from .discovery import TYPES_LUAU_FILE_NAME
+from .models import ConfusionModule
 
 
 def _join_sections(*sections: list[str]) -> str:
@@ -14,7 +15,7 @@ def _determine_provider_module(
 ) -> ConfusionModule | None:
     # TODO: something more sophisticated
     for mod in selection.values():
-        if mod.external_providers is not None:
+        if mod.external.providers is not None:
             return mod
 
 
@@ -36,11 +37,11 @@ def _generate_external_provisions_header(
 ) -> tuple[list[str], list[str]]:
     provider_mod = _determine_provider_module(selection)
 
-    if not provider_mod or not provider_mod.external_providers:
+    if not provider_mod or not provider_mod.external.providers:
         return [], []
 
     core_external_mod = selection["core_external"]
-    providers = provider_mod.external_providers
+    providers = provider_mod.external.providers
 
     scheduler_src = providers.scheduler_source
     logger_src = providers.logger_source
@@ -91,8 +92,8 @@ def _generate_type_exports(selection: dict[str, ConfusionModule]) -> list[str]:
 
     for module in selection.values():
         if (
-            module.supplies_types and module.export_types
-        ) or module.export_members:
+            module.supplies_types and module.exports.types
+        ) or module.exports.members:
             _append_module_section(
                 type_exports,
                 module.name,
@@ -100,7 +101,7 @@ def _generate_type_exports(selection: dict[str, ConfusionModule]) -> list[str]:
                     f"const {module.id} = {module.require(TYPES_LUAU_FILE_NAME)}",
                     *(
                         f"export type {export_name} = {module.id}.{item.internal_name}"
-                        for export_name, item in module.export_types.items()
+                        for export_name, item in module.exports.types.items()
                     ),
                 ),
             )
@@ -119,7 +120,7 @@ def _generate_confusion_type(
             module.name,
             (
                 f"{export_name}: {item.type},"
-                for export_name, item in module.export_members.items()
+                for export_name, item in module.exports.members.items()
             ),
         )
 
@@ -141,7 +142,7 @@ def _generate_runtime_exports(
             module.name,
             (
                 (f"{export_name} = {module.require(item.source)},")
-                for export_name, item in module.export_members.items()
+                for export_name, item in module.exports.members.items()
             ),
         )
 
@@ -162,7 +163,9 @@ def _generate_side_effects(selection: dict[str, ConfusionModule]) -> list[str]:
             (
                 module.require(side_effect.source)
                 for side_effect in sorted(
-                    module.side_effects, key=lambda x: x.priority, reverse=True
+                    module.exports.side_effects,
+                    key=lambda x: x.priority,
+                    reverse=True,
                 )
             ),
         )

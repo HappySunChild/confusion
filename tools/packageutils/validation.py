@@ -30,7 +30,7 @@ def validate_modules(modules: dict[str, ConfusionModule]) -> None:
             raise MissingModuleDirectoryException(module.source_dir)
 
         # this warning may be removed in the future at some point, if i feel like allowing types to be exported from other files
-        if not module.supplies_types and len(module.export_types) > 0:
+        if not module.supplies_types and len(module.exports.types) > 0:
             raise ModulesValidationException(
                 "Module exports types without a `types.luau`"
             )
@@ -39,14 +39,14 @@ def validate_modules(modules: dict[str, ConfusionModule]) -> None:
             if required_module_id not in modules:
                 missing_modules.add(required_module_id)
 
-        for name, export_member in module.export_members.items():
+        for name, export_member in module.exports.members.items():
             export_source_path = module.source_dir / export_member.source
             if not export_source_path.is_file():
                 raise ModulesValidationException(
                     f"Module '{module_id}' export member '{name}' points to an invalid/missing source file: '{export_source_path}'"
                 )
 
-        for side_effect in module.side_effects:
+        for side_effect in module.exports.side_effects:
             side_effect_source_path = module.source_dir / side_effect.source
             if not side_effect_source_path.is_file():
                 raise ModulesValidationException(

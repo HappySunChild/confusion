@@ -1,7 +1,7 @@
 import argparse
-import tomllib
 import logging
 import sys
+import tomllib
 from pathlib import Path
 
 from packageutils import (
