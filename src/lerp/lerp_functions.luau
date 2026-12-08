@@ -19,4 +19,4 @@ end
 return {
 	number = number_lerper,
 	vector = vector_lerper,
-} :: { [string]: lerp.LerperProducer }
+} :: { [string]: lerp.LerperProducer<any> }
