@@ -11,6 +11,7 @@ modules = [
 	"core_state",
 	"rbx_external",
 	"rbx_instances",
+	"rbx_lerp",
 	"rbx_stylesheets",
 	"rbx_templates",
 	"async",

@@ -17,11 +17,12 @@ const function tween_mover<T>(info: state.UsedAs<motion_tweens.TweenInfo>): moti
 	const curve_generator = function(target: T, start: T): motion.AnimationCurve<T>
 		const active_info = peek<<motion_tweens.TweenInfo>>(info)
 		const duration = get_tween_duration(active_info)
+		const lerper = lerp_type(start, target)
 
 		const new_curve = function(elapsed: number): (boolean, T)
 			const alpha = get_tween_alpha(active_info, elapsed)
 
-			return elapsed >= duration, lerp_type(start, target, alpha) :: T
+			return elapsed >= duration, lerper(alpha) :: T
 		end
 
 		return new_curve

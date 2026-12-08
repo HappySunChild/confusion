@@ -22,4 +22,4 @@ type = "motion_tweens.TweenInfoConstructor"
 
 [exports.members.easing_styles]
 source = "easing_styles.luau"
-type = "motion_tweens.EasingStyle"
+type = "motion_tweens.EasingStyles"
