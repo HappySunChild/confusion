@@ -1,0 +1,9 @@
+name = "Iter"
+description = "Provides the internal reactive iteration primitive used to implement higher-level iteration utilities."
+author = "HappySunChild (Eli)"
+dependencies = ["core_memory", "core_state", "core_graph"]
+
+[export_members]
+
+[export_types."Iter<K, V>"]
+internal_name = "Iter<K, V>"

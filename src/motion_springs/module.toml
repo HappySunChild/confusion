@@ -1,0 +1,18 @@
+name = "Motion: Springs"
+description = "Provides a convenience constructor for creating spring-driven motion with configurable spring parameters."
+author = "HappySunChild (Eli)"
+dependencies = [
+	"core_external",
+	"core_logging",
+	"core_memory",
+	"core_state",
+	"colour",
+	"motion",
+]
+external_consumers = ["scheduler"]
+
+[export_types]
+
+[export_members.Spring]
+source = "Spring.luau"
+type = "motion_springs.SpringConstructor"
