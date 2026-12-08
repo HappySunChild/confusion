@@ -1,0 +1,14 @@
+name = "Roblox: Templates"
+description = "Provides utilities for hydrating and reusing UI templates designed in Roblox Studio."
+runtime = "roblox"
+author = "HappySunChild (Eli)"
+dependencies = ["core_external", "core_logging", "core_memory", "rbx_instances"]
+
+
+[exports.members.FromTemplate]
+source = "FromTemplate.luau"
+type = "rbx_templates.FromTemplateConstructor"
+
+[exports.members.QueryDescendants]
+source = "QueryDescendants.luau"
+type = "rbx_templates.QueryDescendants"

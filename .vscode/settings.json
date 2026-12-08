@@ -22,10 +22,10 @@
 		"rbx_templates": "console",
 		"rbx_stylesheets": "console",
 	},
-	"material-icon-theme.files.associations": {
-		"module.json": "label"
-	},
 	"luau-lsp.sourcemap.rojoProjectFile": "dev.project.json",
 	"luau-lsp.platform.type": "roblox",
-	"stylua.targetReleaseVersion": "latest"
+	"stylua.targetReleaseVersion": "latest",
+	"evenBetterToml.schema.associations": {
+		"module": "file://.vscode/new-module-schema.json"
+	}
 }

@@ -1,0 +1,17 @@
+name = "Core: Graph"
+description = "Provides internal utilities for working with Confusion's reactive dependency graph."
+author = "HappySunChild (Eli)"
+dependencies = ["core_memory", "core_logging", "core_external"]
+
+
+[exports.types.GraphNode]
+internal_name = "GraphNode"
+
+
+[exports.members.observe]
+source = "observe.luau"
+type = "core_graph.Observe"
+
+[exports.members.observe_immediate]
+source = "observe_immediate.luau"
+type = "core_graph.Observe"

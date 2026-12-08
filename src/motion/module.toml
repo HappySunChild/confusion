@@ -1,0 +1,24 @@
+name = "Motion"
+description = "Provides a reactive motion primitive for animating values over time."
+author = "HappySunChild (Eli)"
+dependencies = [
+	"core_external",
+	"core_graph",
+	"core_logging",
+	"core_memory",
+	"core_state",
+	"chrono",
+]
+
+
+[external]
+consumers = ["scheduler"]
+
+
+[exports.types."Motion<T>"]
+internal_name = "Motion<T>"
+
+
+[exports.members.Motion]
+source = "Motion.luau"
+type = "motion.MotionConstructor"

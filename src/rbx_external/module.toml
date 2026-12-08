@@ -1,0 +1,9 @@
+name = "Roblox: External"
+description = "Provides Roblox-specific adapters for the task scheduler and logging."
+runtime = "roblox"
+author = "HappySunChild (Eli)"
+dependencies = ["core_external", "core_logging"]
+
+
+[external]
+providers = { logger_source = "RobloxLogger.luau", scheduler_source = "RobloxScheduler.luau" }

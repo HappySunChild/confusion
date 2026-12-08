@@ -1,0 +1,29 @@
+name = "Core: Memory"
+description = "Provides utilities for managing the lifecycle of garbage-collected resources."
+author = "HappySunChild (Eli)"
+dependencies = ["core_external"]
+
+
+[exports.types."Scope<T = Confusion>"]
+internal_name = "Scope<T>"
+
+
+[exports.members.scoped]
+source = "scoped.luau"
+type = "core_memory.Scoped"
+
+[exports.members.derive_scope]
+source = "derive_scope.luau"
+type = "core_memory.Scoped"
+
+[exports.members.inner_scope]
+source = "inner_scope.luau"
+type = "core_memory.Scoped"
+
+[exports.members.cleanup]
+source = "cleanup.luau"
+type = "core_memory.Cleanup"
+
+[exports.members.insert]
+source = "insert.luau"
+type = "core_memory.Insert"

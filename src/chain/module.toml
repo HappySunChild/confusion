@@ -1,0 +1,19 @@
+name = "Chain"
+description = "Provides utilities for chaining state objects together to create reactive sequences of dependencies."
+author = "HappySunChild (Eli)"
+dependencies = [
+	"core_memory",
+	"core_state",
+	"iter_for",
+	"motion_tweens",
+	"motion_springs",
+]
+
+
+[exports.types."Chain<S, T = unknown>"]
+internal_name = "Chain<T, S>"
+
+
+[exports.members.Chain]
+source = "Chain.luau"
+type = "chain.ChainConstructor"

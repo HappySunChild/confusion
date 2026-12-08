@@ -1,0 +1,27 @@
+name = "Async"
+description = "Provides utilities for working with asynchronous operations and reactive state."
+author = "HappySunChild (Eli)"
+dependencies = [
+	"core_graph",
+	"core_memory",
+	"core_state",
+	"core_logging",
+	"core_external",
+]
+
+
+[external]
+consumers = ["scheduler"]
+
+
+[exports.types."Eventual<T>"]
+internal_name = "Eventual<T>"
+
+
+[exports.members.Eventual]
+source = "Eventual.luau"
+type = "async.EventualConstructor"
+
+[exports.members.await]
+source = "await.luau"
+type = "async.Await"
