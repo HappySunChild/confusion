@@ -1,5 +1,5 @@
 import argparse
-import json
+import tomllib
 import logging
 import sys
 from pathlib import Path
@@ -46,9 +46,6 @@ args = parser.parse_args()
 package_config_path = Path(args.package_config_path).resolve()
 output_dir = Path(args.output_dir).resolve()
 
-with open(package_config_path, "r", encoding="utf8") as f:
-    data = json.load(f)
-
 logger = logging.getLogger(__name__)
 
 logging.basicConfig(
@@ -56,6 +53,8 @@ logging.basicConfig(
     format="[%(levelname)s] %(message)s",
 )
 
+with open(package_config_path, "rb") as f:
+    data = tomllib.load(f)
 
 package_name: str = data["name"]
 package_author: str = data["author"]

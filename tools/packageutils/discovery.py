@@ -1,10 +1,10 @@
-import json
 import logging
+import tomllib as toml
 from pathlib import Path
 
 from .models import ConfusionModule
 
-MODULE_CONFIG_FILE_NAME = "module.json"
+MODULE_CONFIG_FILE_NAME = "module.toml"
 
 logger = logging.getLogger(__name__)
 
@@ -27,11 +27,11 @@ def discover_available_modules(modules_dir: Path) -> dict[str, ConfusionModule]:
 
         module_id = module_dir.name
 
-        with open(mod_json_path, "r") as f:
+        with open(mod_json_path, "rb") as f:
             collected_modules[module_id] = ConfusionModule(
                 id=module_id,
                 source_dir=module_dir,
-                **json.load(f),
+                **toml.load(f),
             )
     logger.info(
         "Module discovery results for directory '%s': [%s]",
