@@ -8,15 +8,20 @@ dependencies = [
 	"core_logging",
 	"core_external",
 ]
-external_consumers = ["scheduler"]
 
-[export_types."Eventual<T>"]
+
+[external]
+consumers = ["scheduler"]
+
+
+[exports.types."Eventual<T>"]
 internal_name = "Eventual<T>"
 
-[export_members.Eventual]
+
+[exports.members.Eventual]
 source = "Eventual.luau"
 type = "async.EventualConstructor"
 
-[export_members.await]
+[exports.members.await]
 source = "await.luau"
 type = "async.Await"

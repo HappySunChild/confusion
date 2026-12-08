@@ -10,16 +10,15 @@ dependencies = [
 	"iter",
 ]
 
-[export_types]
 
-[export_members.ForPairs]
+[exports.members.ForPairs]
 source = "ForPairs.luau"
 type = "iter_for.ForPairsConstructor"
 
-[export_members.ForKeys]
+[exports.members.ForKeys]
 source = "ForKeys.luau"
 type = "iter_for.ForKeysConstructor"
 
-[export_members.ForValues]
+[exports.members.ForValues]
 source = "ForValues.luau"
 type = "iter_for.ForValuesConstructor"

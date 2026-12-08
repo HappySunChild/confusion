@@ -4,32 +4,31 @@ runtime = "roblox"
 author = "HappySunChild (Eli)"
 dependencies = ["core_graph", "core_memory", "core_state", "rbx_instances"]
 
-[export_types]
 
-[export_members.StyleSheet]
+[exports.members.StyleSheet]
 source = "StyleSheet.luau"
 type = "rbx_stylesheets.StyleSheetConstructor"
 
-[export_members.StyleRule]
+[exports.members.StyleRule]
 source = "StyleRule.luau"
 type = "rbx_stylesheets.StyleRuleConstructor"
 
-[export_members.StyleSheetDerives]
+[exports.members.StyleSheetDerives]
 source = "keys/StyleSheetDerives.luau"
 type = "rbx_instances.SpecialKey<\"StyleSheetDerives\">"
 
-[export_members.StyleRuleProperties]
+[exports.members.StyleRuleProperties]
 source = "keys/StyleRuleProperties.luau"
 type = "rbx_instances.SpecialKey<\"StyleRuleProperties\">"
 
-[export_members.StyleRuleTransitions]
+[exports.members.StyleRuleTransitions]
 source = "keys/StyleRuleTransitions.luau"
 type = "rbx_instances.SpecialKey<\"StyleRuleTransitions\">"
 
-[export_members.StyleLink]
+[exports.members.StyleLink]
 source = "keys/StyleLink.luau"
 type = "rbx_instances.SpecialKey<\"StyleLink\">"
 
-[export_members.StyleRules]
+[exports.members.StyleRules]
 source = "keys/StyleRules.luau"
 type = "rbx_instances.SpecialKey<\"StyleRules\">"

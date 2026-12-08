@@ -9,11 +9,16 @@ dependencies = [
 	"core_state",
 	"chrono",
 ]
-external_consumers = ["scheduler"]
 
-[export_types."Motion<T>"]
+
+[external]
+consumers = ["scheduler"]
+
+
+[exports.types."Motion<T>"]
 internal_name = "Motion<T>"
 
-[export_members.Motion]
+
+[exports.members.Motion]
 source = "Motion.luau"
 type = "motion.MotionConstructor"

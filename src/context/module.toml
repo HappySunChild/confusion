@@ -3,9 +3,11 @@ description = "Provides a contextual state utility for sharing data across neste
 author = "HappySunChild (Eli)"
 dependencies = ["core_external", "core_logging"]
 
-[export_types."Contextual<T>"]
+
+[exports.types."Contextual<T>"]
 internal_name = "Contextual<T>"
 
-[export_members.Contextual]
+
+[exports.members.Contextual]
 source = "Contextual.luau"
 type = "context.ContextConstructor"

@@ -4,10 +4,6 @@ runtime = "roblox"
 author = "HappySunChild (Eli)"
 dependencies = ["core_external", "core_logging"]
 
-[export_types]
 
-[export_members]
-
-[external_providers]
-logger_source = "RobloxLogger.luau"
-scheduler_source = "RobloxScheduler.luau"
+[external]
+providers = { logger_source = "RobloxLogger.luau", scheduler_source = "RobloxScheduler.luau" }

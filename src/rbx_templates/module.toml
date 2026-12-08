@@ -4,12 +4,11 @@ runtime = "roblox"
 author = "HappySunChild (Eli)"
 dependencies = ["core_external", "core_logging", "core_memory", "rbx_instances"]
 
-[export_types]
 
-[export_members.FromTemplate]
+[exports.members.FromTemplate]
 source = "FromTemplate.luau"
 type = "rbx_templates.FromTemplateConstructor"
 
-[export_members.QueryDescendants]
+[exports.members.QueryDescendants]
 source = "QueryDescendants.luau"
 type = "rbx_templates.QueryDescendants"

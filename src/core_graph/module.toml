@@ -3,13 +3,15 @@ description = "Provides internal utilities for working with Confusion's reactive
 author = "HappySunChild (Eli)"
 dependencies = ["core_memory", "core_logging", "core_external"]
 
-[export_types.GraphNode]
+
+[exports.types.GraphNode]
 internal_name = "GraphNode"
 
-[export_members.observe]
+
+[exports.members.observe]
 source = "observe.luau"
 type = "core_graph.Observe"
 
-[export_members.observe_immediate]
+[exports.members.observe_immediate]
 source = "observe_immediate.luau"
 type = "core_graph.Observe"

@@ -3,33 +3,35 @@ description = "Provides core reactive primitives and internal state management u
 author = "HappySunChild (Eli)"
 dependencies = ["core_external", "core_graph", "core_logging", "core_memory"]
 
-[export_types."StateNode<T>"]
+
+[exports.types."StateNode<T>"]
 internal_name = "StateNode<T>"
 
-[export_types."UsedAs<T>"]
+[exports.types."UsedAs<T>"]
 internal_name = "UsedAs<T>"
 
-[export_types."Value<T>"]
+[exports.types."Value<T>"]
 internal_name = "Value<T>"
 
-[export_types."Computed<T>"]
+[exports.types."Computed<T>"]
 internal_name = "Computed<T>"
 
-[export_types.Use]
+[exports.types.Use]
 internal_name = "Use"
 
-[export_members.Computed]
+
+[exports.members.Computed]
 source = "Computed.luau"
 type = "core_state.ComputedConstructor"
 
-[export_members.Value]
+[exports.members.Value]
 source = "Value.luau"
 type = "core_state.ValueConstructor"
 
-[export_members.peek]
+[exports.members.peek]
 source = "peek.luau"
 type = "core_state.Use"
 
-[export_members.flatten]
+[exports.members.flatten]
 source = "flatten.luau"
 type = "core_state.Flatten"

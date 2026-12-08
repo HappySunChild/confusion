@@ -9,10 +9,11 @@ dependencies = [
 	"colour",
 	"motion",
 ]
-external_consumers = ["scheduler"]
 
-[export_types]
+[external]
+consumers = ["scheduler"]
 
-[export_members.Spring]
+
+[exports.members.Spring]
 source = "Spring.luau"
 type = "motion_springs.SpringConstructor"

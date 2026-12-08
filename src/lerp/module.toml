@@ -2,7 +2,3 @@ name = "Lerp"
 description = "Provides an internal utility for linearly interpolating between two values."
 author = "HappySunChild (Eli)"
 dependencies = ["colour"]
-
-[export_types]
-
-[export_members]

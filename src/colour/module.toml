@@ -1,8 +1,3 @@
 name = "Colour"
 description = "Provides utilities for converting between colour spaces and representations."
 author = "HappySunChild (Eli)"
-dependencies = []
-
-[export_members]
-
-[export_types]

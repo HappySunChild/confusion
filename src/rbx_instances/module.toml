@@ -10,52 +10,54 @@ dependencies = [
 	"core_state",
 ]
 
-[export_types."SpecialKey<T = string>"]
+
+[exports.types."SpecialKey<T = string>"]
 internal_name = "SpecialKey<T>"
 
-[export_types.Child]
+[exports.types.Child]
 internal_name = "Child"
 
-[export_members.New]
+
+[exports.members.New]
 source = "New.luau"
 type = "rbx_instances.NewConstructor"
 
-[export_members.Hydrate]
+[exports.members.Hydrate]
 source = "Hydrate.luau"
 type = "rbx_instances.HydrateConstructor"
 
-[export_members.AttributeChange]
+[exports.members.AttributeChange]
 source = "keys/AttributeChange.luau"
 type = "(attribute: string) -> rbx_instances.SpecialKey<\"AttributeChange\">"
 
-[export_members.AttributeOut]
+[exports.members.AttributeOut]
 source = "keys/AttributeOut.luau"
 type = "(attribute: string) -> rbx_instances.SpecialKey<\"AttributeOut\">"
 
-[export_members.Attributes]
+[exports.members.Attributes]
 source = "keys/Attributes.luau"
 type = "rbx_instances.SpecialKey<\"Attributes\">"
 
-[export_members.Children]
+[exports.members.Children]
 source = "keys/Children.luau"
 type = "rbx_instances.SpecialKey<\"Children\">"
 
-[export_members.OnChange]
+[exports.members.OnChange]
 source = "keys/OnChange.luau"
 type = "(property: string) -> rbx_instances.SpecialKey<\"OnChange\">"
 
-[export_members.OnEvent]
+[exports.members.OnEvent]
 source = "keys/OnEvent.luau"
 type = "(event: string) -> rbx_instances.SpecialKey<\"OnEvent\">"
 
-[export_members.Out]
+[exports.members.Out]
 source = "keys/Out.luau"
 type = "(property: string) -> rbx_instances.SpecialKey<\"Out\">"
 
-[export_members.Refs]
+[exports.members.Refs]
 source = "keys/Refs.luau"
 type = "rbx_instances.SpecialKey<\"Refs\">"
 
-[export_members.Tags]
+[exports.members.Tags]
 source = "keys/Tags.luau"
 type = "rbx_instances.SpecialKey<\"Tags\">"

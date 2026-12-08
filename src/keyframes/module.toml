@@ -3,9 +3,11 @@ description = "Provides a reactive state primitive for interpolating values acro
 author = "HappySunChild (Eli)"
 dependencies = ["core_memory", "core_state", "lerp"]
 
-[export_types."Keyframes<T>"]
+
+[exports.types."Keyframes<T>"]
 internal_name = "Keyframes<T>"
 
-[export_members.Keyframes]
+
+[exports.members.Keyframes]
 source = "Keyframes.luau"
 type = "keyframes.KeyframesConstructor"

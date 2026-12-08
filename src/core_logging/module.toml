@@ -2,7 +2,3 @@ name = "Core: Logging"
 description = "Provides internal logging utilities for debugging."
 author = "HappySunChild (Eli)"
 dependencies = ["core_external"]
-
-[export_types]
-
-[export_members]

@@ -9,9 +9,11 @@ dependencies = [
 	"motion_springs",
 ]
 
-[export_types."Chain<S, T = unknown>"]
+
+[exports.types."Chain<S, T = unknown>"]
 internal_name = "Chain<T, S>"
 
-[export_members.Chain]
+
+[exports.members.Chain]
 source = "Chain.luau"
-type = "chain.Constructor"
+type = "chain.ChainConstructor"

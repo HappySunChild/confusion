@@ -3,25 +3,27 @@ description = "Provides utilities for managing the lifecycle of garbage-collecte
 author = "HappySunChild (Eli)"
 dependencies = ["core_external"]
 
-[export_types."Scope<T = Confusion>"]
+
+[exports.types."Scope<T = Confusion>"]
 internal_name = "Scope<T>"
 
-[export_members.scoped]
+
+[exports.members.scoped]
 source = "scoped.luau"
 type = "core_memory.Scoped"
 
-[export_members.derive_scope]
+[exports.members.derive_scope]
 source = "derive_scope.luau"
 type = "core_memory.Scoped"
 
-[export_members.inner_scope]
+[exports.members.inner_scope]
 source = "inner_scope.luau"
 type = "core_memory.Scoped"
 
-[export_members.cleanup]
+[exports.members.cleanup]
 source = "cleanup.luau"
 type = "core_memory.Cleanup"
 
-[export_members.insert]
+[exports.members.insert]
 source = "insert.luau"
 type = "core_memory.Insert"
