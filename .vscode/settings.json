@@ -26,6 +26,6 @@
 	"luau-lsp.platform.type": "roblox",
 	"stylua.targetReleaseVersion": "latest",
 	"evenBetterToml.schema.associations": {
-		"module": "file://.vscode/module-schema.json"
+		"module": "file://.vscode/new-module-schema.json"
 	}
 }
