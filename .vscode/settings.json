@@ -27,5 +27,8 @@
 	},
 	"luau-lsp.sourcemap.rojoProjectFile": "dev.project.json",
 	"luau-lsp.platform.type": "roblox",
-	"stylua.targetReleaseVersion": "latest"
+	"stylua.targetReleaseVersion": "latest",
+	"evenBetterToml.schema.associations": {
+		"module": "file://.vscode/module-schema.json"
+	}
 }
