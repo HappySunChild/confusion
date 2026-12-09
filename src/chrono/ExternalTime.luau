@@ -6,8 +6,8 @@ const chrono = require("./types")
 const memory = require("../core_memory/types")
 
 const ExternalScheduler = require("../core_external/ExternalScheduler")
-const change = require("../core_graph/change")
 const node_destructor = require("../core_graph/node_destructor")
+const stage_changes = require("../core_graph/stage_changes")
 
 type Self = chrono.ExternalTime
 
@@ -38,8 +38,9 @@ const CLASS_MT = table.freeze({ __index = CLASS })
 ExternalScheduler.bind_to_update_step(function(now: number)
 	CLASS.cached_value = now
 
+	-- TODO: not this
 	for timer in ALL_TIMERS do
-		change(timer)
+		stage_changes(timer)
 	end
 end)
 

@@ -6,10 +6,10 @@ const chrono = require("./types")
 const memory = require("../core_memory/types")
 
 const ExternalTime = require("./ExternalTime")
-const change = require("../core_graph/change")
 const depend = require("../core_graph/depend")
 const node_destructor = require("../core_graph/node_destructor")
 const peek = require("../core_state/peek")
+const stage_changes = require("../core_graph/stage_changes")
 
 type Self = {
 	external_time: chrono.ExternalTime,
@@ -32,7 +32,7 @@ const CLASS_MT = table.freeze({
 			self.reference_point = peek<<number>>(external_time) - self.cached_value
 			self.is_paused = false
 
-			change(self)
+			stage_changes(self)
 		end,
 		pause = function(self: Self)
 			if self.is_paused then
@@ -42,13 +42,13 @@ const CLASS_MT = table.freeze({
 			self.external_time:disable()
 			self.is_paused = true
 
-			change(self)
+			stage_changes(self)
 		end,
 		zero = function(self: Self)
 			self.reference_point = peek<<number>>(self.external_time)
 			self.cached_value = 0
 
-			change(self)
+			stage_changes(self)
 		end,
 
 		evaluate = function(self: Self)
