@@ -14,12 +14,12 @@ const ExternalLogger = require("../core_external/ExternalLogger")
 const log_warn = ExternalLogger.log_warn
 
 const Timer = require("../chrono/Timer")
-const change = require("../core_graph/change")
 const depend = require("../core_graph/depend")
-const evaluate = require("../core_graph/evaluate")
+const evaluate_node = require("../core_graph/evaluate_node")
 const is_similar = require("../core_state/is_similar")
 const node_destructor = require("../core_graph/node_destructor")
 const peek = require("../core_state/peek")
+const stage_changes = require("../core_graph/stage_changes")
 
 type Self<T> = {
 	goal: state.UsedAs<T>,
@@ -68,13 +68,13 @@ const CLASS_MT = table.freeze({
 			self.dynamics[index] = value
 			self.regenerate = true
 
-			change(self)
+			stage_changes(self)
 		end,
 		set_dynamics = function<T>(self: Self<T>, new_dynamics: { any }, at_index: number?)
 			table.move(new_dynamics, 1, #new_dynamics, at_index or 1, self.dynamics)
 			self.regenerate = true
 
-			change(self)
+			stage_changes(self)
 		end,
 		get_dynamic = function<T>(self: Self<T>, index: number)
 			return self.dynamics[index]
@@ -169,7 +169,7 @@ const function Motion<T>(
 
 	table.insert(scope, oldest_task)
 
-	evaluate(new_motion, true)
+	evaluate_node(new_motion, true)
 
 	return new_motion
 end

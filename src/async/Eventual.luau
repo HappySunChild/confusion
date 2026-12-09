@@ -15,16 +15,16 @@ const schedule_task_immediate = ExternalScheduler.schedule_task_immediate
 const ExternalLogger = require("../core_external/ExternalLogger")
 const log_error_nonfatal = ExternalLogger.log_error_nonfatal
 
-const cast_to_state = require("../core_state/cast_to_state")
-const change = require("../core_graph/change")
 const cleanup = require("../core_memory/cleanup")
 const depend = require("../core_graph/depend")
 const derive_scope = require("../core_memory/derive_scope")
-const evaluate = require("../core_graph/evaluate")
+const evaluate_node = require("../core_graph/evaluate_node")
 const is_similar = require("../core_state/is_similar")
+const is_state = require("../core_state/is_state")
 const node_destructor = require("../core_graph/node_destructor")
 const parse_error = require("../core_logging/parse_error")
 const peek = require("../core_state/peek")
+const stage_changes = require("../core_graph/stage_changes")
 
 type Self<T, S> = async.Eventual<T> & {
 	processor: async.EventualProcessor<S, T>,
@@ -66,7 +66,7 @@ const function generate_eventual_callbacks<T, S>(eventual: Self<T, S>): (state.U
 	const session_used = eventual.session_used
 
 	const function use(target: state.UsedAs<any>) -- using any to silence the nonsensical type error
-		if cast_to_state(target) ~= nil then
+		if is_state(target) then
 			depend(eventual, target)
 
 			session_used[target] = true
@@ -87,7 +87,7 @@ const function generate_eventual_callbacks<T, S>(eventual: Self<T, S>): (state.U
 
 		eventual.is_becoming = true -- gross flag but it works
 
-		change(eventual)
+		stage_changes(eventual)
 
 		for target in session_used do
 			depend(eventual, target)
@@ -171,7 +171,7 @@ const function Eventual<T, S>(scope: memory.Scope<S>, processor: async.EventualP
 	new_eventual.oldest_task = oldest_task
 	table.insert(scope, oldest_task)
 
-	evaluate(new_eventual, true)
+	evaluate_node(new_eventual, true)
 
 	return new_eventual
 end

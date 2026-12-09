@@ -8,8 +8,8 @@ const rbx_instances = require("../types")
 const ExternalLogger = require("../../core_external/ExternalLogger")
 const log_error_nonfatal = ExternalLogger.log_error_nonfatal
 
-const cast_to_state = require("../../core_state/cast_to_state")
 const cleanup = require("../../core_memory/cleanup")
+const is_state = require("../../core_state/is_state")
 const observe_immediate = require("../../core_graph/observe_immediate")
 const peek = require("../../core_state/peek")
 
@@ -87,7 +87,7 @@ const function process_child(
 		if actual_child ~= nil then
 			process_child(actual_child, parent, new_children, new_scopes, old_children, old_scopes)
 		end
-	elseif cast_to_state(child) ~= nil then -- STATE CASE
+	elseif is_state(child) then -- STATE CASE
 		child = child :: rbx_instances.ChildState
 
 		local child_scope = old_scopes[child]

@@ -17,7 +17,7 @@ end
 
 	https://fluff.blog/2024/04/16/monotonic-painting.html
 ]]
-const function evaluate(node: graph.GraphNode, force_computation: boolean?): boolean
+const function evaluate_node(node: graph.GraphNode, force_computation: boolean?): boolean
 	if node.validity == "busy" then
 		log_error(graph.infinite_loop)
 	end
@@ -35,7 +35,7 @@ const function evaluate(node: graph.GraphNode, force_computation: boolean?): boo
 	-- check dependencies to see if any of them have updated before use, if so then we need to be reevaluated
 	if not needs_computation then
 		for dependency in node.using do
-			evaluate(dependency, false)
+			evaluate_node(dependency, false)
 
 			if (dependency.cached_version :: number) > (node.absolute_version :: number) then
 				needs_computation = true
@@ -72,4 +72,4 @@ const function evaluate(node: graph.GraphNode, force_computation: boolean?): boo
 	return meaningfully_changed
 end
 
-return evaluate
+return evaluate_node

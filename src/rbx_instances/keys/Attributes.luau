@@ -6,14 +6,14 @@ const memory = require("../../core_memory/types")
 const rbx_instances = require("../types")
 const state = require("../../core_state/types")
 
-const cast_to_state = require("../../core_state/cast_to_state")
+const is_state = require("../../core_state/is_state")
 const observe = require("../../core_graph/observe")
 const peek = require("../../core_state/peek")
 
 const function apply_attribute(scope: memory.Scope, apply_to: Instance, attribute: string, value: state.UsedAs<any>)
 	apply_to:SetAttribute(attribute, peek(value))
 
-	if cast_to_state(value) ~= nil then
+	if is_state(value) then
 		observe(scope, value, function()
 			apply_to:SetAttribute(attribute, peek(value))
 		end)

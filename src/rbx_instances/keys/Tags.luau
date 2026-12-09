@@ -9,8 +9,8 @@ const state = require("../../core_state/types")
 const ExternalLogger = require("../../core_external/ExternalLogger")
 const log_error_nonfatal = ExternalLogger.log_error_nonfatal
 
-const cast_to_state = require("../../core_state/cast_to_state")
 const cleanup = require("../../core_memory/cleanup")
+const is_state = require("../../core_state/is_state")
 const observe_immediate = require("../../core_graph/observe_immediate")
 const peek = require("../../core_state/peek")
 
@@ -79,7 +79,7 @@ const function process_tag(
 
 		new_tags[tag] = true
 		old_tags[tag] = nil
-	elseif cast_to_state(tag) ~= nil then -- STATE CASE
+	elseif is_state(tag) then -- STATE CASE
 		tag = (tag :: any) :: state.StateNode<rbx_instances.Tag>
 
 		local tag_scope = old_scopes[tag]
