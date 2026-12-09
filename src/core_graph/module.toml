@@ -15,3 +15,8 @@ type = "core_graph.Observe"
 [exports.members.observe_immediate]
 source = "observe_immediate.luau"
 type = "core_graph.Observe"
+
+
+[exports.members.batch]
+source = "batch.luau"
+type = "core_graph.Batch"
