@@ -1,4 +1,7 @@
 --!strict
+--!native
+--!optimize 2
+
 const function xtypeof(value: any): string
 	const value_type = typeof(value)
 

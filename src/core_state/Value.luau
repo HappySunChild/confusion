@@ -5,9 +5,9 @@
 const memory = require("../core_memory/types")
 const state = require("./types")
 
-const change = require("../core_graph/change")
 const is_similar = require("./is_similar")
 const node_destructor = require("../core_graph/node_destructor")
+const stage_changes = require("../core_graph/stage_changes")
 
 type Self<T> = state.Value<T>
 
@@ -22,7 +22,7 @@ const CLASS_MT = table.freeze({
 			if not is_similar(new_value, self.cached_value) then
 				self.cached_value = new_value
 
-				change(self)
+				stage_changes(self)
 			end
 
 			return new_value
