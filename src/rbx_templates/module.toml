@@ -6,9 +6,9 @@ dependencies = ["core_external", "core_logging", "core_memory", "rbx_instances"]
 
 
 [exports.members.FromTemplate]
-source = "FromTemplate.luau"
-type = "rbx_templates.FromTemplateConstructor"
+source.path = "FromTemplate.luau"
+type.reference = "FromTemplateConstructor"
 
 [exports.members.QueryDescendants]
-source = "QueryDescendants.luau"
-type = "rbx_templates.QueryDescendants"
+source.path = "QueryDescendants.luau"
+type.reference = "QueryDescendants"

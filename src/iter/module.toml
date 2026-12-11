@@ -5,4 +5,4 @@ dependencies = ["core_memory", "core_state", "core_graph"]
 
 
 [exports.types."Iter<K, V>"]
-internal_name = "Iter<K, V>"
+reference = "Iter<K, V>"

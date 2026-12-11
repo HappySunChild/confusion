@@ -5,5 +5,5 @@ author = "HappySunChild (Eli)"
 dependencies = ["lerp", "colour"]
 
 [[exports.side_effects]]
-source = "register_lerp_types.luau"
+path = "register_lerp_types.luau"
 priority = 0

@@ -12,13 +12,13 @@ dependencies = [
 
 
 [exports.members.ForPairs]
-source = "ForPairs.luau"
-type = "iter_for.ForPairsConstructor"
+source.path = "ForPairs.luau"
+type.reference = "ForPairsConstructor"
 
 [exports.members.ForKeys]
-source = "ForKeys.luau"
-type = "iter_for.ForKeysConstructor"
+source.path = "ForKeys.luau"
+type.reference = "ForKeysConstructor"
 
 [exports.members.ForValues]
-source = "ForValues.luau"
-type = "iter_for.ForValuesConstructor"
+source.path = "ForValues.luau"
+type.reference = "ForValuesConstructor"

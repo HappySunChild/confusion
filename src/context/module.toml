@@ -5,9 +5,9 @@ dependencies = ["core_external", "core_logging"]
 
 
 [exports.types."Contextual<T>"]
-internal_name = "Contextual<T>"
+reference = "Contextual<T>"
 
 
 [exports.members.Contextual]
-source = "Contextual.luau"
-type = "context.ContextConstructor"
+source.path = "Contextual.luau"
+type.reference = "ContextConstructor"

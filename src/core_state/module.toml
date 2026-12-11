@@ -5,33 +5,33 @@ dependencies = ["core_external", "core_graph", "core_logging", "core_memory"]
 
 
 [exports.types."StateNode<T>"]
-internal_name = "StateNode<T>"
+reference = "StateNode<T>"
 
 [exports.types."UsedAs<T>"]
-internal_name = "UsedAs<T>"
+reference = "UsedAs<T>"
 
 [exports.types."Value<T>"]
-internal_name = "Value<T>"
+reference = "Value<T>"
 
 [exports.types."Computed<T>"]
-internal_name = "Computed<T>"
+reference = "Computed<T>"
 
 [exports.types.Use]
-internal_name = "Use"
+reference = "Use"
 
 
 [exports.members.Computed]
-source = "Computed.luau"
-type = "core_state.ComputedConstructor"
+source.path = "Computed.luau"
+type.reference = "ComputedConstructor"
 
 [exports.members.Value]
-source = "Value.luau"
-type = "core_state.ValueConstructor"
+source.path = "Value.luau"
+type.reference = "ValueConstructor"
 
 [exports.members.peek]
-source = "peek.luau"
-type = "core_state.Use"
+source.path = "peek.luau"
+type.reference = "Use"
 
 [exports.members.flatten]
-source = "flatten.luau"
-type = "core_state.Flatten"
+source.path = "flatten.luau"
+type.reference = "Flatten"

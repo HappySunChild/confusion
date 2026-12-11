@@ -9,17 +9,17 @@ consumers = ["scheduler"]
 
 
 [exports.types.TweenInfo]
-internal_name = "TweenInfo"
+reference = "TweenInfo"
 
 
 [exports.members.Tween]
-source = "Tween.luau"
-type = "motion_tweens.TweenConstructor"
+source.path = "Tween.luau"
+type.reference = "TweenConstructor"
 
 [exports.members.TweenInfo]
-source = "TweenInfo.luau"
-type = "motion_tweens.TweenInfoConstructor"
+source.path = "TweenInfo.luau"
+type.reference = "TweenInfoConstructor"
 
 [exports.members.easing_styles]
-source = "easing_styles.luau"
-type = "motion_tweens.EasingStyles"
+source.path = "easing_styles.luau"
+type.reference = "EasingStyles"

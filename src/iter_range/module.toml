@@ -12,5 +12,5 @@ dependencies = [
 
 
 [exports.members.ForRange]
-source = "ForRange.luau"
-type = "iter_range.ForRangeConstructor"
+source.path = "ForRange.luau"
+type.reference = "ForRangeConstructor"

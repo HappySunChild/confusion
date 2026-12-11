@@ -9,9 +9,9 @@ consumers = ["scheduler"]
 
 
 [exports.types.Timer]
-internal_name = "Timer"
+reference = "Timer"
 
 
 [exports.members.Timer]
-source = "Timer.luau"
-type = "chrono.TimerConstructor"
+source.path = "Timer.luau"
+type.reference = "TimerConstructor"

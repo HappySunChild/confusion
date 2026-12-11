@@ -16,9 +16,9 @@ consumers = ["scheduler"]
 
 
 [exports.types."Motion<T>"]
-internal_name = "Motion<T>"
+reference = "Motion<T>"
 
 
 [exports.members.Motion]
-source = "Motion.luau"
-type = "motion.MotionConstructor"
+source.path = "Motion.luau"
+type.reference = "MotionConstructor"

@@ -12,52 +12,52 @@ dependencies = [
 
 
 [exports.types."SpecialKey<T = string>"]
-internal_name = "SpecialKey<T>"
+reference = "SpecialKey<T>"
 
 [exports.types.Child]
-internal_name = "Child"
+reference = "Child"
 
 
 [exports.members.New]
-source = "New.luau"
-type = "rbx_instances.NewConstructor"
+source.path = "New.luau"
+type.reference = "NewConstructor"
 
 [exports.members.Hydrate]
-source = "Hydrate.luau"
-type = "rbx_instances.HydrateConstructor"
+source.path = "Hydrate.luau"
+type.reference = "HydrateConstructor"
 
 [exports.members.AttributeChange]
-source = "keys/AttributeChange.luau"
-type = "(attribute: string) -> rbx_instances.SpecialKey<\"AttributeChange\">"
+source.path = "keys/AttributeChange.luau"
+type.literal = "(attribute: string) -> SpecialKey<\"AttributeChange\">"
 
 [exports.members.AttributeOut]
-source = "keys/AttributeOut.luau"
-type = "(attribute: string) -> rbx_instances.SpecialKey<\"AttributeOut\">"
+source.path = "keys/AttributeOut.luau"
+type.literal = "(attribute: string) -> SpecialKey<\"AttributeOut\">"
 
 [exports.members.Attributes]
-source = "keys/Attributes.luau"
-type = "rbx_instances.SpecialKey<\"Attributes\">"
+source.path = "keys/Attributes.luau"
+type.reference = "SpecialKey<\"Attributes\">"
 
 [exports.members.Children]
-source = "keys/Children.luau"
-type = "rbx_instances.SpecialKey<\"Children\">"
+source.path = "keys/Children.luau"
+type.reference = "SpecialKey<\"Children\">"
 
 [exports.members.OnChange]
-source = "keys/OnChange.luau"
-type = "(property: string) -> rbx_instances.SpecialKey<\"OnChange\">"
+source.path = "keys/OnChange.luau"
+type.literal = "(property: string) -> SpecialKey<\"OnChange\">"
 
 [exports.members.OnEvent]
-source = "keys/OnEvent.luau"
-type = "(event: string) -> rbx_instances.SpecialKey<\"OnEvent\">"
+source.path = "keys/OnEvent.luau"
+type.literal = "(event: string) -> SpecialKey<\"OnEvent\">"
 
 [exports.members.Out]
-source = "keys/Out.luau"
-type = "(property: string) -> rbx_instances.SpecialKey<\"Out\">"
+source.path = "keys/Out.luau"
+type.literal = "(property: string) -> SpecialKey<\"Out\">"
 
 [exports.members.Refs]
-source = "keys/Refs.luau"
-type = "rbx_instances.SpecialKey<\"Refs\">"
+source.path = "keys/Refs.luau"
+type.reference = "SpecialKey<\"Refs\">"
 
 [exports.members.Tags]
-source = "keys/Tags.luau"
-type = "rbx_instances.SpecialKey<\"Tags\">"
+source.path = "keys/Tags.luau"
+type.reference = "SpecialKey<\"Tags\">"

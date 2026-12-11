@@ -5,25 +5,25 @@ dependencies = ["core_external"]
 
 
 [exports.types."Scope<T = Confusion>"]
-internal_name = "Scope<T>"
+reference = "Scope<T>"
 
 
 [exports.members.scoped]
-source = "scoped.luau"
-type = "core_memory.Scoped"
+source.path = "scoped.luau"
+type.reference = "Scoped"
 
 [exports.members.derive_scope]
-source = "derive_scope.luau"
-type = "core_memory.Scoped"
+source.path = "derive_scope.luau"
+type.reference = "Scoped"
 
 [exports.members.inner_scope]
-source = "inner_scope.luau"
-type = "core_memory.Scoped"
+source.path = "inner_scope.luau"
+type.reference = "Scoped"
 
 [exports.members.cleanup]
-source = "cleanup.luau"
-type = "core_memory.Cleanup"
+source.path = "cleanup.luau"
+type.reference = "Cleanup"
 
 [exports.members.insert]
-source = "insert.luau"
-type = "core_memory.Insert"
+source.path = "insert.luau"
+type.reference = "Insert"

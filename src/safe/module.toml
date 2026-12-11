@@ -4,5 +4,5 @@ author = "HappySunChild (Eli)"
 
 
 [exports.members.safe]
-source = "safe.luau"
-type = "safe.Safe"
+source.path = "safe.luau"
+type.reference = "Safe"

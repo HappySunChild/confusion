@@ -11,9 +11,9 @@ dependencies = [
 
 
 [exports.types."Chain<S, T = unknown>"]
-internal_name = "Chain<T, S>"
+reference = "Chain<T, S>"
 
 
 [exports.members.Chain]
-source = "Chain.luau"
-type = "chain.ChainConstructor"
+source.path = "Chain.luau"
+type.reference = "ChainConstructor"

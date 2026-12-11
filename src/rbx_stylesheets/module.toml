@@ -6,29 +6,29 @@ dependencies = ["core_graph", "core_memory", "core_state", "rbx_instances"]
 
 
 [exports.members.StyleSheet]
-source = "StyleSheet.luau"
-type = "rbx_stylesheets.StyleSheetConstructor"
+source.path = "StyleSheet.luau"
+type.reference = "StyleSheetConstructor"
 
 [exports.members.StyleRule]
-source = "StyleRule.luau"
-type = "rbx_stylesheets.StyleRuleConstructor"
+source.path = "StyleRule.luau"
+type.reference = "StyleRuleConstructor"
 
 [exports.members.StyleSheetDerives]
-source = "keys/StyleSheetDerives.luau"
-type = "rbx_instances.SpecialKey<\"StyleSheetDerives\">"
+source.path = "keys/StyleSheetDerives.luau"
+type.literal = "rbx_instances.SpecialKey<\"StyleSheetDerives\">"
 
 [exports.members.StyleRuleProperties]
-source = "keys/StyleRuleProperties.luau"
-type = "rbx_instances.SpecialKey<\"StyleRuleProperties\">"
+source.path = "keys/StyleRuleProperties.luau"
+type.literal = "rbx_instances.SpecialKey<\"StyleRuleProperties\">"
 
 [exports.members.StyleRuleTransitions]
-source = "keys/StyleRuleTransitions.luau"
-type = "rbx_instances.SpecialKey<\"StyleRuleTransitions\">"
+source.path = "keys/StyleRuleTransitions.luau"
+type.literal = "rbx_instances.SpecialKey<\"StyleRuleTransitions\">"
 
 [exports.members.StyleLink]
-source = "keys/StyleLink.luau"
-type = "rbx_instances.SpecialKey<\"StyleLink\">"
+source.path = "keys/StyleLink.luau"
+type.literal = "rbx_instances.SpecialKey<\"StyleLink\">"
 
 [exports.members.StyleRules]
-source = "keys/StyleRules.luau"
-type = "rbx_instances.SpecialKey<\"StyleRules\">"
+source.path = "keys/StyleRules.luau"
+type.literal = "rbx_instances.SpecialKey<\"StyleRules\">"

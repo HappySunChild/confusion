@@ -15,5 +15,5 @@ consumers = ["scheduler"]
 
 
 [exports.members.Spring]
-source = "Spring.luau"
-type = "motion_springs.SpringConstructor"
+source.path = "Spring.luau"
+type.reference = "SpringConstructor"

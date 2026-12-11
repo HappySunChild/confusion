@@ -15,13 +15,13 @@ consumers = ["scheduler"]
 
 
 [exports.types."Eventual<T>"]
-internal_name = "Eventual<T>"
+reference = "Eventual<T>"
 
 
 [exports.members.Eventual]
-source = "Eventual.luau"
-type = "async.EventualConstructor"
+source.path = "Eventual.luau"
+type.reference = "EventualConstructor"
 
 [exports.members.await]
-source = "await.luau"
-type = "async.Await"
+source.path = "await.luau"
+type.reference = "Await"

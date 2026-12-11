@@ -5,13 +5,13 @@ dependencies = ["core_memory", "core_logging", "core_external"]
 
 
 [exports.types.GraphNode]
-internal_name = "GraphNode"
+reference = "GraphNode"
 
 
 [exports.members.observe]
-source = "observe.luau"
-type = "core_graph.Observe"
+source.path = "observe.luau"
+type.reference = "Observe"
 
 [exports.members.observe_immediate]
-source = "observe_immediate.luau"
-type = "core_graph.Observe"
+source.path = "observe_immediate.luau"
+type.reference = "Observe"

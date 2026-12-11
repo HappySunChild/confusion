@@ -5,5 +5,6 @@ author = "HappySunChild (Eli)"
 dependencies = ["core_external", "core_logging"]
 
 
-[external]
-providers = { logger_source = "RobloxLogger.luau", scheduler_source = "RobloxScheduler.luau" }
+[external.providers]
+logger_source.path = "RobloxLogger.luau"
+scheduler_source.path = "RobloxScheduler.luau"
