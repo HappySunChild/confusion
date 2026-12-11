@@ -8,3 +8,12 @@ dependencies = ["core_external", "core_logging"]
 [external.providers]
 logger_source.path = "RobloxLogger.luau"
 scheduler_source.path = "RobloxScheduler.luau"
+
+
+[[exports.side_effects]]
+path = "register_logger_methods.luau"
+priority = 1e10
+
+[[exports.side_effects]]
+path = "register_scheduler_methods.luau"
+priority = 1e10
