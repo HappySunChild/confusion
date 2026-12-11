@@ -9,30 +9,36 @@ class Runtime(enum.Enum):
     Roblox = "roblox"
 
 
-class ModuleTypeExport(BaseModel):
-    internal_name: str
+class ModuleValueSource(BaseModel):
+    path: str
+    index: str | None = None
 
 
-class ModuleMemberExport(BaseModel):
-    source: str
-    type: str
+class ModuleType(BaseModel):
+    reference: str | None = None
+    literal: str | None = None
+
+
+class ModuleValueExport(BaseModel):
+    source: ModuleValueSource
+    type: ModuleType
 
 
 class ModuleSideEffect(BaseModel):
-    source: str
+    path: str
     priority: int = 0
 
 
 class ModuleExports(BaseModel):
-    types: dict[str, ModuleTypeExport] = Field(default_factory=dict)
-    members: dict[str, ModuleMemberExport] = Field(default_factory=dict)
+    types: dict[str, ModuleType] = Field(default_factory=dict)
+    members: dict[str, ModuleValueExport] = Field(default_factory=dict)
     side_effects: list[ModuleSideEffect] = Field(default_factory=list)
 
 
 class ModuleExternalProviders(BaseModel):
-    logger_source: str | None = None
-    scheduler_source: str | None = None
-    debugger_source: str | None = None
+    logger_source: ModuleValueSource | None = None
+    scheduler_source: ModuleValueSource | None = None
+    debugger_source: ModuleValueSource | None = None
 
 
 class ModuleExternals(BaseModel):
@@ -53,9 +59,6 @@ class ConfusionModule(BaseModel):
     external: ModuleExternals = Field(default_factory=ModuleExternals)
 
     supplies_types: bool
-
-    def require(self, source_path: str) -> str:
-        return f'require("@self/{self.id}/{source_path.removesuffix(".luau")}")'
 
 
 class ConfusionPackage(BaseModel):

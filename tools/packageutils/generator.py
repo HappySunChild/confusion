@@ -1,7 +1,7 @@
 from collections.abc import Iterable
 
 from .discovery import TYPES_LUAU_FILE_NAME
-from .models import ConfusionModule
+from .models import ConfusionModule, ModuleType, ModuleValueSource
 
 
 def _join_sections(*sections: list[str]) -> str:
@@ -32,29 +32,51 @@ def _append_module_section(
     target.extend((f"-- {label}", *ls, ""))
 
 
+def _gen_require_expr_str(module: ConfusionModule, path: str) -> str:
+    return f'require("@self/{module.id}/{path.removesuffix(".luau")}")'
+
+
+def _gen_require_expr_vs(
+    module: ConfusionModule, source: ModuleValueSource
+) -> str:
+    base_require = _gen_require_expr_str(module, source.path)
+
+    if source.index is None:
+        return base_require
+    return base_require + f'["{source.index.replace('"', '\\"')}"]'
+
+
+def _gen_module_type(module: ConfusionModule, type: ModuleType) -> str:
+    if type.literal:
+        return type.literal
+    if type.reference:
+        return f"{module.id}.{type.reference}"
+    return "unknown"
+
+
 def _generate_external_provisions_header(
     selection: dict[str, ConfusionModule],
 ) -> tuple[list[str], list[str]]:
     provider_mod = _determine_provider_module(selection)
 
     if not provider_mod or not provider_mod.external.providers:
-        return [], []
+        return [], ["no external provider module"]
 
-    core_external_mod = selection["core_external"]
     providers = provider_mod.external.providers
 
     scheduler_src = providers.scheduler_source
     logger_src = providers.logger_source
     debugger_src = providers.debugger_source
 
+    # this needs to die
     return [
-        f"{core_external_mod.require('ExternalScheduler')}.set_scheduler({provider_mod.require(scheduler_src)})"
+        f'require("@self/core_external/ExternalScheduler").set_scheduler({_gen_require_expr_vs(provider_mod, scheduler_src)})'
         if scheduler_src
         else "-- no external scheduler",
-        f"{core_external_mod.require('ExternalLogger')}.set_logger({provider_mod.require(logger_src)})"
+        f'require("@self/core_external/ExternalLogger").set_logger({_gen_require_expr_vs(provider_mod, logger_src)})'
         if logger_src
         else "-- no external logger",
-        f"{core_external_mod.require('ExternalDebugger')}.set_debugger({provider_mod.require(debugger_src)})"
+        f'require("@self/core_external/ExternalDebugger").set_debugger({_gen_require_expr_vs(provider_mod, debugger_src)})'
         if debugger_src
         else "-- no external debugger",
     ], [
@@ -91,17 +113,17 @@ def _generate_type_exports(selection: dict[str, ConfusionModule]) -> list[str]:
     type_exports: list[str] = []
 
     for module in selection.values():
-        if (
-            module.supplies_types and module.exports.types
-        ) or module.exports.members:
+        if module.supplies_types and (
+            module.exports.types or module.exports.members
+        ):
             _append_module_section(
                 type_exports,
                 module.name,
                 (
-                    f"const {module.id} = {module.require(TYPES_LUAU_FILE_NAME)}",
+                    f"const {module.id} = {_gen_require_expr_str(module, TYPES_LUAU_FILE_NAME)}",
                     *(
-                        f"export type {export_name} = {module.id}.{item.internal_name}"
-                        for export_name, item in module.exports.types.items()
+                        f"export type {export_name} = {_gen_module_type(module, type)}"
+                        for export_name, type in module.exports.types.items()
                     ),
                 ),
             )
@@ -119,8 +141,8 @@ def _generate_confusion_type(
             type_members,
             module.name,
             (
-                f"{export_name}: {item.type},"
-                for export_name, item in module.exports.members.items()
+                f"{export_name}: {_gen_module_type(module, member.type)},"
+                for export_name, member in module.exports.members.items()
             ),
         )
 
@@ -134,21 +156,23 @@ def _generate_confusion_type(
 def _generate_runtime_exports(
     selection: dict[str, ConfusionModule],
 ) -> list[str]:
-    runtime_members: list[str] = []
+    runtime_members_lines: list[str] = []
 
     for module in selection.values():
         _append_module_section(
-            runtime_members,
+            runtime_members_lines,
             module.name,
             (
-                (f"{export_name} = {module.require(item.source)},")
-                for export_name, item in module.exports.members.items()
+                (
+                    f"{export_name} = {_gen_require_expr_vs(module, member.source)},"
+                )
+                for export_name, member in module.exports.members.items()
             ),
         )
 
     return [
         "return {",
-        *(f"\t{line}" for line in runtime_members),
+        *(f"\t{line}" for line in runtime_members_lines),
         "} :: Confusion",
     ]
 
@@ -161,7 +185,7 @@ def _generate_side_effects(selection: dict[str, ConfusionModule]) -> list[str]:
             side_effects,
             module.name,
             (
-                module.require(side_effect.source)
+                _gen_require_expr_str(module, side_effect.path)
                 for side_effect in sorted(
                     module.exports.side_effects,
                     key=lambda x: x.priority,
@@ -173,21 +197,28 @@ def _generate_side_effects(selection: dict[str, ConfusionModule]) -> list[str]:
     return side_effects
 
 
+def _generate_module_subsection(
+    selection: dict[str, ConfusionModule],
+) -> list[str]:
+    name_padding = max(len(module.name) for module in selection.values())
+    id_padding = max(len(module.id) for module in selection.values()) + 2
+
+    return [
+        f"total module count: {len(selection)}",
+        "included modules:",
+        *(
+            f"\t{mod.name:{name_padding}} {f'({mod.id})':{id_padding}} - {mod.description}"
+            for mod in selection.values()
+        ),
+    ]
+
+
 def generate_package_init_source(
     selection: dict[str, ConfusionModule],
     name: str,
     author: str,
     repository: str,
 ) -> str:
-    module_header_subsection: list[str] = [
-        f"total module count: {len(selection)}",
-        "included modules:",
-        *(
-            f"\t{mod.name:20} {f'({mod.id})':20} - {mod.description}"
-            for mod in selection.values()
-        ),
-    ]
-
     external_provisions, external_subsection = (
         _generate_external_provisions_header(selection)
     )
@@ -197,7 +228,7 @@ def generate_package_init_source(
         author,
         repository,
         {
-            "MODULE STATISTICS": module_header_subsection,
+            "MODULE STATISTICS": _generate_module_subsection(selection),
             "EXTERNAL STATISTICS": external_subsection,
         },
     )

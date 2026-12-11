@@ -8,7 +8,7 @@ from .generator import generate_package_init_source
 from .models import ConfusionModule, ConfusionPackage
 from .validation import validate_modules
 
-logger = logging.getLogger(__name__)
+LOGGER = logging.getLogger(__name__)
 
 
 def build_package(
@@ -35,26 +35,26 @@ def build_package(
                 f"Package destination is not a regular directory: '{target_path}'"
             )
 
-        logger.warning("Removing existing package directory '%s'", target_path)
+        LOGGER.warning("Removing existing package directory '%s'", target_path)
         shutil.rmtree(target_path)
 
-    logger.debug("Creating package directory '%s'", target_path)
+    LOGGER.debug("Creating package directory '%s'", target_path)
 
     target_path.mkdir(parents=True, exist_ok=True)
 
     with open(target_path / "init.luau", "w") as f:
-        logger.debug("Generating package `init.luau` source and file")
+        LOGGER.debug("Generating package `init.luau` source and file")
         f.write(
             generate_package_init_source(
                 selection, package_name, author, repository
             )
         )
 
-    logger.debug("Copying over specified modules begin...")
+    LOGGER.debug("Copying over specified modules begin...")
     for mod in selection.values():
         module_target_path = target_path / mod.id
 
-        logger.debug(
+        LOGGER.debug(
             "Copying module directory '%s' ('%s' -> '%s')",
             mod.id,
             mod.source_dir,
@@ -63,14 +63,14 @@ def build_package(
         shutil.copytree(mod.source_dir, module_target_path, dirs_exist_ok=True)
         os.remove(module_target_path / MODULE_CONFIG_FILE_NAME)
 
-    logger.debug("Adding notices to mirrored package modules begin...")
+    LOGGER.debug("Adding notices to mirrored package modules begin...")
     for file_path in target_path.rglob("*.luau"):
         if not file_path.is_file():
             continue
 
         temp_file_path = file_path.parent / f"{file_path.name}_temp"
 
-        logger.debug("Adding notice to '%s'", file_path)
+        LOGGER.debug("Adding notice to '%s'", file_path)
 
         with (
             open(temp_file_path, "w", encoding="utf8") as temp_file,

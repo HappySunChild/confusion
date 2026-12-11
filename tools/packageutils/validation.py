@@ -40,17 +40,17 @@ def validate_modules(modules: dict[str, ConfusionModule]) -> None:
                 missing_modules.add(required_module_id)
 
         for name, export_member in module.exports.members.items():
-            export_source_path = module.source_dir / export_member.source
+            export_source_path = module.source_dir / export_member.source.path
             if not export_source_path.is_file():
                 raise ModulesValidationException(
                     f"Module '{module_id}' export member '{name}' points to an invalid/missing source file: '{export_source_path}'"
                 )
 
         for side_effect in module.exports.side_effects:
-            side_effect_source_path = module.source_dir / side_effect.source
+            side_effect_source_path = module.source_dir / side_effect.path
             if not side_effect_source_path.is_file():
                 raise ModulesValidationException(
-                    f"Module '{module_id}' side effect '{side_effect.source}' points to an invalid/missing source file: '{side_effect_source_path}'"
+                    f"Module '{module_id}' side effect '{side_effect.path}' points to an invalid/missing source file: '{side_effect_source_path}'"
                 )
 
     if len(missing_modules) > 0:

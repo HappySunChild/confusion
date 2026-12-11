@@ -4,9 +4,9 @@ from .models import (
     ConfusionModule,
     ConfusionPackage,
     ModuleExternalProviders,
-    ModuleMemberExport,
     ModuleSideEffect,
-    ModuleTypeExport,
+    ModuleType,
+    ModuleValueExport,
 )
 from .validation import ModulesValidationException, validate_modules
 
@@ -14,9 +14,9 @@ __all__ = [
     "ConfusionModule",
     "ConfusionPackage",
     "ModuleExternalProviders",
-    "ModuleMemberExport",
     "ModuleSideEffect",
-    "ModuleTypeExport",
+    "ModuleType",
+    "ModuleValueExport",
     "ModulesValidationException",
     "build_package",
     "build_package_from_package",
