@@ -4,8 +4,8 @@
 
 const memory = require("./types")
 
-const ExternalDebug = require("../core_external/ExternalDebug")
-const untrack_scope = ExternalDebug.untrack_scope
+const ExternalDebugger = require("../core_external/ExternalDebugger")
+const untrack_scope = ExternalDebugger.untrack_scope
 
 const ExternalLogger = require("../core_external/ExternalLogger")
 const log_error = ExternalLogger.log_error

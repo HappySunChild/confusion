@@ -3,7 +3,6 @@ from .discovery import discover_available_modules
 from .models import (
     ConfusionModule,
     ConfusionPackage,
-    ModuleExternalProviders,
     ModuleSideEffect,
     ModuleType,
     ModuleValueExport,
@@ -13,7 +12,6 @@ from .validation import ModulesValidationException, validate_modules
 __all__ = [
     "ConfusionModule",
     "ConfusionPackage",
-    "ModuleExternalProviders",
     "ModuleSideEffect",
     "ModuleType",
     "ModuleValueExport",

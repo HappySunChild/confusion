@@ -4,10 +4,6 @@ author = "HappySunChild (Eli)"
 dependencies = ["core_external", "core_memory", "core_state"]
 
 
-[external]
-consumers = ["scheduler"]
-
-
 [exports.types.Timer]
 reference = "Timer"
 

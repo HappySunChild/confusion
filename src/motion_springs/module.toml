@@ -10,9 +10,6 @@ dependencies = [
 	"motion",
 ]
 
-[external]
-consumers = ["scheduler"]
-
 
 [exports.members.Spring]
 source.path = "Spring.luau"

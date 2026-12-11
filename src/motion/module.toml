@@ -11,10 +11,6 @@ dependencies = [
 ]
 
 
-[external]
-consumers = ["scheduler"]
-
-
 [exports.types."Motion<T>"]
 reference = "Motion<T>"
 

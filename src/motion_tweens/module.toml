@@ -4,10 +4,6 @@ author = "HappySunChild (Eli)"
 dependencies = ["core_memory", "core_state", "lerp", "motion"]
 
 
-[external]
-consumers = ["scheduler"]
-
-
 [exports.types.TweenInfo]
 reference = "TweenInfo"
 
