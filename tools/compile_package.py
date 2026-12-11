@@ -46,7 +46,7 @@ args = parser.parse_args()
 package_config_path = Path(args.package_config_path).resolve()
 output_dir = Path(args.output_dir).resolve()
 
-logger = logging.getLogger(__name__)
+LOGGER = logging.getLogger(__name__)
 
 logging.basicConfig(
     level=logging.DEBUG if args.verbose else logging.INFO,
@@ -79,9 +79,9 @@ if args.print_source:
 if args.dry_check:
     try:
         validate_modules(specified_modules)
-        logger.info("Check succeeded!")
+        LOGGER.info("Check succeeded!")
     except ModulesValidationException as e:
-        logger.error("Check failed: %s", e)
+        LOGGER.error("Check failed: %s", e)
 
     sys.exit()
 
@@ -94,4 +94,4 @@ build_package(
     overwrite=args.overwrite,
 )
 
-logger.info("Package built successfully!")
+LOGGER.info("Package built successfully!")
