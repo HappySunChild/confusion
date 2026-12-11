@@ -1,6 +1,6 @@
 {
 	"languageMode": "nonstrict",
 	"aliases": {
-		"fusion": "./src"
+		"rawsrc": "./src"
 	}
 }
