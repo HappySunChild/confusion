@@ -1,3 +1,7 @@
+--!strict
+--!native
+--!optimize 2
+
 const logging = require("./types")
 
 const function format_context(message: string, context: logging.LogContext): string

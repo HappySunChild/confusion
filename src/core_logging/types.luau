@@ -1,3 +1,5 @@
+--!strict
+
 export type LogContext = { [string]: any }
 
 export type Error = {

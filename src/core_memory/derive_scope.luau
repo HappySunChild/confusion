@@ -4,8 +4,8 @@
 
 const memory = require("./types")
 
-const ExternalDebug = require("../core_external/ExternalDebug")
-const track_scope = ExternalDebug.track_scope
+const ExternalDebugger = require("../core_external/ExternalDebugger")
+const track_scope = ExternalDebugger.track_scope
 
 const merge = require("./merge")
 
