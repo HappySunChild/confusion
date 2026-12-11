@@ -10,10 +10,6 @@ dependencies = [
 ]
 
 
-[external]
-consumers = ["scheduler"]
-
-
 [exports.types."Eventual<T>"]
 reference = "Eventual<T>"
 

@@ -6,4 +6,4 @@ dependencies = ["lerp", "colour"]
 
 [[exports.side_effects]]
 path = "register_lerp_types.luau"
-priority = 0
+priority = 400
