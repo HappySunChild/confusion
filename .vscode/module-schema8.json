@@ -1,0 +1,192 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "title": "confusion-module",
+    "type": "object",
+    "properties": {
+        "author": {
+            "description": "The author of this module.",
+            "type": "string"
+        },
+        "name": {
+            "description": "The label to use in auto-packager comments. Defaults to the id.",
+            "type": "string"
+        },
+        "description": {
+            "description": "A brief description of what this module does and provides.",
+            "type": "string"
+        },
+        "runtime": {
+            "description": "A string indicating what runtime/platform this module is meant to be used with. Defaults to 'Luau'.",
+            "type": [
+                "string",
+                "null"
+            ],
+            "enum": [
+                "roblox",
+                "luau"
+            ]
+        },
+        "dependencies": {
+            "description": "The ids of other modules that this module is dependant on.",
+            "type": [
+                "array"
+            ],
+            "items": {
+                "type": "string"
+            }
+        },
+        "exports": {
+            "type": "object",
+            "properties": {
+                "types": {
+                    "description": "The types that this module publically exports. This is structured as a mapping of export names to internal types.",
+                    "type": "object",
+                    "additionalProperties": {
+                        "$ref": "#/$defs/module_type"
+                    }
+                },
+                "members": {
+                    "description": "The runtime values that this module publically exports. This is structured as a mapping of export names to internal members.",
+                    "type": "object",
+                    "additionalProperties": {
+                        "$ref": "#/$defs/export_runtime_member"
+                    }
+                },
+                "side_effects": {
+                    "description": "A list of modules that perform side effects upon confusion's initialization.",
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/$defs/module_side_effect"
+                    }
+                }
+            }
+        },
+        "external": {
+            "type": "object",
+            "properties": {
+                "providers": {
+                    "description": "The external providers this module provides. External providers are interfaces for certain aspects of a runtime, such as: a task scheduler, logging and debugging",
+                    "type": [
+                        "object",
+                        "null"
+                    ],
+                    "properties": {
+                        "logger_source": {
+                            "$ref": "#/$defs/module_value_source"
+                        },
+                        "scheduler_source": {
+                            "$ref": "#/$defs/module_value_source"
+                        },
+                        "debugger_source": {
+                            "$ref": "#/$defs/module_value_source"
+                        }
+                    }
+                },
+                "consumers": {
+                    "description": "The set of external providers that this module requires to function.",
+                    "type": "array",
+                    "items": {
+                        "enum": [
+                            "debugger",
+                            "scheduler",
+                            "logger"
+                        ]
+                    },
+                    "uniqueItems": true
+                }
+            }
+        }
+    },
+    "$defs": {
+        "module_value_source": {
+            "description": "Describes the source of this runtime member.",
+            "type": "object",
+            "properties": {
+                "path": {
+                    "description": "The relative path to the Luau module that returns the value.",
+                    "type": "string"
+                },
+                "index": {
+                    "description": "The index of the module to use. `null` indicates that the module itself should be used.",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                }
+            },
+            "required": [
+                "path"
+            ],
+            "additionalProperties": false
+        },
+        "module_type": {
+            "description": "Describes a type supplied by a module.",
+            "oneOf": [
+                {
+                    "type": "object",
+                    "properties": {
+                        "reference": {
+                            "description": "The non-qualified name of the type from the module to export. Ex: `SomeType` instead of `module.SomeType`",
+                            "type": [
+                                "string",
+                                "null"
+                            ]
+                        }
+                    },
+                    "required": [
+                        "reference"
+                    ]
+                },
+                {
+                    "type": "object",
+                    "properties": {
+                        "literal": {
+                            "description": "A literal type string. Ex: `number` is the number type, not a string singleton type `\"number\"`",
+                            "type": [
+                                "string",
+                                "null"
+                            ]
+                        }
+                    },
+                    "required": [
+                        "literal"
+                    ]
+                }
+            ]
+        },
+        "module_side_effect": {
+            "type": "object",
+            "description": "Describes a side effect executed by this module.",
+            "properties": {
+                "path": {
+                    "type": "string",
+                    "description": "The relative path to the Luau module that executes the side effect."
+                },
+                "priority": {
+                    "type": [
+                        "number",
+                        "null"
+                    ],
+                    "description": "The absolute priority of the side effect."
+                }
+            }
+        },
+        "export_runtime_member": {
+            "type": "object",
+            "properties": {
+                "source": {
+                    "$ref": "#/$defs/module_value_source"
+                },
+                "type": {
+                    "description": "The type associated with the export table's concrete type.",
+                    "$ref": "#/$defs/module_type"
+                }
+            },
+            "required": [
+                "source",
+                "type"
+            ],
+            "additionalProperties": false
+        }
+    }
+}
