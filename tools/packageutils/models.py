@@ -35,17 +35,6 @@ class ModuleExports(BaseModel):
     side_effects: list[ModuleSideEffect] = Field(default_factory=list)
 
 
-class ModuleExternalProviders(BaseModel):
-    logger_source: ModuleValueSource | None = None
-    scheduler_source: ModuleValueSource | None = None
-    debugger_source: ModuleValueSource | None = None
-
-
-class ModuleExternals(BaseModel):
-    providers: ModuleExternalProviders | None = None
-    consumers: set[str] = Field(default_factory=set)
-
-
 class ConfusionModule(BaseModel):
     source_dir: Path
 
@@ -56,7 +45,6 @@ class ConfusionModule(BaseModel):
     dependencies: set[str] = Field(default_factory=set)
 
     exports: ModuleExports = Field(default_factory=ModuleExports)
-    external: ModuleExternals = Field(default_factory=ModuleExternals)
 
     supplies_types: bool
 

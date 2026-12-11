@@ -60,41 +60,6 @@
                     }
                 }
             }
-        },
-        "external": {
-            "type": "object",
-            "properties": {
-                "providers": {
-                    "description": "The external providers this module provides. External providers are interfaces for certain aspects of a runtime, such as: a task scheduler, logging and debugging",
-                    "type": [
-                        "object",
-                        "null"
-                    ],
-                    "properties": {
-                        "logger_source": {
-                            "$ref": "#/$defs/module_value_source"
-                        },
-                        "scheduler_source": {
-                            "$ref": "#/$defs/module_value_source"
-                        },
-                        "debugger_source": {
-                            "$ref": "#/$defs/module_value_source"
-                        }
-                    }
-                },
-                "consumers": {
-                    "description": "The set of external providers that this module requires to function.",
-                    "type": "array",
-                    "items": {
-                        "enum": [
-                            "debugger",
-                            "scheduler",
-                            "logger"
-                        ]
-                    },
-                    "uniqueItems": true
-                }
-            }
         }
     },
     "$defs": {

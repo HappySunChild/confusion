@@ -10,15 +10,6 @@ def _join_sections(*sections: list[str]) -> str:
     )
 
 
-def _determine_provider_module(
-    selection: dict[str, ConfusionModule],
-) -> ConfusionModule | None:
-    # TODO: something more sophisticated
-    for mod in selection.values():
-        if mod.external.providers is not None:
-            return mod
-
-
 def _append_module_section(
     target: list[str],
     label: str,
@@ -52,39 +43,6 @@ def _gen_module_type(module: ConfusionModule, type: ModuleType) -> str:
     if type.reference:
         return f"{module.id}.{type.reference}"
     return "unknown"
-
-
-def _generate_external_provisions_header(
-    selection: dict[str, ConfusionModule],
-) -> tuple[list[str], list[str]]:
-    provider_mod = _determine_provider_module(selection)
-
-    if not provider_mod or not provider_mod.external.providers:
-        return [], ["no external provider module"]
-
-    providers = provider_mod.external.providers
-
-    scheduler_src = providers.scheduler_source
-    logger_src = providers.logger_source
-    debugger_src = providers.debugger_source
-
-    # this needs to die
-    return [
-        f'require("@self/core_external/ExternalScheduler").set_scheduler({_gen_require_expr_vs(provider_mod, scheduler_src)})'
-        if scheduler_src
-        else "-- no external scheduler",
-        f'require("@self/core_external/ExternalLogger").set_logger({_gen_require_expr_vs(provider_mod, logger_src)})'
-        if logger_src
-        else "-- no external logger",
-        f'require("@self/core_external/ExternalDebugger").set_debugger({_gen_require_expr_vs(provider_mod, debugger_src)})'
-        if debugger_src
-        else "-- no external debugger",
-    ], [
-        f"module: {provider_mod.id}",
-        f"has scheduler: {'yes' if scheduler_src else 'no'}",
-        f"has logger: {'yes' if logger_src else 'no'}",
-        f"has debugger: {'yes' if debugger_src else 'no'}",
-    ]
 
 
 def _generate_package_header(
@@ -178,23 +136,22 @@ def _generate_runtime_exports(
 
 
 def _generate_side_effects(selection: dict[str, ConfusionModule]) -> list[str]:
-    side_effects: list[str] = []
+    sorted_side_effects = sorted(
+        (
+            (module, side_effect)
+            for module in selection.values()
+            for side_effect in module.exports.side_effects
+        ),
+        key=lambda x: x[1].priority,
+        reverse=True,
+    )
+    side_effect_lines: list[str] = [
+        _gen_require_expr_str(module, side_effect.path)
+        + f" -- {module.name} - {side_effect.priority}"
+        for module, side_effect in sorted_side_effects
+    ]
 
-    for module in selection.values():
-        _append_module_section(
-            side_effects,
-            module.name,
-            (
-                _gen_require_expr_str(module, side_effect.path)
-                for side_effect in sorted(
-                    module.exports.side_effects,
-                    key=lambda x: x.priority,
-                    reverse=True,
-                )
-            ),
-        )
-
-    return side_effects
+    return side_effect_lines
 
 
 def _generate_module_subsection(
@@ -219,17 +176,12 @@ def generate_package_init_source(
     author: str,
     repository: str,
 ) -> str:
-    external_provisions, external_subsection = (
-        _generate_external_provisions_header(selection)
-    )
-
     package_header = _generate_package_header(
         name,
         author,
         repository,
         {
             "MODULE STATISTICS": _generate_module_subsection(selection),
-            "EXTERNAL STATISTICS": external_subsection,
         },
     )
 
@@ -243,6 +195,5 @@ def generate_package_init_source(
         type_exports,
         confusion_type,
         side_effects,
-        external_provisions,
         runtime_exports,
     )
