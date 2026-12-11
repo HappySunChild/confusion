@@ -4,6 +4,8 @@
 
 `confusion` is an experimental, platform-agnostic fork of dphfox's [Fusion](https://github.com/dphfox/Fusion).
 
+# THIS README IS HORRIBLY OUT OF DATE!
+
 ## Compatibility with Fusion
 If you're looking to switch to `confusion` from Fusion, and are wondering how much work is required to switch, you can find a full list of API changes at [`FUSION_COMPATIBILITY.md`](FUSION_COMPATIBILITY.md).
 
