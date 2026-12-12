@@ -23,14 +23,14 @@ def _append_module_section(
     target.extend((f"-- {label}", *ls, ""))
 
 
-def _gen_require_expr_str(module: ConfusionModule, path: str) -> str:
+def _gen_require_expr_path(module: ConfusionModule, path: str) -> str:
     return f'require("@self/{module.id}/{path.removesuffix(".luau")}")'
 
 
 def _gen_require_expr_vs(
     module: ConfusionModule, source: ModuleValueSource
 ) -> str:
-    base_require = _gen_require_expr_str(module, source.path)
+    base_require = _gen_require_expr_path(module, source.path)
 
     if source.index is None:
         return base_require
@@ -78,7 +78,7 @@ def _generate_type_exports(selection: dict[str, ConfusionModule]) -> list[str]:
                 type_exports,
                 module.name,
                 (
-                    f"const {module.id} = {_gen_require_expr_str(module, TYPES_LUAU_FILE_NAME)}",
+                    f"const {module.id} = {_gen_require_expr_path(module, TYPES_LUAU_FILE_NAME)}",
                     *(
                         f"export type {export_name} = {_gen_module_type(module, type)}"
                         for export_name, type in module.exports.types.items()
@@ -146,7 +146,7 @@ def _generate_side_effects(selection: dict[str, ConfusionModule]) -> list[str]:
         reverse=True,
     )
     side_effect_lines: list[str] = [
-        _gen_require_expr_str(module, side_effect.path)
+        _gen_require_expr_path(module, side_effect.path)
         + f" -- {module.name} - {side_effect.priority}"
         for module, side_effect in sorted_side_effects
     ]
@@ -168,6 +168,25 @@ def _generate_module_subsection(
             for mod in selection.values()
         ),
     ]
+
+
+def generate_package_luau_config_source(
+    selection: dict[str, ConfusionModule],
+) -> str:
+    aliases: dict[str, str] = {}
+
+    for module in selection.values():
+        aliases[module.id] = f"./{module.id}"
+
+        if module.aliases:
+            aliases.update(
+                (alias, f"./{module.id}/{path}")
+                for alias, path in module.aliases.items()
+            )
+
+    return "return {{luau={{aliases={{{}}}}}}}".format(
+        ",".join(f'{name}="{path}"' for name, path in aliases.items())
+    )
 
 
 def generate_package_init_source(
