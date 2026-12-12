@@ -4,11 +4,11 @@
 
 const LogService = game:GetService("LogService")
 
-const logging = require("../core_logging/types")
+const logging = require("@core_logging/types")
 
-const ExternalLogger = require("../core_external/ExternalLogger")
+const ExternalLogger = require("@core_external/ExternalLogger")
 
-const format_error = require("../core_logging/format_error")
+const format_error = require("@core_logging/format_error")
 
 const function rbx_log_warn(message: string, context: logging.LogContext?)
 	LogService:Warn(format_error(message, debug.traceback("WARN TRACEBACK", 3)), context)

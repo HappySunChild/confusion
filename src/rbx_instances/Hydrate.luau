@@ -2,7 +2,7 @@
 --!native
 --!optimize 2
 
-const memory = require("../core_memory/types")
+const memory = require("@core_memory/types")
 const rbx_instances = require("./types")
 
 const Children = require("./keys/Children")

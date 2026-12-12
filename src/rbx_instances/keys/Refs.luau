@@ -3,12 +3,12 @@
 --!optimize 2
 
 const rbx_instances = require("../types")
-const state = require("../../core_state/types")
+const state = require("@core_state/types")
 
-const ExternalLogger = require("../../core_external/ExternalLogger")
+const ExternalLogger = require("@core_external/ExternalLogger")
 const log_error = ExternalLogger.log_error
 
-const xtypeof = require("../../core_graph/xtypeof")
+const xtypeof = require("@core_graph/xtypeof")
 
 type OneOrMore<T> = T | { T }
 

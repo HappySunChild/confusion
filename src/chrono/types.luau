@@ -1,7 +1,7 @@
 --!strict
 
-const memory = require("../core_memory/types")
-const state = require("../core_state/types")
+const memory = require("@core_memory/types")
+const state = require("@core_state/types")
 
 export type ExternalTime = state.StateNode<number> & {
 	enable: (ExternalTime) -> (),

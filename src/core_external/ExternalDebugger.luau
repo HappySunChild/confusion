@@ -2,7 +2,7 @@
 --!native
 --!optimize 2
 
-const memory = require("../core_memory/types")
+const memory = require("@core_memory/types")
 
 -- default methods (glorified noops)
 

@@ -1,11 +1,11 @@
-const graph = require("../core_graph/types")
+const graph = require("@core_graph/types")
 const state = require("./types")
 
-const ExternalLogger = require("../core_external/ExternalLogger")
+const ExternalLogger = require("@core_external/ExternalLogger")
 const log_error = ExternalLogger.log_error
 
-const cast_to_graph = require("../core_graph/cast_to_graph")
-const depend = require("../core_graph/depend")
+const cast_to_graph = require("@core_graph/cast_to_graph")
+const depend = require("@core_graph/depend")
 const peek = require("./peek")
 
 const function generic_use(user: graph.GraphNode): state.Use

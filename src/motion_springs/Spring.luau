@@ -2,13 +2,13 @@
 --!native
 --!optimize 2
 
-const memory = require("../core_memory/types")
-const motion = require("../motion/types")
-const state = require("../core_state/types")
+const memory = require("@core_memory/types")
+const motion = require("@motion/types")
+const state = require("@core_state/types")
 
-const Motion = require("../motion/Motion")
+const Motion = require("@motion/Motion")
 const pack_type = require("./pack_type")
-const peek = require("../core_state/peek")
+const peek = require("@core_state/peek")
 const spring_coefficients = require("./spring_coefficients")
 const unpack_type = require("./unpack_type")
 

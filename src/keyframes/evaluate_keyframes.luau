@@ -2,9 +2,9 @@
 --!native
 --!optimize 2
 
-const state = require("../core_state/types")
+const state = require("@core_state/types")
 
-const lerp_type = require("../lerp/lerp_type")
+const lerp_type = require("@lerp/lerp_type")
 
 const function get_bounding_keys(eval_time: number, keyframes: { any }): (number?, number?)
 	local prev_time, next_time = nil, nil

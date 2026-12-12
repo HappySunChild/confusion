@@ -2,12 +2,12 @@
 --!native
 --!optimize 2
 
-const iter = require("../iter/types")
+const iter = require("@iter/types")
 const iter_range = require("./types")
-const memory = require("../core_memory/types")
-const state = require("../core_state/types")
+const memory = require("@core_memory/types")
+const state = require("@core_state/types")
 
-const Iter = require("../iter/Iter")
+const Iter = require("@iter/Iter")
 const RangeDisassembly = require("./RangeDisassembly")
 
 const function ForRange<S, T>(

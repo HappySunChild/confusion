@@ -1,12 +1,13 @@
 --!strict
 --!native
 --!optimize 2
-const memory = require("../core_memory/types")
 
-const name_of = require("../core_logging/name_of")
-const nicknames = require("../core_logging/nicknames")
+const memory = require("@core_memory/types")
 
-const check_lifetime = require("../core_memory/check_lifetime")
+const name_of = require("@core_logging/name_of")
+const nicknames = require("@core_logging/nicknames")
+
+const check_lifetime = require("@core_memory/check_lifetime")
 
 const cast_to_graph = require("./cast_to_graph")
 const evaluate = require("./evaluate")

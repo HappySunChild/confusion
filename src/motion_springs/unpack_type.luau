@@ -4,13 +4,13 @@
 
 const springs = require("./types")
 
-const ExternalLogger = require("../core_external/ExternalLogger")
+const ExternalLogger = require("@core_external/ExternalLogger")
 const log_warn = ExternalLogger.log_warn
 
-const colour = require("../colour/colour")
+const colour = require("@colour/colour")
 const srgb_to_oklab = colour.srgb_to_oklab
 
-const Roblox = require("../colour/Roblox")
+const Roblox = require("@colour/Roblox")
 const Color3_to_vector = Roblox.Color3_to_vector
 
 const function unpack_type(value: unknown): { number }

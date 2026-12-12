@@ -4,7 +4,7 @@
 
 const memory = require("./types")
 
-const ExternalLogger = require("../core_external/ExternalLogger")
+const ExternalLogger = require("@core_external/ExternalLogger")
 const log_error = ExternalLogger.log_error
 
 const function check_lifetime<A, B, C...>(

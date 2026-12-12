@@ -2,16 +2,16 @@
 --!native
 --!optimize 2
 
-const lerp = require("../lerp/types")
+const lerp = require("@lerp/types")
 
-const colour = require("../colour/colour")
+const colour = require("@colour/colour")
 const srgb_to_oklab, oklab_to_srgb = colour.srgb_to_oklab, colour.oklab_to_srgb
 const lerp_srgb_as_oklab = colour.lerp_srgb_as_oklab
 
-const Roblox = require("../colour/Roblox")
+const Roblox = require("@colour/Roblox")
 const Color3_to_vector, vector_to_Color3 = Roblox.Color3_to_vector, Roblox.vector_to_Color3
 
-const lerp_functions = require("../lerp/lerp_functions")
+const lerp_functions = require("@lerp/lerp_functions")
 
 const _cframe_lerp = CFrame.identity.Lerp
 const _vector2_lerp = Vector2.zero.Lerp

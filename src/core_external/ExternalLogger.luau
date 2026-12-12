@@ -2,9 +2,9 @@
 --!native
 --!optimize 2
 
-const logging = require("../core_logging/types")
+const logging = require("@core_logging/types")
 
-const format_error = require("../core_logging/format_error")
+const format_error = require("@core_logging/format_error")
 
 -- default methods
 

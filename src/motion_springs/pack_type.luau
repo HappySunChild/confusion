@@ -4,13 +4,13 @@
 
 const springs = require("./types")
 
-const ExternalLogger = require("../core_external/ExternalLogger")
+const ExternalLogger = require("@core_external/ExternalLogger")
 const log_warn = ExternalLogger.log_warn
 
-const colour = require("../colour/colour")
+const colour = require("@colour/colour")
 const oklab_to_srgb = colour.oklab_to_srgb
 
-const Roblox = require("../colour/Roblox")
+const Roblox = require("@colour/Roblox")
 const vector_to_Color3 = Roblox.vector_to_Color3
 
 const function pack_type(data_type: string, array: { number }): unknown

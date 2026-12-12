@@ -2,19 +2,19 @@
 --!native
 --!optimize 2
 
-const logging = require("../core_logging/types")
-const memory = require("../core_memory/types")
+const logging = require("@core_logging/types")
+const memory = require("@core_memory/types")
 const state = require("./types")
 
-const ExternalLogger = require("../core_external/ExternalLogger")
+const ExternalLogger = require("@core_external/ExternalLogger")
 const log_error_nonfatal = ExternalLogger.log_error_nonfatal
 
-const cleanup = require("../core_memory/cleanup")
-const derive_scope = require("../core_memory/derive_scope")
-const generic_use = require("../core_state/generic_use")
+const cleanup = require("@core_memory/cleanup")
+const derive_scope = require("@core_memory/derive_scope")
+const generic_use = require("@core_state/generic_use")
 const is_similar = require("./is_similar")
-const node_destructor = require("../core_graph/node_destructor")
-const parse_error = require("../core_logging/parse_error")
+const node_destructor = require("@core_graph/node_destructor")
+const parse_error = require("@core_logging/parse_error")
 
 type Self<T, S> = {
 	inner_scope: memory.Scope<S>?,

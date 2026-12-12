@@ -3,28 +3,28 @@
 --!optimize 2
 
 const async = require("./types")
-const graph = require("../core_graph/types")
-const logging = require("../core_logging/types")
-const memory = require("../core_memory/types")
-const state = require("../core_state/types")
+const graph = require("@core_graph/types")
+const logging = require("@core_logging/types")
+const memory = require("@core_memory/types")
+const state = require("@core_state/types")
 
-const ExternalScheduler = require("../core_external/ExternalScheduler")
+const ExternalScheduler = require("@core_external/ExternalScheduler")
 const cancel_task = ExternalScheduler.cancel_task
 const schedule_task_immediate = ExternalScheduler.schedule_task_immediate
 
-const ExternalLogger = require("../core_external/ExternalLogger")
+const ExternalLogger = require("@core_external/ExternalLogger")
 const log_error_nonfatal = ExternalLogger.log_error_nonfatal
 
-const cast_to_state = require("../core_state/cast_to_state")
-const change = require("../core_graph/change")
-const cleanup = require("../core_memory/cleanup")
-const depend = require("../core_graph/depend")
-const derive_scope = require("../core_memory/derive_scope")
-const evaluate = require("../core_graph/evaluate")
-const is_similar = require("../core_state/is_similar")
-const node_destructor = require("../core_graph/node_destructor")
-const parse_error = require("../core_logging/parse_error")
-const peek = require("../core_state/peek")
+const cast_to_state = require("@core_state/cast_to_state")
+const change = require("@core_graph/change")
+const cleanup = require("@core_memory/cleanup")
+const depend = require("@core_graph/depend")
+const derive_scope = require("@core_memory/derive_scope")
+const evaluate = require("@core_graph/evaluate")
+const is_similar = require("@core_state/is_similar")
+const node_destructor = require("@core_graph/node_destructor")
+const parse_error = require("@core_logging/parse_error")
+const peek = require("@core_state/peek")
 
 type Self<T, S> = async.Eventual<T> & {
 	processor: async.EventualProcessor<S, T>,

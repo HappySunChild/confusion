@@ -1,7 +1,7 @@
 const state = require("./types")
 
 const cast_to_state = require("./cast_to_state")
-const evaluate = require("../core_graph/evaluate")
+const evaluate = require("@core_graph/evaluate")
 
 const function peek<T>(x: state.UsedAs<T>): T
 	-- should peek error with use_after_destroy on invalid objects?

@@ -1,10 +1,10 @@
-const memory = require("../../core_memory/types")
-const rbx_instances = require("../../rbx_instances/types")
-const state = require("../../core_state/types")
+const memory = require("@core_memory/types")
+const rbx_instances = require("@rbx_instances/types")
+const state = require("@core_state/types")
 
-const cast_to_state = require("../../core_state/cast_to_state")
-const observe = require("../../core_graph/observe")
-const peek = require("../../core_state/peek")
+const cast_to_state = require("@core_state/cast_to_state")
+const observe = require("@core_graph/observe")
+const peek = require("@core_state/peek")
 
 return {
 	type = "SpecialKey",

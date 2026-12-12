@@ -7,7 +7,7 @@ const RunService = game:GetService("RunService")
 
 const IS_SERVER = RunService:IsClient()
 
-const ExternalScheduler = require("../core_external/ExternalScheduler")
+const ExternalScheduler = require("@core_external/ExternalScheduler")
 
 if IS_SERVER then
 	RunService.Heartbeat:Connect(ExternalScheduler.perform_update_step)

@@ -2,15 +2,15 @@
 --!native
 --!optimize 2
 
-const memory = require("../../core_memory/types")
+const memory = require("@core_memory/types")
 const rbx_instances = require("../types")
-const state = require("../../core_state/types")
+const state = require("@core_state/types")
 
-const ExternalLogger = require("../../core_external/ExternalLogger")
+const ExternalLogger = require("@core_external/ExternalLogger")
 const log_error_nonfatal = ExternalLogger.log_error_nonfatal
 
-const observe_immediate = require("../../core_graph/observe_immediate")
-const peek = require("../../core_state/peek")
+const observe_immediate = require("@core_graph/observe_immediate")
+const peek = require("@core_state/peek")
 
 const function set_parent(instance: Instance, parent: Instance?)
 	const success, err = pcall(function()

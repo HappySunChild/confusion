@@ -2,18 +2,18 @@
 --!native
 --!optimize 2
 
-const iter = require("../iter/types")
+const iter = require("@iter/types")
 const iter_range = require("./types")
-const memory = require("../core_memory/types")
-const state = require("../core_state/types")
+const memory = require("@core_memory/types")
+const state = require("@core_state/types")
 
 const RangePair = require("./RangePair")
-const cleanup = require("../core_memory/cleanup")
-const depend = require("../core_graph/depend")
-const inner_scope = require("../core_memory/inner_scope")
-const is_similar = require("../core_state/is_similar")
-const node_destructor = require("../core_graph/node_destructor")
-const peek = require("../core_state/peek")
+const cleanup = require("@core_memory/cleanup")
+const depend = require("@core_graph/depend")
+const inner_scope = require("@core_memory/inner_scope")
+const is_similar = require("@core_state/is_similar")
+const node_destructor = require("@core_graph/node_destructor")
+const peek = require("@core_state/peek")
 
 type Self<S, T> = {
 	start: state.UsedAs<number>,
