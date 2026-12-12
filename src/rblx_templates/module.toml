@@ -2,12 +2,7 @@ name = "Roblox: Templates"
 description = "Provides utilities for hydrating and reusing UI templates designed in Roblox Studio."
 runtime = "roblox"
 author = "HappySunChild (Eli)"
-dependencies = [
-	"core_external",
-	"core_logging",
-	"core_memory",
-	"rblx_instances",
-]
+dependencies = ["core", "rblx_instances"]
 
 
 [exports.members.FromTemplate]

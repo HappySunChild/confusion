@@ -1,0 +1,90 @@
+--!strict
+--!native
+--!optimize 2
+
+const core = require("../types")
+
+const ExternalScheduler = require("@core_external/ExternalScheduler")
+const schedule_task_immediate = ExternalScheduler.schedule_task_immediate
+
+const ExternalLogger = require("@core_external/ExternalLogger")
+const log_error = ExternalLogger.log_error
+
+const evaluate = require("./evaluate")
+
+const function fire_node_observers(node: core.GraphNode)
+	if node.observers == nil then
+		return
+	end
+
+	for _, callback in node.observers do
+		schedule_task_immediate(callback)
+	end
+end
+
+-- locally redefining this as i'd like to reap the benefits of -O2 compilation inlining
+-- which isn't currently possible because of a lack of cross script compilation
+const function is_eager(node: core.GraphNode): boolean
+	return node.timeliness == "eager" or (node.observers ~= nil and next(node.observers) ~= nil)
+end
+
+--[[
+	Prompts a graph node to be reevaluated. If it meaningfully
+	changes, then dependents will be marked invalid and will have to be
+	reevaluated at a later point (or immediately if it is eager).
+
+	https://fluff.blog/2024/04/16/monotonic-painting.html
+]]
+const function change(node: core.GraphNode)
+	if not evaluate(node, true) then
+		return false
+	end
+
+	const eager_users: { core.GraphNode } = {}
+
+	local search_now: { core.GraphNode } = { node }
+	local search_next: { core.GraphNode } = {}
+
+	repeat
+		local is_finished = true
+
+		for _, searching: core.GraphNode in search_now do
+			for user in searching.users do
+				const user_validity = user.validity
+
+				if user_validity == "busy" then
+					log_error(core.infinite_loop)
+				elseif user_validity == "valid" then
+					is_finished = false
+
+					user.validity = "invalid"
+
+					table.insert(search_next, user)
+
+					if is_eager(user) then
+						table.insert(eager_users, user)
+					end
+				end
+			end
+		end
+
+		search_now, search_next = search_next, search_now
+		table.clear(search_next)
+	until is_finished
+
+	table.sort(eager_users, function(x: core.GraphNode, y: core.GraphNode)
+		return x.created_at < y.created_at
+	end)
+
+	fire_node_observers(node)
+
+	for _, user: core.GraphNode in eager_users do
+		if evaluate(user) then
+			fire_node_observers(user)
+		end
+	end
+
+	return true
+end
+
+return change

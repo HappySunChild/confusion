@@ -1,7 +1,7 @@
 name = "Context"
 description = "Provides a contextual state utility for sharing data across nested scopes."
 author = "HappySunChild (Eli)"
-dependencies = ["core_external", "core_logging"]
+dependencies = ["core"]
 
 
 [exports.types."Contextual<T>"]

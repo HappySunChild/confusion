@@ -1,0 +1,85 @@
+name = "Core"
+description = "The core functionalities of confusion"
+author = "HappySunChild (Eli)"
+
+[aliases]
+core_external = "external"
+core_graph = "graph"
+core_logging = "logging"
+core_memory = "memory"
+core_state = "state"
+
+
+# Graph
+
+[exports.types.GraphNode]
+reference = "GraphNode"
+
+
+[exports.members.observe]
+source.path = "graph/observe.luau"
+type.reference = "Observe"
+
+[exports.members.observe_immediate]
+source.path = "graph/observe_immediate.luau"
+type.reference = "Observe"
+
+# Memory
+
+[exports.types."Scope<T = Confusion>"]
+reference = "Scope<T>"
+
+
+[exports.members.scoped]
+source.path = "memory/scoped.luau"
+type.reference = "Scoped"
+
+[exports.members.derive_scope]
+source.path = "memory/derive_scope.luau"
+type.reference = "Scoped"
+
+[exports.members.inner_scope]
+source.path = "memory/inner_scope.luau"
+type.reference = "Scoped"
+
+[exports.members.cleanup]
+source.path = "memory/cleanup.luau"
+type.reference = "Cleanup"
+
+[exports.members.insert]
+source.path = "memory/insert.luau"
+type.reference = "Insert"
+
+# State
+
+[exports.types."StateNode<T>"]
+reference = "StateNode<T>"
+
+[exports.types."UsedAs<T>"]
+reference = "UsedAs<T>"
+
+[exports.types."Value<T>"]
+reference = "Value<T>"
+
+[exports.types."Computed<T>"]
+reference = "Computed<T>"
+
+[exports.types.Use]
+reference = "Use"
+
+
+[exports.members.Computed]
+source.path = "state/Computed.luau"
+type.reference = "ComputedConstructor"
+
+[exports.members.Value]
+source.path = "state/Value.luau"
+type.reference = "ValueConstructor"
+
+[exports.members.peek]
+source.path = "state/peek.luau"
+type.reference = "Use"
+
+[exports.members.flatten]
+source.path = "state/flatten.luau"
+type.reference = "Flatten"

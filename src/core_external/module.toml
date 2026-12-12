@@ -1,4 +1,0 @@
-name = "Core: External"
-description = "Manages the interface between Confusion's internals and the host runtime."
-author = "HappySunChild (Eli)"
-dependencies = ["core_logging", "core_memory"]

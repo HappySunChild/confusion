@@ -2,7 +2,7 @@ name = "Roblox: Stylesheets"
 description = "Provides utilities for creating and managing Roblox StyleSheets with reactive property bindings."
 runtime = "roblox"
 author = "HappySunChild (Eli)"
-dependencies = ["core_graph", "core_memory", "core_state", "rblx_instances"]
+dependencies = ["core", "rblx_instances"]
 
 
 [exports.members.StyleSheet]

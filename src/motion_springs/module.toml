@@ -1,14 +1,7 @@
 name = "Motion: Springs"
 description = "Provides a convenience constructor for creating spring-driven motion with configurable spring parameters."
 author = "HappySunChild (Eli)"
-dependencies = [
-	"core_external",
-	"core_logging",
-	"core_memory",
-	"core_state",
-	"colour",
-	"motion",
-]
+dependencies = ["core", "colour", "motion"]
 
 
 [exports.members.Spring]

@@ -1,13 +1,7 @@
 name = "Chain"
 description = "Provides utilities for chaining state objects together to create reactive sequences of dependencies."
 author = "HappySunChild (Eli)"
-dependencies = [
-	"core_memory",
-	"core_state",
-	"iter_for",
-	"motion_tweens",
-	"motion_springs",
-]
+dependencies = ["core", "iter_for", "motion_tweens", "motion_springs"]
 
 
 [exports.types."Chain<S, T = unknown>"]

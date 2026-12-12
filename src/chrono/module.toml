@@ -1,7 +1,7 @@
 name = "Chrono"
 description = "Provides reactive timekeeping primitives for tracking and representing time."
 author = "HappySunChild (Eli)"
-dependencies = ["core_external", "core_memory", "core_state"]
+dependencies = ["core"]
 
 
 [exports.types.Timer]

@@ -1,14 +1,7 @@
 name = "Motion"
 description = "Provides a reactive motion primitive for animating values over time."
 author = "HappySunChild (Eli)"
-dependencies = [
-	"core_external",
-	"core_graph",
-	"core_logging",
-	"core_memory",
-	"core_state",
-	"chrono",
-]
+dependencies = ["core", "chrono"]
 
 
 [exports.types."Motion<T>"]
