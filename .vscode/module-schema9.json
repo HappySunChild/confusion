@@ -17,10 +17,7 @@
         },
         "runtime": {
             "description": "A string indicating what runtime/platform this module is meant to be used with. Defaults to 'Luau'.",
-            "type": [
-                "string",
-                "null"
-            ],
+            "type": "string",
             "enum": [
                 "roblox",
                 "luau"
@@ -28,9 +25,7 @@
         },
         "dependencies": {
             "description": "The ids of other modules that this module is dependant on.",
-            "type": [
-                "array"
-            ],
+            "type": "array",
             "items": {
                 "type": "string"
             }
@@ -59,6 +54,12 @@
                         "$ref": "#/$defs/module_side_effect"
                     }
                 }
+            }
+        },
+        "aliases": {
+            "type": "object",
+            "additionalProperties": {
+                "type": "string"
             }
         }
     },
