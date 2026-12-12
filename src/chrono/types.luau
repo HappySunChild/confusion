@@ -1,15 +1,14 @@
 --!strict
 
-const memory = require("@core_memory/types")
-const state = require("@core_state/types")
+const core = require("@core/types")
 
-export type ExternalTime = state.StateNode<number> & {
+export type ExternalTime = core.StateNode<number> & {
 	enable: (ExternalTime) -> (),
 	disable: (ExternalTime) -> (),
 	is_enabled: (ExternalTime) -> boolean,
 }
 
-export type Timer = state.StateNode<number> & {
+export type Timer = core.StateNode<number> & {
 	is_paused: boolean,
 	reference_point: number,
 
@@ -17,6 +16,6 @@ export type Timer = state.StateNode<number> & {
 	unpause: (Timer) -> (),
 	zero: (Timer) -> (),
 }
-export type TimerConstructor = (scope: memory.Scope) -> Timer
+export type TimerConstructor = (scope: core.Scope) -> Timer
 
 return nil

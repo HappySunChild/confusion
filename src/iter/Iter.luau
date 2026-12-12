@@ -2,16 +2,15 @@
 --!native
 --!optimize 2
 
+const core = require("@core/types")
 const iter = require("./types")
-const memory = require("@core_memory/types")
-const state = require("@core_state/types")
 
 const depend = require("@core_graph/depend")
+const destroy_node = require("@core_graph/destroy_node")
 const generic_use = require("@core_state/generic_use")
-const node_destructor = require("@core_graph/node_destructor")
 
 type Self<K, V> = {
-	use: state.Use,
+	use: core.Use,
 	disassembly: iter.Disassembly<K, V>,
 } & iter.Iter<K, V>
 
@@ -40,7 +39,7 @@ const CLASS_MT = table.freeze({
 	}),
 })
 
-const function Iter<K, V>(scope: memory.Scope, disassembly: iter.Disassembly<K, V>): iter.Iter<K, V>
+const function Iter<K, V>(scope: core.Scope, disassembly: iter.Disassembly<K, V>): iter.Iter<K, V>
 	const new_iter: Self<K, V> = setmetatable({
 		scope = scope,
 		created_at = os.clock(),
@@ -54,7 +53,9 @@ const function Iter<K, V>(scope: memory.Scope, disassembly: iter.Disassembly<K, 
 
 	new_iter.use = generic_use(new_iter)
 
-	const oldest_task = node_destructor(new_iter)
+	const function oldest_task()
+		destroy_node(new_iter)
+	end
 	new_iter.oldest_task = oldest_task
 	table.insert(scope, oldest_task)
 

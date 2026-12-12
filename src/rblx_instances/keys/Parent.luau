@@ -2,9 +2,8 @@
 --!native
 --!optimize 2
 
-const memory = require("@core_memory/types")
+const core = require("@core/types")
 const rblx_instances = require("../types")
-const state = require("@core_state/types")
 
 const ExternalLogger = require("@core_external/ExternalLogger")
 const log_error_nonfatal = ExternalLogger.log_error_nonfatal
@@ -30,7 +29,7 @@ return {
 	type = "SpecialKey",
 	kind = "Parent",
 	stage = "ancestor",
-	apply = function(scope: memory.Scope, apply_to: Instance, parent: state.UsedAs<Instance?>)
+	apply = function(scope: core.Scope, apply_to: Instance, parent: core.UsedAs<Instance?>)
 		observe_immediate(scope, parent, function()
 			set_parent(apply_to, peek(parent))
 		end)

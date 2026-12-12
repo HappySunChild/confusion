@@ -1,15 +1,14 @@
 --!strict
 
-const memory = require("@core_memory/types")
-const state = require("@core_state/types")
+const core = require("@core/types")
 
 export type StyleSheetProperties = {
 	derives: { StyleSheet }?,
 	rules: { [number]: StyleRule }?,
-	tokens: { [string]: state.UsedAs<any> }?,
+	tokens: { [string]: core.UsedAs<any> }?,
 
-	parent: state.UsedAs<Instance>?,
-	name: state.UsedAs<string>?,
+	parent: core.UsedAs<Instance>?,
+	name: core.UsedAs<string>?,
 }
 
 export type StyleRuleProperties = {
@@ -18,7 +17,7 @@ export type StyleRuleProperties = {
 	[string]: any,
 }
 
-export type StyleSheetConstructor = (scope: memory.Scope, properties: StyleSheetProperties) -> StyleSheet
-export type StyleRuleConstructor = (scope: memory.Scope, selector: string, properties: StyleRuleProperties) -> StyleRule
+export type StyleSheetConstructor = (scope: core.Scope, properties: StyleSheetProperties) -> StyleSheet
+export type StyleRuleConstructor = (scope: core.Scope, selector: string, properties: StyleRuleProperties) -> StyleRule
 
 return nil

@@ -2,7 +2,7 @@
 --!native
 --!optimize 2
 
-const memory = require("@core_memory/types")
+const core = require("@core/types")
 const rblx_instances = require("@rblx_instances/types")
 const templates = require("./types")
 
@@ -12,7 +12,7 @@ const log_error = ExternalLogger.log_error
 const Hydrate = require("@rblx_instances/Hydrate")
 
 const function FromTemplate<InstanceT>(
-	scope: memory.Scope,
+	scope: core.Scope,
 	template: Instance & InstanceT,
 	properties: rblx_instances.Properties
 ): InstanceT

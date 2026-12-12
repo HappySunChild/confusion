@@ -2,7 +2,7 @@
 --!native
 --!optimize 2
 
-const memory = require("@core_memory/types")
+const core = require("@core/types")
 const rblx_instances = require("@rblx_instances/types")
 const templates = require("./types")
 
@@ -11,7 +11,7 @@ const log_error_nonfatal = ExternalLogger.log_error_nonfatal
 
 const apply_instance_properties = require("@rblx_instances/apply_instance_properties")
 
-const function QueryDescendants(scope: memory.Scope, selector: string, properties: rblx_instances.Properties)
+const function QueryDescendants(scope: core.Scope, selector: string, properties: rblx_instances.Properties)
 	return function(parent: Instance): Instance?
 		const descendants = parent:QueryDescendants(selector)
 		const child = descendants[1]

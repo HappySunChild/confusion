@@ -2,7 +2,7 @@
 --!native
 --!optimize 2
 
-const memory = require("@core_memory/types")
+const core = require("@core/types")
 const rblx_instances = require("../types")
 
 const ExternalLogger = require("@core_external/ExternalLogger")
@@ -14,10 +14,10 @@ const observe_immediate = require("@core_graph/observe_immediate")
 const peek = require("@core_state/peek")
 
 type ChildrenSet = { [Instance]: true }
-type ChildrenScopes = { [rblx_instances.Child]: memory.Scope }
+type ChildrenScopes = { [rblx_instances.Child]: core.Scope }
 
 const function create_reconciler(
-	scope: memory.Scope,
+	scope: core.Scope,
 	parent: Instance,
 	processor: (
 		child: rblx_instances.Child,
@@ -75,7 +75,7 @@ const function process_child(
 	const child_type = typeof(child)
 
 	if child_type == "Instance" then -- ROOT CASE
-		child = child :: Instance
+		child = child :: any
 
 		new_children[child] = true
 		old_children[child] = nil
@@ -122,7 +122,7 @@ return {
 	type = "SpecialKey",
 	kind = "Children",
 	stage = "descendants",
-	apply = function(scope: memory.Scope, apply_to: Instance, root_child: rblx_instances.Child)
+	apply = function(scope: core.Scope, apply_to: Instance, root_child: rblx_instances.Child)
 		const reconcile = create_reconciler(scope, apply_to, process_child)
 		reconcile(root_child)
 	end,

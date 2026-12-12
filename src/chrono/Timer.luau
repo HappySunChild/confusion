@@ -3,12 +3,12 @@
 --!optimize 2
 
 const chrono = require("./types")
-const memory = require("@core_memory/types")
+const core = require("@core/types")
 
 const ExternalTime = require("./ExternalTime")
 const change = require("@core_graph/change")
 const depend = require("@core_graph/depend")
-const node_destructor = require("@core_graph/node_destructor")
+const destroy_node = require("@core_graph/destroy_node")
 const peek = require("@core_state/peek")
 
 type Self = {
@@ -72,7 +72,7 @@ const CLASS_MT = table.freeze({
 	}),
 })
 
-const function Timer(scope: memory.Scope): chrono.Timer
+const function Timer(scope: core.Scope): chrono.Timer
 	const externaltime = ExternalTime(scope)
 	const new_timer: chrono.Timer = setmetatable({
 		scope = scope,
@@ -87,7 +87,9 @@ const function Timer(scope: memory.Scope): chrono.Timer
 		external_time = externaltime,
 	}, CLASS_MT) :: any
 
-	const oldest_task = node_destructor(new_timer)
+	const function oldest_task()
+		destroy_node(new_timer)
+	end
 	new_timer.oldest_task = oldest_task
 	table.insert(scope, oldest_task)
 

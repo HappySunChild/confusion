@@ -2,7 +2,7 @@
 --!native
 --!optimize 2
 
-const memory = require("@core_memory/types")
+const core = require("@core/types")
 const rblx_stylesheets = require("./types")
 
 const StyleRuleProperties = require("./keys/StyleRuleProperties")
@@ -11,7 +11,7 @@ const StyleRules = require("./keys/StyleRules")
 const apply_instance_properties = require("@rblx_instances/apply_instance_properties")
 
 const function StyleRule(
-	scope: memory.Scope,
+	scope: core.Scope,
 	selector: string,
 	properties: rblx_stylesheets.StyleRuleProperties
 ): StyleRule

@@ -2,7 +2,7 @@
 --!native
 --!optimize 2
 
-const memory = require("@core_memory/types")
+const core = require("@core/types")
 const rblx_instances = require("../types")
 
 const ExternalLogger = require("@core_external/ExternalLogger")
@@ -18,7 +18,7 @@ const function OnChange(property: string): rblx_instances.SpecialKey<"OnChange">
 			type = "SpecialKey",
 			kind = "OnChange",
 			stage = "observer",
-			apply = function(scope: memory.Scope, apply_to: Instance, callback: (unknown) -> ())
+			apply = function(scope: core.Scope, apply_to: Instance, callback: (unknown) -> ())
 				const ok, event = pcall(apply_to.GetPropertyChangedSignal, apply_to, property)
 
 				if not ok then

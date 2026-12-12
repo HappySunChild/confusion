@@ -5,8 +5,8 @@
 const core = require("../types")
 
 const change = require("@core_graph/change")
+const destroy_node = require("@core_graph/destroy_node")
 const is_similar = require("./is_similar")
-const node_destructor = require("@core_graph/node_destructor")
 
 type Self<T> = core.Value<T>
 
@@ -41,7 +41,9 @@ const function Value<T>(scope: core.Scope, initial_value: T): core.Value<T>
 		cached_value = initial_value,
 	}, CLASS_MT) :: any
 
-	const oldest_task = node_destructor(new_value)
+	const function oldest_task()
+		destroy_node(new_value)
+	end
 	new_value.oldest_task = oldest_task
 	table.insert(scope, oldest_task)
 

@@ -2,9 +2,8 @@
 --!native
 --!optimize 2
 
-const memory = require("@core_memory/types")
+const core = require("@core/types")
 const rblx_instances = require("../types")
-const state = require("@core_state/types")
 
 const ExternalLogger = require("@core_external/ExternalLogger")
 const log_error = ExternalLogger.log_error
@@ -21,8 +20,8 @@ const function AttributeOut(attribute: string): rblx_instances.SpecialKey<"Attri
 			type = "SpecialKey",
 			kind = "AttributeOut",
 			stage = "observer",
-			apply = function(scope: memory.Scope, apply_to: Instance, value: state.Value<any>)
-				if xtypeof(value) ~= "state" or value.kind ~= "Value" then
+			apply = function(scope: core.Scope, apply_to: Instance, value: core.Value<any>)
+				if xtypeof(value) ~= "core" or value.kind ~= "Value" then
 					log_error(rblx_instances.invalid_out_type, nil, { given_type = typeof(value), given_value = value })
 				end
 

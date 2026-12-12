@@ -1,14 +1,18 @@
-const memory = require("@core_memory/types")
+--!strict
+--!native
+--!optimize 2
+
+const core = require("@core/types")
 const rblx_instances = require("@rblx_instances/types")
 
 export type FromTemplateConstructor = <InstanceT>(
-	scope: memory.Scope,
+	scope: core.Scope,
 	template: InstanceT,
 	properties: rblx_instances.Properties
 ) -> InstanceT
 
 export type QueryDescendants = (
-	scope: memory.Scope,
+	scope: core.Scope,
 	selector: string,
 	properties: rblx_instances.Properties
 ) -> (parent: Instance) -> Instance?

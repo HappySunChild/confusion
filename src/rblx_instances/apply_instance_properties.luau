@@ -2,9 +2,8 @@
 --!native
 --!optimize 2
 
-const memory = require("@core_memory/types")
+const core = require("@core/types")
 const rblx_instances = require("./types")
-const state = require("@core_state/types")
 
 const ExternalLogger = require("@core_external/ExternalLogger")
 const log_error_nonfatal = ExternalLogger.log_error_nonfatal
@@ -62,7 +61,7 @@ const function set_property(instance: Instance, property: string, value: any)
 	end
 end
 
-const function apply_property(scope: memory.Scope, instance: Instance, property: string, value: state.UsedAs<any>)
+const function apply_property(scope: core.Scope, instance: Instance, property: string, value: core.UsedAs<any>)
 	set_property(instance, property, peek(value))
 
 	if cast_to_state(value) ~= nil then
@@ -72,7 +71,7 @@ const function apply_property(scope: memory.Scope, instance: Instance, property:
 	end
 end
 
-const function apply_instance_properties(scope: memory.Scope, instance: Instance, properties: rblx_instances.Properties)
+const function apply_instance_properties(scope: core.Scope, instance: Instance, properties: rblx_instances.Properties)
 	const special_key_values: { [rblx_instances.SpecialKey<any>]: any } = {}
 
 	special_key_values[Parent] = properties.Parent

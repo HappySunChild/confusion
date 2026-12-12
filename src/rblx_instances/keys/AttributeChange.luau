@@ -2,7 +2,7 @@
 --!native
 --!optimize 2
 
-const memory = require("@core_memory/types")
+const core = require("@core/types")
 const rblx_instances = require("../types")
 
 const KEY_CACHE = {}
@@ -15,7 +15,7 @@ const function AttributeChange(attribute: string): rblx_instances.SpecialKey<"At
 			type = "SpecialKey",
 			kind = "AttributeChange",
 			stage = "observer",
-			apply = function(scope: memory.Scope, apply_to: Instance, callback: (any) -> ())
+			apply = function(scope: core.Scope, apply_to: Instance, callback: (any) -> ())
 				const event = apply_to:GetAttributeChangedSignal(attribute)
 
 				table.insert(

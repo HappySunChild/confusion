@@ -2,9 +2,8 @@
 --!native
 --!optimize 2
 
-const memory = require("@core_memory/types")
+const core = require("@core/types")
 const rblx_instances = require("../types")
-const state = require("@core_state/types")
 
 const ExternalLogger = require("@core_external/ExternalLogger")
 const log_error_nonfatal = ExternalLogger.log_error_nonfatal
@@ -15,10 +14,10 @@ const observe_immediate = require("@core_graph/observe_immediate")
 const peek = require("@core_state/peek")
 
 type TagsSet = { [string]: true }
-type TagsScopes = { [rblx_instances.Tag]: memory.Scope }
+type TagsScopes = { [rblx_instances.Tag]: core.Scope }
 
 const function create_reconciler(
-	scope: memory.Scope,
+	scope: core.Scope,
 	apply_to: Instance,
 	processor: (
 		child: rblx_instances.Tag,
@@ -80,7 +79,7 @@ const function process_tag(
 		new_tags[tag] = true
 		old_tags[tag] = nil
 	elseif cast_to_state(tag) ~= nil then -- STATE CASE
-		tag = (tag :: any) :: state.StateNode<rblx_instances.Tag>
+		tag = (tag :: any) :: core.StateNode<rblx_instances.Tag>
 
 		local tag_scope = old_scopes[tag]
 
@@ -114,7 +113,7 @@ return {
 	type = "SpecialKey",
 	kind = "Tags",
 	stage = "self",
-	apply = function(scope: memory.Scope, apply_to: Instance, root_tag: rblx_instances.Tag?)
+	apply = function(scope: core.Scope, apply_to: Instance, root_tag: rblx_instances.Tag?)
 		const reconcile = create_reconciler(scope, apply_to, process_tag)
 		reconcile(root_tag)
 	end,

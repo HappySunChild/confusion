@@ -9,9 +9,9 @@ const log_error_nonfatal = ExternalLogger.log_error_nonfatal
 
 const cleanup = require("@core_memory/cleanup")
 const derive_scope = require("@core_memory/derive_scope")
+const destroy_node = require("@core_graph/destroy_node")
 const generic_use = require("@core_state/generic_use")
 const is_similar = require("./is_similar")
-const node_destructor = require("@core_graph/node_destructor")
 const parse_error = require("@core_logging/parse_error")
 
 type Self<T, S> = {
@@ -56,11 +56,6 @@ const CLASS_MT = table.freeze({
 	}),
 })
 
-const function computed_destructor<T, S>(computed: Self<T, S>)
-	cleanup(computed.inner_scope)
-	computed.inner_scope = nil
-end
-
 const function Computed<T, S>(scope: core.Scope<S>, processor: core.ComputedProcessor<S, T>): core.Computed<T>
 	const new_computed: Self<T, S> = setmetatable({
 		scope = scope,
@@ -74,7 +69,12 @@ const function Computed<T, S>(scope: core.Scope<S>, processor: core.ComputedProc
 		processor = processor,
 	}, CLASS_MT) :: any
 
-	const oldest_task = node_destructor(new_computed, computed_destructor)
+	const function oldest_task()
+		destroy_node(new_computed)
+
+		cleanup(new_computed.inner_scope)
+		new_computed.inner_scope = nil
+	end
 
 	new_computed.oldest_task = oldest_task
 	new_computed.use = generic_use(new_computed)

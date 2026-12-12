@@ -2,14 +2,14 @@
 --!native
 --!optimize 2
 
-const memory = require("@core_memory/types")
+const core = require("@core/types")
 const rblx_instances = require("./types")
 
 const Children = require("./keys/Children")
 const apply_instance_properties = require("./apply_instance_properties")
 const numerical_merge_into = require("./numerical_merge_into")
 
-const function Hydrate<InstanceT>(scope: memory.Scope, instance: InstanceT, properties: rblx_instances.Properties): InstanceT
+const function Hydrate<InstanceT>(scope: core.Scope, instance: InstanceT, properties: rblx_instances.Properties): InstanceT
 	-- should we take accountability of destroying this object?
 	table.insert(scope, instance)
 

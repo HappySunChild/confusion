@@ -3,10 +3,7 @@
 --!optimize 2
 
 const async = require("./types")
-const graph = require("@core_graph/types")
-const logging = require("@core_logging/types")
-const memory = require("@core_memory/types")
-const state = require("@core_state/types")
+const core = require("@core/types")
 
 const ExternalScheduler = require("@core_external/ExternalScheduler")
 const cancel_task = ExternalScheduler.cancel_task
@@ -20,23 +17,23 @@ const change = require("@core_graph/change")
 const cleanup = require("@core_memory/cleanup")
 const depend = require("@core_graph/depend")
 const derive_scope = require("@core_memory/derive_scope")
+const destroy_node = require("@core_graph/destroy_node")
 const evaluate = require("@core_graph/evaluate")
 const is_similar = require("@core_state/is_similar")
-const node_destructor = require("@core_graph/node_destructor")
 const parse_error = require("@core_logging/parse_error")
 const peek = require("@core_state/peek")
 
 type Self<T, S> = async.Eventual<T> & {
 	processor: async.EventualProcessor<S, T>,
 	become: (T) -> T,
-	use: state.Use,
+	use: core.Use,
 
 	prev_value: T?,
 	is_becoming: boolean,
 
 	session_thread: thread?,
-	session_scope: memory.Scope<S>?,
-	session_used: { [graph.GraphNode]: true },
+	session_scope: core.Scope<S>?,
+	session_used: { [core.GraphNode]: true },
 }
 
 const function run_eventual_computation(eventual: Self<any, any>)
@@ -48,7 +45,7 @@ const function run_eventual_computation(eventual: Self<any, any>)
 
 	const session_scope = derive_scope(eventual.scope)
 
-	const ok, err: logging.Error =
+	const ok, err: core.Error =
 		xpcall(eventual.processor :: any, parse_error, eventual.use, session_scope, eventual.become)
 
 	if ok then -- adopt computation scope, clean up old one
@@ -56,16 +53,16 @@ const function run_eventual_computation(eventual: Self<any, any>)
 		eventual.session_scope = session_scope
 	else -- throw away computation scope, invalidated because computation errored
 		cleanup(session_scope)
-		log_error_nonfatal(state.callback_error, err)
+		log_error_nonfatal(core.callback_error, err)
 	end
 
 	eventual.session_thread = nil
 end
 
-const function generate_eventual_callbacks<T, S>(eventual: Self<T, S>): (state.Use, (T) -> T)
+const function generate_eventual_callbacks<T, S>(eventual: Self<T, S>): (core.Use, (T) -> T)
 	const session_used = eventual.session_used
 
-	const function use(target: state.UsedAs<any>) -- using any to silence the nonsensical type error
+	const function use(target: core.UsedAs<any>) -- using any to silence the nonsensical type error
 		if cast_to_state(target) ~= nil then
 			depend(eventual, target)
 
@@ -97,17 +94,6 @@ const function generate_eventual_callbacks<T, S>(eventual: Self<T, S>): (state.U
 	end
 
 	return use, become
-end
-
-const function destroy_eventual<T, S>(eventual: Self<T, S>)
-	if eventual.session_thread ~= nil then
-		cancel_task(eventual.session_thread)
-	end
-
-	cleanup(eventual.session_scope)
-	eventual.session_scope = nil
-
-	table.clear(eventual.session_used)
 end
 
 const CLASS_MT = table.freeze({
@@ -148,7 +134,7 @@ const CLASS_MT = table.freeze({
 	}),
 })
 
-const function Eventual<T, S>(scope: memory.Scope<S>, processor: async.EventualProcessor<S, T>): async.Eventual<T>
+const function Eventual<T, S>(scope: core.Scope<S>, processor: async.EventualProcessor<S, T>): async.Eventual<T>
 	const new_eventual: Self<T, S> = setmetatable({
 		scope = scope,
 		created_at = os.clock(),
@@ -167,7 +153,18 @@ const function Eventual<T, S>(scope: memory.Scope<S>, processor: async.EventualP
 
 	new_eventual.use, new_eventual.become = generate_eventual_callbacks(new_eventual)
 
-	const oldest_task = node_destructor(new_eventual, destroy_eventual)
+	const function oldest_task()
+		destroy_node(new_eventual)
+
+		if new_eventual.session_thread ~= nil then
+			cancel_task(new_eventual.session_thread)
+		end
+
+		cleanup(new_eventual.session_scope)
+		new_eventual.session_scope = nil
+
+		table.clear(new_eventual.session_used)
+	end
 	new_eventual.oldest_task = oldest_task
 	table.insert(scope, oldest_task)
 

@@ -2,9 +2,8 @@
 --!native
 --!optimize 2
 
-const memory = require("@core_memory/types")
+const core = require("@core/types")
 const motion = require("@motion/types")
-const state = require("@core_state/types")
 
 const Motion = require("@motion/Motion")
 const pack_type = require("./pack_type")
@@ -14,7 +13,7 @@ const unpack_type = require("./unpack_type")
 
 const EPSILON = 0.0001
 
-const function spring_mover<T>(speed: state.UsedAs<number>, damping: state.UsedAs<number>): motion.CurveGenerator<T>
+const function spring_mover<T>(speed: core.UsedAs<number>, damping: core.UsedAs<number>): motion.CurveGenerator<T>
 	local start_pos: { number } = {}
 	local start_vel: { number } = {}
 
@@ -101,10 +100,10 @@ const function spring_mover<T>(speed: state.UsedAs<number>, damping: state.UsedA
 end
 
 const function Spring<T>(
-	scope: memory.Scope,
-	goal: state.UsedAs<T>,
-	speed: state.UsedAs<number>?,
-	damping: state.UsedAs<number>?
+	scope: core.Scope,
+	goal: core.UsedAs<T>,
+	speed: core.UsedAs<number>?,
+	damping: core.UsedAs<number>?
 ): motion.Motion<T>
 	return Motion(scope, goal, spring_mover(speed or 10, damping or 1))
 end

@@ -2,26 +2,25 @@
 --!native
 --!optimize 2
 
+const core = require("@core/types")
 const iter = require("@iter/types")
 const iter_for = require("./types")
-const memory = require("@core_memory/types")
-const state = require("@core_state/types")
 
 const ExternalLogger = require("@core_external/ExternalLogger")
 const log_error_nonfatal = ExternalLogger.log_error_nonfatal
 
 const cleanup = require("@core_memory/cleanup")
 const depend = require("@core_graph/depend")
+const destroy_node = require("@core_graph/destroy_node")
 const inner_scope = require("@core_memory/inner_scope")
 const is_similar = require("@core_state/is_similar")
-const node_destructor = require("@core_graph/node_destructor")
 const peek = require("@core_state/peek")
 
 type Self<S, IK, IV, OK, OV> = iter.Disassembly<OK, OV> & {
-	constructor: (memory.Scope<S>, initial_key: IK, initial_value: IV) -> iter_for.ComputedPair<IK, IV, OK, OV>,
-	input_table: state.UsedAs<{ [IK]: IV }>,
+	constructor: (core.Scope<S>, initial_key: IK, initial_value: IV) -> iter_for.ComputedPair<IK, IV, OK, OV>,
+	input_table: core.UsedAs<{ [IK]: IV }>,
 	active_pairs: { [IK]: iter_for.ComputedPair<IK, IV, OK, OV> },
-	pair_scope: memory.Scope<S>,
+	pair_scope: core.Scope<S>,
 }
 
 const function invalidate_pair<IK, IV, OK, OV>(computedpair: iter_for.ComputedPair<IK, IV, OK, OV>, new_key: IK, new_value: IV)
@@ -50,7 +49,7 @@ const CLASS_MT = table.freeze({
 		kind = "Disassembly",
 		timeliness = "lazy",
 
-		populate = function<S, IK, IV, OK, OV>(self: Self<S, IK, IV, OK, OV>, use: state.Use, output: { [OK]: OV? })
+		populate = function<S, IK, IV, OK, OV>(self: Self<S, IK, IV, OK, OV>, use: core.Use, output: { [OK]: OV? })
 			local min_array_index = math.huge
 			local max_array_index = -math.huge
 			local has_holes = false
@@ -175,16 +174,11 @@ const CLASS_MT = table.freeze({
 	}),
 })
 
-const function destroy_fordiassembly<S, IK, IV, OK, OV>(fordisassembly: Self<S, IK, IV, OK, OV>)
-	cleanup(fordisassembly.pair_scope)
-	table.clear(fordisassembly)
-end
-
 const function ForDisassembly<S, IK, IV, OK, OV>(
-	scope: memory.Scope,
-	input: state.UsedAs<{ [IK]: IV }>,
+	scope: core.Scope,
+	input: core.UsedAs<{ [IK]: IV }>,
 	constructor: (
-		memory.Scope<S>,
+		core.Scope<S>,
 		initial_key: IK,
 		initial_value: IV
 	) -> iter_for.ComputedPair<IK, IV, OK, OV>
@@ -202,7 +196,10 @@ const function ForDisassembly<S, IK, IV, OK, OV>(
 		pair_scope = inner_scope(scope),
 	}, CLASS_MT) :: any
 
-	const oldest_task = node_destructor(new_disassembly, destroy_fordiassembly)
+	const function oldest_task()
+		destroy_node(new_disassembly)
+		cleanup(new_disassembly.pair_scope)
+	end
 	new_disassembly.oldest_task = oldest_task
 	table.insert(scope, oldest_task)
 

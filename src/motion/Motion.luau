@@ -3,9 +3,8 @@
 --!optimize 2
 
 const chrono = require("@chrono/types")
-const memory = require("@core_memory/types")
+const core = require("@core/types")
 const motion = require("./types")
-const state = require("@core_state/types")
 
 const ExternalScheduler = require("@core_external/ExternalScheduler")
 const get_delta_time = ExternalScheduler.get_delta_time
@@ -16,14 +15,14 @@ const log_warn = ExternalLogger.log_warn
 const Timer = require("@chrono/Timer")
 const change = require("@core_graph/change")
 const depend = require("@core_graph/depend")
+const destroy_node = require("@core_graph/destroy_node")
 const evaluate = require("@core_graph/evaluate")
 const is_similar = require("@core_state/is_similar")
-const node_destructor = require("@core_graph/node_destructor")
 const peek = require("@core_state/peek")
 
 type Self<T> = {
-	goal: state.UsedAs<T>,
-	generator: state.UsedAs<motion.CurveGenerator<T>>,
+	goal: core.UsedAs<T>,
+	generator: core.UsedAs<motion.CurveGenerator<T>>,
 
 	dynamics: { any },
 
@@ -60,7 +59,7 @@ end
 
 const CLASS_MT = table.freeze({
 	__index = table.freeze({
-		type = "state",
+		type = "core",
 		kind = "Motion",
 		timeliness = "eager",
 
@@ -141,9 +140,9 @@ const CLASS_MT = table.freeze({
 })
 
 const function Motion<T>(
-	scope: memory.Scope,
-	goal: state.UsedAs<T>,
-	curve_generator: state.UsedAs<motion.CurveGenerator<T>>
+	scope: core.Scope,
+	goal: core.UsedAs<T>,
+	curve_generator: core.UsedAs<motion.CurveGenerator<T>>
 ): motion.Motion<T>
 	const new_motion: Self<T> = setmetatable({
 		scope = scope,
@@ -163,10 +162,10 @@ const function Motion<T>(
 		timer = Timer(scope),
 	}, CLASS_MT) :: any
 
-	const oldest_task = node_destructor(new_motion)
-
+	const function oldest_task()
+		destroy_node(new_motion)
+	end
 	new_motion.oldest_task = oldest_task
-
 	table.insert(scope, oldest_task)
 
 	evaluate(new_motion, true)

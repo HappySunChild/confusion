@@ -2,7 +2,7 @@
 --!native
 --!optimize 2
 
-const memory = require("@core_memory/types")
+const core = require("@core/types")
 const rblx_instances = require("./types")
 
 const ExternalLogger = require("@core_external/ExternalLogger")
@@ -12,7 +12,7 @@ const Children = require("./keys/Children")
 const apply_instance_properties = require("./apply_instance_properties")
 const numerical_merge_into = require("./numerical_merge_into")
 
-const function New(scope: memory.Scope, class_name: string, properties: rblx_instances.Properties?): Instance
+const function New(scope: core.Scope, class_name: string, properties: rblx_instances.Properties?): Instance
 	const ok, new_instance = pcall(Instance.new, class_name, nil)
 
 	if not ok then

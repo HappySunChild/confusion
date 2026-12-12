@@ -2,10 +2,9 @@
 --!native
 --!optimize 2
 
-const memory = require("@core_memory/types")
+const core = require("@core/types")
 const motion = require("@motion/types")
 const motion_tweens = require("./types")
-const state = require("@core_state/types")
 
 const Motion = require("@motion/Motion")
 const get_tween_alpha = require("./get_tween_alpha")
@@ -13,7 +12,7 @@ const get_tween_duration = require("./get_tween_duration")
 const lerp_type = require("@lerp/lerp_type")
 const peek = require("@core_state/peek")
 
-const function tween_mover<T>(info: state.UsedAs<motion_tweens.TweenInfo>): motion.CurveGenerator<T>
+const function tween_mover<T>(info: core.UsedAs<motion_tweens.TweenInfo>): motion.CurveGenerator<T>
 	const curve_generator = function(target: T, start: T): motion.AnimationCurve<T>
 		const active_info = peek<<motion_tweens.TweenInfo>>(info)
 		const duration = get_tween_duration(active_info)
@@ -32,9 +31,9 @@ const function tween_mover<T>(info: state.UsedAs<motion_tweens.TweenInfo>): moti
 end
 
 const function Tween<T>(
-	scope: memory.Scope,
-	goal: state.UsedAs<T>,
-	info: state.UsedAs<motion_tweens.TweenInfo>
+	scope: core.Scope,
+	goal: core.UsedAs<T>,
+	info: core.UsedAs<motion_tweens.TweenInfo>
 ): motion.Motion<T>
 	return Motion(scope, goal, tween_mover(info))
 end

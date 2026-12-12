@@ -1,7 +1,6 @@
 --!strict
 
-const memory = require("@core_memory/types")
-const state = require("@core_state/types")
+const core = require("@core/types")
 
 export type AnimationCurve<T> = (elapsed: number) -> (boolean, T, ...any)
 export type CurveGenerator<T> = (goal: T, start: T, ...any) -> AnimationCurve<T>
@@ -11,11 +10,11 @@ export type Motion<T> = {
 	set_dynamics: (self: Motion<T>, dynamics: { any }, at_index: number?) -> (),
 	get_dynamic: (self: Motion<T>, index: number) -> any?,
 	get_dynamics: (self: Motion<T>) -> { any },
-} & state.StateNode<T>
+} & core.StateNode<T>
 export type MotionConstructor = <T>(
-	scope: memory.Scope,
-	goal: state.UsedAs<T>,
-	curve_generator: state.UsedAs<CurveGenerator<T>>
+	scope: core.Scope,
+	goal: core.UsedAs<T>,
+	curve_generator: core.UsedAs<CurveGenerator<T>>
 ) -> Motion<T>
 
 return {

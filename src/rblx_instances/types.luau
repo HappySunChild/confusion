@@ -1,7 +1,6 @@
 --!strict
 
-const memory = require("@core_memory/types")
-const state = require("@core_state/types")
+const core = require("@core/types")
 
 export type SpecialKeyStage = | "self" | "descendants" | "properties" | "ancestor" | "observer" | "last"
 
@@ -9,20 +8,20 @@ export type SpecialKey<T = string> = {
 	type: "SpecialKey",
 	kind: T,
 	stage: SpecialKeyStage,
-	apply: (scope: memory.Scope, instance: Instance, value: unknown) -> (),
+	apply: (scope: core.Scope, instance: Instance, value: unknown) -> (),
 }
 
-export type ChildState = state.StateNode<Child>
+export type ChildState = core.StateNode<Child>
 export type ChildUnresolved = (parent: Instance) -> Child?
 export type ChildMany = { Child }
 export type Child = Instance | ChildState | ChildUnresolved | ChildMany
 
 export type Properties = { [string | number | SpecialKey<any>]: any }
-export type Tag = string | { Tag } | state.StateNode<Tag>
+export type Tag = string | { Tag } | core.StateNode<Tag>
 
-export type NewConstructor = (scope: memory.Scope, class_name: string, properties: Properties?) -> Instance
+export type NewConstructor = (scope: core.Scope, class_name: string, properties: Properties?) -> Instance
 export type HydrateConstructor = <InstanceT>(
-	scope: memory.Scope,
+	scope: core.Scope,
 	instance: InstanceT,
 	properties: Properties
 ) -> InstanceT

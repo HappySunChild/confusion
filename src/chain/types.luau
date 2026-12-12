@@ -1,8 +1,7 @@
 --!strict
 
+const core = require("@core/types")
 const iter_for = require("@iter_for/types")
-const memory = require("@core_memory/types")
-const state = require("@core_state/types")
 const tweens = require("@motion_tweens/types")
 
 export type Chain<S, T> = {
@@ -10,11 +9,11 @@ export type Chain<S, T> = {
 
 	latent: T,
 
-	map: <O>(Chain<S, T>, processor: (value: T, use: state.Use, scope: memory.Scope<S>) -> O) -> Chain<S, T>,
-	modify: <O>(Chain<S, T>, processor: (scope: memory.Scope<S>, latent: T) -> O) -> Chain<S, T>,
+	map: <O>(Chain<S, T>, processor: (value: T, use: core.Use, scope: core.Scope<S>) -> O) -> Chain<S, T>,
+	modify: <O>(Chain<S, T>, processor: (scope: core.Scope<S>, latent: T) -> O) -> Chain<S, T>,
 
-	spring: (Chain<S, T>, speed: state.UsedAs<number>?, damping: state.UsedAs<number>?) -> Chain<S, T>,
-	tween: (Chain<S, T>, info: state.UsedAs<tweens.TweenInfo>) -> Chain<S, T>,
+	spring: (Chain<S, T>, speed: core.UsedAs<number>?, damping: core.UsedAs<number>?) -> Chain<S, T>,
+	tween: (Chain<S, T>, info: core.UsedAs<tweens.TweenInfo>) -> Chain<S, T>,
 
 	for_pairs: <IK, IV, OK, OV>(
 		Chain<S, T>,
@@ -24,6 +23,6 @@ export type Chain<S, T> = {
 	for_keys: <IK, IV, OK>(Chain<S, T>, processor: iter_for.ForKeysProcessor<S, IK, OK>) -> Chain<S, T>,
 }
 
-export type ChainConstructor = <S, T>(scope: memory.Scope<S>, initial_value: state.UsedAs<T>) -> Chain<S, T>
+export type ChainConstructor = <S, T>(scope: core.Scope<S>, initial_value: core.UsedAs<T>) -> Chain<S, T>
 
 return nil

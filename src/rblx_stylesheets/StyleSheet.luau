@@ -2,7 +2,7 @@
 --!native
 --!optimize 2
 
-const memory = require("@core_memory/types")
+const core = require("@core/types")
 const rblx_stylesheets = require("./types")
 
 const Attributes = require("@rblx_instances/keys/Attributes")
@@ -10,7 +10,7 @@ const StyleRules = require("./keys/StyleRules")
 const StyleSheetDerives = require("./keys/StyleSheetDerives")
 const apply_instance_properties = require("@rblx_instances/apply_instance_properties")
 
-const function StyleSheet(scope: memory.Scope, properties: rblx_stylesheets.StyleSheetProperties): StyleSheet
+const function StyleSheet(scope: core.Scope, properties: rblx_stylesheets.StyleSheetProperties): StyleSheet
 	const new_sheet = Instance.new("StyleSheet")
 
 	table.insert(scope, new_sheet)

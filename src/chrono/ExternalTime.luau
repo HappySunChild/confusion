@@ -3,11 +3,11 @@
 --!optimize 2
 
 const chrono = require("./types")
-const memory = require("@core_memory/types")
+const core = require("@core/types")
 
 const ExternalScheduler = require("@core_external/ExternalScheduler")
 const change = require("@core_graph/change")
-const node_destructor = require("@core_graph/node_destructor")
+const destroy_node = require("@core_graph/destroy_node")
 
 type Self = chrono.ExternalTime
 
@@ -43,11 +43,7 @@ ExternalScheduler.bind_to_update_step(function(now: number)
 	end
 end)
 
-const function destroy_externaltime(externaltime: Self)
-	ALL_TIMERS[externaltime] = nil
-end
-
-const function ExternalTime(scope: memory.Scope): chrono.ExternalTime
+const function ExternalTime(scope: core.Scope): chrono.ExternalTime
 	const new_externaltime: Self = setmetatable({
 		scope = scope,
 		created_at = os.clock(),
@@ -57,7 +53,10 @@ const function ExternalTime(scope: memory.Scope): chrono.ExternalTime
 
 	ALL_TIMERS[new_externaltime] = true
 
-	const oldest_task = node_destructor(new_externaltime, destroy_externaltime)
+	const function oldest_task()
+		destroy_node(new_externaltime)
+		ALL_TIMERS[new_externaltime] = nil
+	end
 	new_externaltime.oldest_task = oldest_task
 	table.insert(scope, oldest_task)
 

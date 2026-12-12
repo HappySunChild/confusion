@@ -1,13 +1,12 @@
 --!strict
 
-const memory = require("@core_memory/types")
+const core = require("@core/types")
 const motion = require("@motion/types")
-const state = require("@core_state/types")
 
 export type TweenConstructor = <T>(
-	scope: memory.Scope,
-	goal: state.UsedAs<T>,
-	info: state.UsedAs<TweenInfo>
+	scope: core.Scope,
+	goal: core.UsedAs<T>,
+	info: core.UsedAs<TweenInfo>
 ) -> motion.Motion<T>
 
 export type EasingStyle = {

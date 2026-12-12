@@ -4,22 +4,22 @@
 
 const LogService = game:GetService("LogService")
 
-const logging = require("@core_logging/types")
+const core = require("@core/types")
 
 const ExternalLogger = require("@core_external/ExternalLogger")
 
 const format_error = require("@core_logging/format_error")
 
-const function rblx_log_warn(message: string, context: logging.LogContext?)
+const function rblx_log_warn(message: string, context: core.LogContext?)
 	LogService:Warn(format_error(message, debug.traceback("WARN TRACEBACK", 3)), context)
 end
 
-const function rblx_log_error(message: string, err: (logging.Error | string)?, context: logging.LogContext?): never
+const function rblx_log_error(message: string, err: (core.Error | string)?, context: core.LogContext?): never
 	LogService:Error(format_error(message, err), context)
 	error("something has gone horribly wrong!")
 end
 
-const function rblx_error_nonfatal(message: string, err: (logging.Error | string)?, context: logging.LogContext?)
+const function rblx_error_nonfatal(message: string, err: (core.Error | string)?, context: core.LogContext?)
 	task.spawn(LogService.Error, LogService, format_error(message, err), context)
 end
 
