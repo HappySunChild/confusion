@@ -2,12 +2,12 @@
 --!native
 --!optimize 2
 
-const memory = require("../core_memory/types")
+const memory = require("@core_memory/types")
 const state = require("./types")
 
-const change = require("../core_graph/change")
+const change = require("@core_graph/change")
 const is_similar = require("./is_similar")
-const node_destructor = require("../core_graph/node_destructor")
+const node_destructor = require("@core_graph/node_destructor")
 
 type Self<T> = state.Value<T>
 

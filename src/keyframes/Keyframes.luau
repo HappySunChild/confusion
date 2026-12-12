@@ -3,13 +3,13 @@
 --!optimize 2
 
 const keyframes = require("./types")
-const memory = require("../core_memory/types")
-const state = require("../core_state/types")
+const memory = require("@core_memory/types")
+const state = require("@core_state/types")
 
 const evaluate_keyframes = require("./evaluate_keyframes")
-const generic_use = require("../core_state/generic_use")
-const is_similar = require("../core_state/is_similar")
-const node_destructor = require("../core_graph/node_destructor")
+const generic_use = require("@core_state/generic_use")
+const is_similar = require("@core_state/is_similar")
+const node_destructor = require("@core_graph/node_destructor")
 
 type Self<T> = {
 	alpha: state.UsedAs<number>,

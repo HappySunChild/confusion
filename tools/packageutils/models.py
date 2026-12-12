@@ -46,12 +46,6 @@ class ConfusionModule(BaseModel):
 
     exports: ModuleExports = Field(default_factory=ModuleExports)
 
+    aliases: dict[str, str] | None = None
+
     supplies_types: bool
-
-
-class ConfusionPackage(BaseModel):
-    name: str
-    description: str
-    author: str
-    repository: str
-    modules: dict[str, ConfusionModule]

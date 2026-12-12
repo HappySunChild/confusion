@@ -4,10 +4,10 @@
 
 const context = require("./types")
 
-const ExternalLogger = require("../core_external/ExternalLogger")
+const ExternalLogger = require("@core_external/ExternalLogger")
 const log_error = ExternalLogger.log_error
 
-const parse_error = require("../core_logging/parse_error")
+const parse_error = require("@core_logging/parse_error")
 
 type Self<T> = {
 	default: T,

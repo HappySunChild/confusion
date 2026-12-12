@@ -2,20 +2,20 @@
 --!native
 --!optimize 2
 
-const iter = require("../iter/types")
+const iter = require("@iter/types")
 const iter_for = require("./types")
-const memory = require("../core_memory/types")
-const state = require("../core_state/types")
+const memory = require("@core_memory/types")
+const state = require("@core_state/types")
 
-const ExternalLogger = require("../core_external/ExternalLogger")
+const ExternalLogger = require("@core_external/ExternalLogger")
 const log_error_nonfatal = ExternalLogger.log_error_nonfatal
 
-const cleanup = require("../core_memory/cleanup")
-const depend = require("../core_graph/depend")
-const inner_scope = require("../core_memory/inner_scope")
-const is_similar = require("../core_state/is_similar")
-const node_destructor = require("../core_graph/node_destructor")
-const peek = require("../core_state/peek")
+const cleanup = require("@core_memory/cleanup")
+const depend = require("@core_graph/depend")
+const inner_scope = require("@core_memory/inner_scope")
+const is_similar = require("@core_state/is_similar")
+const node_destructor = require("@core_graph/node_destructor")
+const peek = require("@core_state/peek")
 
 type Self<S, IK, IV, OK, OV> = iter.Disassembly<OK, OV> & {
 	constructor: (memory.Scope<S>, initial_key: IK, initial_value: IV) -> iter_for.ComputedPair<IK, IV, OK, OV>,

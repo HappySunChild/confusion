@@ -1,8 +1,8 @@
 --!strict
 
-const iter = require("../iter/types")
-const memory = require("../core_memory/types")
-const state = require("../core_state/types")
+const iter = require("@iter/types")
+const memory = require("@core_memory/types")
+const state = require("@core_state/types")
 
 export type ComputedPair<IK, IV, OK, OV> = {
 	input_key: IK?,

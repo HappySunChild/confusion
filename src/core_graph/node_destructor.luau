@@ -2,7 +2,7 @@
 --!native
 --!optimize 2
 
-const graph = require("../core_graph/types")
+const graph = require("@core_graph/types")
 
 const function node_destructor(node: graph.GraphNode, auxiliary: (any) -> ()?): () -> ()
 	const function destroy()

@@ -1,6 +1,10 @@
+--!strict
+--!native
+--!optimize 2
+
 const graph = require("./types")
 
-const ExternalLogger = require("../core_external/ExternalLogger")
+const ExternalLogger = require("@core_external/ExternalLogger")
 const log_error = ExternalLogger.log_error
 
 local global_version = 0

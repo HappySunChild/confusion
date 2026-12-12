@@ -3,12 +3,12 @@
 --!optimize 2
 
 const iter = require("./types")
-const memory = require("../core_memory/types")
-const state = require("../core_state/types")
+const memory = require("@core_memory/types")
+const state = require("@core_state/types")
 
-const depend = require("../core_graph/depend")
-const generic_use = require("../core_state/generic_use")
-const node_destructor = require("../core_graph/node_destructor")
+const depend = require("@core_graph/depend")
+const generic_use = require("@core_state/generic_use")
+const node_destructor = require("@core_graph/node_destructor")
 
 type Self<K, V> = {
 	use: state.Use,

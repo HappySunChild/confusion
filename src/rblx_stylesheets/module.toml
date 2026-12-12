@@ -1,0 +1,34 @@
+name = "Roblox: Stylesheets"
+description = "Provides utilities for creating and managing Roblox StyleSheets with reactive property bindings."
+runtime = "roblox"
+author = "HappySunChild (Eli)"
+dependencies = ["core_graph", "core_memory", "core_state", "rblx_instances"]
+
+
+[exports.members.StyleSheet]
+source.path = "StyleSheet.luau"
+type.reference = "StyleSheetConstructor"
+
+[exports.members.StyleRule]
+source.path = "StyleRule.luau"
+type.reference = "StyleRuleConstructor"
+
+[exports.members.StyleSheetDerives]
+source.path = "keys/StyleSheetDerives.luau"
+type.literal = "rblx_instances.SpecialKey<\"StyleSheetDerives\">"
+
+[exports.members.StyleRuleProperties]
+source.path = "keys/StyleRuleProperties.luau"
+type.literal = "rblx_instances.SpecialKey<\"StyleRuleProperties\">"
+
+[exports.members.StyleRuleTransitions]
+source.path = "keys/StyleRuleTransitions.luau"
+type.literal = "rblx_instances.SpecialKey<\"StyleRuleTransitions\">"
+
+[exports.members.StyleLink]
+source.path = "keys/StyleLink.luau"
+type.literal = "rblx_instances.SpecialKey<\"StyleLink\">"
+
+[exports.members.StyleRules]
+source.path = "keys/StyleRules.luau"
+type.literal = "rblx_instances.SpecialKey<\"StyleRules\">"

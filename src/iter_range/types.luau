@@ -2,9 +2,9 @@
 --!native
 --!optimize 2
 
-const iter = require("../iter/types")
-const memory = require("../core_memory/types")
-const state = require("../core_state/types")
+const iter = require("@iter/types")
+const memory = require("@core_memory/types")
+const state = require("@core_state/types")
 
 export type RangePair<T> = {
 	input_index: number,

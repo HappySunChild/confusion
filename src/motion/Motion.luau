@@ -2,24 +2,24 @@
 --!native
 --!optimize 2
 
-const chrono = require("../chrono/types")
-const memory = require("../core_memory/types")
+const chrono = require("@chrono/types")
+const memory = require("@core_memory/types")
 const motion = require("./types")
-const state = require("../core_state/types")
+const state = require("@core_state/types")
 
-const ExternalScheduler = require("../core_external/ExternalScheduler")
+const ExternalScheduler = require("@core_external/ExternalScheduler")
 const get_delta_time = ExternalScheduler.get_delta_time
 
-const ExternalLogger = require("../core_external/ExternalLogger")
+const ExternalLogger = require("@core_external/ExternalLogger")
 const log_warn = ExternalLogger.log_warn
 
-const Timer = require("../chrono/Timer")
-const change = require("../core_graph/change")
-const depend = require("../core_graph/depend")
-const evaluate = require("../core_graph/evaluate")
-const is_similar = require("../core_state/is_similar")
-const node_destructor = require("../core_graph/node_destructor")
-const peek = require("../core_state/peek")
+const Timer = require("@chrono/Timer")
+const change = require("@core_graph/change")
+const depend = require("@core_graph/depend")
+const evaluate = require("@core_graph/evaluate")
+const is_similar = require("@core_state/is_similar")
+const node_destructor = require("@core_graph/node_destructor")
+const peek = require("@core_state/peek")
 
 type Self<T> = {
 	goal: state.UsedAs<T>,

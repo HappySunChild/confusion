@@ -1,7 +1,7 @@
 --!strict
 
-const memory = require("../core_memory/types")
-const state = require("../core_state/types")
+const memory = require("@core_memory/types")
+const state = require("@core_state/types")
 
 export type Keyframes<T> = state.StateNode<T>
 export type KeyframesConstructor = <T>(

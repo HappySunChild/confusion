@@ -3,11 +3,11 @@
 --!optimize 2
 
 const chrono = require("./types")
-const memory = require("../core_memory/types")
+const memory = require("@core_memory/types")
 
-const ExternalScheduler = require("../core_external/ExternalScheduler")
-const change = require("../core_graph/change")
-const node_destructor = require("../core_graph/node_destructor")
+const ExternalScheduler = require("@core_external/ExternalScheduler")
+const change = require("@core_graph/change")
+const node_destructor = require("@core_graph/node_destructor")
 
 type Self = chrono.ExternalTime
 

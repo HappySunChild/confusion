@@ -2,8 +2,8 @@
 --!native
 --!optimize 2
 
-const logging = require("../core_logging/types")
-const memory = require("../core_memory/types")
+const logging = require("@core_logging/types")
+const memory = require("@core_memory/types")
 
 export type ExternalScheduler = {
 	start_scheduler: (step: () -> ()) -> (),

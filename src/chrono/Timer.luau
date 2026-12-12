@@ -3,13 +3,13 @@
 --!optimize 2
 
 const chrono = require("./types")
-const memory = require("../core_memory/types")
+const memory = require("@core_memory/types")
 
 const ExternalTime = require("./ExternalTime")
-const change = require("../core_graph/change")
-const depend = require("../core_graph/depend")
-const node_destructor = require("../core_graph/node_destructor")
-const peek = require("../core_state/peek")
+const change = require("@core_graph/change")
+const depend = require("@core_graph/depend")
+const node_destructor = require("@core_graph/node_destructor")
+const peek = require("@core_state/peek")
 
 type Self = {
 	external_time: chrono.ExternalTime,

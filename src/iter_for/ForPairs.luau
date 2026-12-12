@@ -2,12 +2,12 @@
 --!native
 --!optimize 2
 
-const iter = require("../iter/types")
+const iter = require("@iter/types")
 const iter_for = require("./types")
-const memory = require("../core_memory/types")
-const state = require("../core_state/types")
+const memory = require("@core_memory/types")
+const state = require("@core_state/types")
 
-const Iter = require("../iter/Iter")
+const Iter = require("@iter/Iter")
 
 const ComputedPair = require("./ComputedPair")
 const ForDisassembly = require("./ForDisassembly")

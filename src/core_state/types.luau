@@ -1,7 +1,7 @@
 --!strict
 
-const graph = require("../core_graph/types")
-const memory = require("../core_memory/types")
+const graph = require("@core_graph/types")
+const memory = require("@core_memory/types")
 
 export type StateNode<T> = {
 	cached_value: T,
