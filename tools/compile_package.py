@@ -8,7 +8,7 @@ from packageutils import (
     ModulesValidationException,
     build_package,
     discover_available_modules,
-    generator,
+    luau_generation,
     validate_modules,
 )
 
@@ -71,7 +71,7 @@ specified_modules = dict(
 )
 
 if args.print_source:
-    source = generator.generate_package_init_source(
+    source = luau_generation.generate_package_init_source(
         specified_modules, package_name, package_author, package_repository
     )
     print(source, flush=True)

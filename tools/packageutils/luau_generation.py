@@ -4,12 +4,6 @@ from .discovery import TYPES_LUAU_FILE_NAME
 from .models import ConfusionModule, ModuleType, ModuleValueSource
 
 
-def _join_sections(*sections: list[str]) -> str:
-    return f"\n\n{'-' * 60}\n\n".join(
-        "\n".join(section).strip() for section in sections if section
-    )
-
-
 def _append_module_section(
     target: list[str],
     label: str,
@@ -20,7 +14,12 @@ def _append_module_section(
     if len(ls) == 0:
         return
 
-    target.extend((f"-- {label}", *ls, ""))
+    target.extend(
+        (
+            f"-- {label}",
+            *ls,
+        )
+    )
 
 
 def _gen_require_expr_path(module: ConfusionModule, path: str) -> str:
@@ -184,8 +183,8 @@ def generate_package_luau_config_source(
                 for alias, path in module.aliases.items()
             )
 
-    return "return {{luau={{aliases={{{}}}}}}}".format(
-        ",".join(f'{name}="{path}"' for name, path in aliases.items())
+    return "return {{\n\tluau = {{\n\t\taliases = {{\n\t\t\t{}\n\t\t}}\n\t}}\n}}".format(
+        ",\n\t\t\t".join(f'{name} = "{path}"' for name, path in aliases.items())
     )
 
 
@@ -209,10 +208,14 @@ def generate_package_init_source(
     confusion_type = _generate_confusion_type(selection)
     runtime_exports = _generate_runtime_exports(selection)
 
-    return _join_sections(
-        package_header,
-        type_exports,
-        confusion_type,
-        side_effects,
-        runtime_exports,
+    return f"\n\n{'-' * 60}\n\n".join(
+        "\n".join(section).strip()
+        for section in (
+            package_header,
+            type_exports,
+            confusion_type,
+            side_effects,
+            runtime_exports,
+        )
+        if section
     )

@@ -5,7 +5,7 @@ import tempfile
 from pathlib import Path
 
 from .discovery import MODULE_CONFIG_FILE_NAME
-from .generator import (
+from .luau_generation import (
     generate_package_init_source,
     generate_package_luau_config_source,
 )
