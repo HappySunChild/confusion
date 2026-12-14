@@ -1,0 +1,13 @@
+name = "Keyframes"
+description = "Provides a reactive state primitive for interpolating values across a sequence of keyframes."
+author = "HappySunChild (Eli)"
+dependencies = ["core", "lerp"]
+
+
+[exports.types."Keyframes<T>"]
+reference = "Keyframes<T>"
+
+
+[exports.members.Keyframes]
+source.path = "Keyframes.luau"
+type.reference = "KeyframesConstructor"

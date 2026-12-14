@@ -1,8 +1,7 @@
 --!strict
 
-const composition = require("../composition/types")
-const memory = require("../core_memory/types")
-const state = require("../core_state/types")
+const composition = require("@composition/types")
+const core = require("@core/types")
 
 --- A function that creates a `Mover` that converges to a specified goal.
 export type Transition = (goal: { number }, space: composition.Space) -> Mover
@@ -24,7 +23,7 @@ export type Motion<T> = {
 	impulse_velocity: (self: Motion<T>, delta_velocity: T) -> (),
 
 	is_settled: (self: Motion<T>) -> boolean,
-} & state.StateNode<T>
+} & core.StateNode<T>
 export type MotionConstructor = <T>(
 	scope: memory.Scope,
 	mover: state.UsedAs<Mover>,

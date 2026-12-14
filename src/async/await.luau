@@ -3,18 +3,17 @@
 --!optimize 2
 
 const async = require("./types")
-const graph = require("../core_graph/types")
-const memory = require("../core_memory/types")
+const core = require("@core/types")
 
-const ExternalLogger = require("../core_external/ExternalLogger")
+const ExternalLogger = require("@core_external/ExternalLogger")
 const log_error = ExternalLogger.log_error
 
-const cast_to_graph = require("../core_graph/cast_to_graph")
-const observe = require("../core_graph/observe")
+const is_graph = require("@core_graph/is_graph")
+const observe = require("@core_graph/observe")
 
 --- Pauses the current thread until the subject receives an eager update
-const function await(scope: memory.Scope, subject: graph.GraphNode)
-	if cast_to_graph(subject) == nil then
+const function await(scope: core.Scope, subject: core.GraphNode)
+	if not is_graph(subject) then
 		-- i believe this should error, because if we didn't it would infitely yield a thread
 		-- or cause loops that depend on it to spiral out of control
 		log_error(async.invalid_await_type, nil, { type = typeof(subject) })

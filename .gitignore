@@ -1,6 +1,7 @@
 sourcemap.json
 rojo/
 temp/
+.config.luau
 
 __pycache__/
 tools/graph.html

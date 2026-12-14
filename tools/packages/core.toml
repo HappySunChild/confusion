@@ -1,0 +1,6 @@
+#:schema ../../.vscode/package-schema.json
+name = "Core"
+description = "bare minimum"
+author = "HappySunChild (Eli)"
+repository = "https://github.com/HappySunChild/confusion"
+modules = ["core"]

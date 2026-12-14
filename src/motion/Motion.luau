@@ -2,22 +2,21 @@
 --!native
 --!optimize 2
 
-const chrono = require("../chrono/types")
-const composition = require("../composition/types")
-const memory = require("../core_memory/types")
+const chrono = require("@chrono/types")
+const composition = require("@composition/types")
+const core = require("@core/types")
 const motion = require("./types")
-const state = require("../core_state/types")
 
-const ExternalScheduler = require("../core_external/ExternalScheduler")
+const ExternalScheduler = require("@core_external/ExternalScheduler")
 const get_delta_time = ExternalScheduler.get_delta_time
 
-const Timer = require("../chrono/Timer")
-const change = require("../core_graph/change")
-const depend = require("../core_graph/depend")
-const evaluate = require("../core_graph/evaluate")
-const is_similar = require("../core_state/is_similar")
-const node_destructor = require("../core_graph/node_destructor")
-const peek = require("../core_state/peek")
+const Timer = require("@chrono/Timer")
+const change = require("@core_graph/change")
+const depend = require("@core_graph/depend")
+const destroy_node = require("@core_graph/destroy_node")
+const evaluate = require("@core_graph/evaluate")
+const is_similar = require("@core_state/is_similar")
+const peek = require("@core_state/peek")
 
 const SETTLED_EPSILON = 0.001
 
@@ -49,7 +48,7 @@ type Self<T> = {
 
 const CLASS_MT = table.freeze({
 	__index = table.freeze({
-		type = "state",
+		type = "core",
 		kind = "Motion",
 		timeliness = "lazy",
 
@@ -183,7 +182,9 @@ const function Motion<T>(
 		active_curve = nil,
 	}, CLASS_MT) :: any
 
-	const oldest_task = node_destructor(new_motion)
+	const function oldest_task()
+		destroy_node(new_motion)
+	end
 	new_motion.oldest_task = oldest_task
 	table.insert(scope, oldest_task)
 

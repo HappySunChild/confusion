@@ -1,0 +1,14 @@
+name = "Roblox: External"
+description = "Provides Roblox-specific adapters for the task scheduler and logging."
+runtime = "roblox"
+author = "HappySunChild (Eli)"
+dependencies = ["core"]
+
+
+[[exports.side_effects]]
+path = "register_logger_methods.luau"
+priority = 501
+
+[[exports.side_effects]]
+path = "register_scheduler_methods.luau"
+priority = 500

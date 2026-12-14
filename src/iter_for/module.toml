@@ -1,0 +1,17 @@
+name = "Iter: For"
+description = "Provides convenient constructors for reactive table iteration, handling the underlying iteration and state management automatically."
+author = "HappySunChild (Eli)"
+dependencies = ["core", "iter"]
+
+
+[exports.members.ForPairs]
+source.path = "ForPairs.luau"
+type.reference = "ForPairsConstructor"
+
+[exports.members.ForKeys]
+source.path = "ForKeys.luau"
+type.reference = "ForKeysConstructor"
+
+[exports.members.ForValues]
+source.path = "ForValues.luau"
+type.reference = "ForValuesConstructor"

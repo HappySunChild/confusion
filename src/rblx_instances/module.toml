@@ -1,0 +1,57 @@
+name = "Roblox: Instances"
+description = "Provides utilities for creating Roblox Instances and binding properties to reactive state."
+runtime = "roblox"
+author = "HappySunChild (Eli)"
+dependencies = ["core"]
+
+
+[exports.types."SpecialKey<T = string>"]
+reference = "SpecialKey<T>"
+
+[exports.types.Child]
+reference = "Child"
+
+
+[exports.members.New]
+source.path = "New.luau"
+type.reference = "NewConstructor"
+
+[exports.members.Hydrate]
+source.path = "Hydrate.luau"
+type.reference = "HydrateConstructor"
+
+[exports.members.AttributeChange]
+source.path = "keys/AttributeChange.luau"
+type.literal = "(attribute: string) -> SpecialKey<\"AttributeChange\">"
+
+[exports.members.AttributeOut]
+source.path = "keys/AttributeOut.luau"
+type.literal = "(attribute: string) -> SpecialKey<\"AttributeOut\">"
+
+[exports.members.Attributes]
+source.path = "keys/Attributes.luau"
+type.reference = "SpecialKey<\"Attributes\">"
+
+[exports.members.Children]
+source.path = "keys/Children.luau"
+type.reference = "SpecialKey<\"Children\">"
+
+[exports.members.OnChange]
+source.path = "keys/OnChange.luau"
+type.literal = "(property: string) -> SpecialKey<\"OnChange\">"
+
+[exports.members.OnEvent]
+source.path = "keys/OnEvent.luau"
+type.literal = "(event: string) -> SpecialKey<\"OnEvent\">"
+
+[exports.members.Out]
+source.path = "keys/Out.luau"
+type.literal = "(property: string) -> SpecialKey<\"Out\">"
+
+[exports.members.Refs]
+source.path = "keys/Refs.luau"
+type.reference = "SpecialKey<\"Refs\">"
+
+[exports.members.Tags]
+source.path = "keys/Tags.luau"
+type.reference = "SpecialKey<\"Tags\">"

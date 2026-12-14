@@ -1,0 +1,9 @@
+name = "Iter: Range"
+description = "Provides a convenient constructor for reactive numeric range iteration, handling the underlying iteration and state management automatically."
+author = "HappySunChild (Eli)"
+dependencies = ["core", "iter"]
+
+
+[exports.members.ForRange]
+source.path = "ForRange.luau"
+type.reference = "ForRangeConstructor"

@@ -1,0 +1,13 @@
+name = "Motion"
+description = "Provides a reactive motion primitive for animating values over time."
+author = "HappySunChild (Eli)"
+dependencies = ["core", "chrono"]
+
+
+[exports.types."Motion<T>"]
+reference = "Motion<T>"
+
+
+[exports.members.Motion]
+source.path = "Motion.luau"
+type.reference = "MotionConstructor"

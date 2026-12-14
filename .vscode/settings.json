@@ -17,15 +17,15 @@
 		"chain": "pipe",
 		"chrono": "temp",
 		"safe": "functions",
-		"rbx_instances": "console",
-		"rbx_external": "console",
-		"rbx_templates": "console",
-		"rbx_stylesheets": "console",
-	},
-	"material-icon-theme.files.associations": {
-		"module.json": "label"
+		"rblx_instances": "console",
+		"rblx_external": "console",
+		"rblx_templates": "console",
+		"rblx_stylesheets": "console",
 	},
 	"luau-lsp.sourcemap.rojoProjectFile": "dev.project.json",
 	"luau-lsp.platform.type": "roblox",
-	"stylua.targetReleaseVersion": "latest"
+	"stylua.targetReleaseVersion": "latest",
+	"evenBetterToml.schema.associations": {
+		"module": "file://.vscode/module-schema9.json"
+	}
 }
