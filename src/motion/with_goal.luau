@@ -2,7 +2,7 @@ const composition = require("@composition/types")
 const core = require("@core/types")
 const motion = require("./types")
 
-const Computed = require("../core_state/Computed")
+const Computed = require("@core_state/Computed")
 
 const function with_goal<T>(
 	scope: core.Scope,
