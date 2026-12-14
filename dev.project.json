@@ -34,8 +34,5 @@
 				}
 			}
 		}
-	},
-	"globIgnorePaths": [
-		"**/module.json"
-	]
+	}
 }

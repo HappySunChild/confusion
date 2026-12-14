@@ -1,0 +1,1 @@
+python3 ./tools/update_luau_config.py
