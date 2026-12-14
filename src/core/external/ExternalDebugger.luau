@@ -2,13 +2,13 @@
 --!native
 --!optimize 2
 
-const memory = require("@core_memory/types")
+const core = require("../types")
 
 -- default methods (glorified noops)
 
-const function default_track_scope(scope: memory.Scope) end
+const function default_track_scope(scope: core.Scope) end
 
-const function default_untrack_scope(scope: memory.Scope) end
+const function default_untrack_scope(scope: core.Scope) end
 
 const function default_begin_profile(label: string) end
 
