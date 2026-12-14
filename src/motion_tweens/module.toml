@@ -10,11 +10,11 @@ nominal = "DifferentialTweenInfo"
 
 [exports.members.differential_easing_styles]
 source.path = "differential_easing_styles.luau"
-type.nominal = "differential_easing_styles"
+type.nominal = "DifferentialEasingStyles"
 
 [exports.members.DifferentialTweenInfo]
 source.path = "DifferentialTweenInfo.luau"
-type.nominal = "DifferentialTweenInfo"
+type.nominal = "DifferentialTweenInfoConstructor"
 
 [exports.members.tween_mover]
 source.path = "tween_mover.luau"
