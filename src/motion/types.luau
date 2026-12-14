@@ -25,17 +25,17 @@ export type Motion<T> = {
 	is_settled: (self: Motion<T>) -> boolean,
 } & core.StateNode<T>
 export type MotionConstructor = <T>(
-	scope: memory.Scope,
-	mover: state.UsedAs<Mover>,
+	scope: core.Scope,
+	mover: core.UsedAs<Mover>,
 	compositor: composition.Compositor<T>,
 	initial_values: { T }?
 ) -> Motion<T>
 
 export type WithGoal = <T>(
-	scope: memory.Scope,
+	scope: core.Scope,
 	transition: Transition,
-	goal: state.UsedAs<T>,
+	goal: core.UsedAs<T>,
 	compositor: composition.Compositor<T>
-) -> state.Computed<T>
+) -> core.Computed<T>
 
 return nil

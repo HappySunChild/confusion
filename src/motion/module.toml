@@ -11,3 +11,8 @@ reference = "Motion<T>"
 [exports.members.Motion]
 source.path = "Motion.luau"
 type.reference = "MotionConstructor"
+
+
+[exports.members.with_goal]
+source.path = "with_goal.luau"
+type.reference = "WithGoal"

@@ -1,0 +1,12 @@
+name = "Springs"
+author = "HappySunChild (Eli)"
+category = "animation"
+description = "Provides a constructor for creating specialized spring-driven state with configurable parameters."
+dependencies = ["core", "colour", "chrono"]
+
+[exports.types."Spring<T>"]
+reference = "Spring<T>"
+
+[exports.members.Spring]
+source.path = "Spring.luau"
+type.reference = "SpringConstructor"

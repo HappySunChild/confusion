@@ -1,17 +1,16 @@
 --!strict
-const memory = require("../core_memory/types")
-const state = require("../core_state/types")
+const core = require("@core/types")
 
-export type Spring<T> = state.StateNode<T> & {
+export type Spring<T> = core.StateNode<T> & {
 	set_position: (self: Spring<T>, new_position: T) -> (),
 	set_velocity: (self: Spring<T>, new_velocity: T) -> (),
 	add_velocity: (self: Spring<T>, delta: T) -> (),
 }
 export type SpringConstructor = <T>(
-	scope: memory.Scope,
-	goal: state.UsedAs<T>,
-	speed: state.UsedAs<number>?,
-	damping: state.UsedAs<number>?
+	scope: core.Scope,
+	goal: core.UsedAs<T>,
+	speed: core.UsedAs<number>?,
+	damping: core.UsedAs<number>?
 ) -> Spring<T>
 
 return {

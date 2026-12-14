@@ -2,7 +2,7 @@
 --!native
 --!optimize 2
 
-const composition = require("../composition/types")
+const composition = require("@composition/types")
 const motion = require("../motion/types")
 
 const spring_coefficients = require("../springs/spring_coefficients")

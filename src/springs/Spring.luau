@@ -2,34 +2,33 @@
 --!native
 --!optimize 2
 
-const chrono = require("../chrono/types")
-const memory = require("../core_memory/types")
+const chrono = require("@chrono/types")
+const core = require("@core/types")
 const springs = require("./types")
-const state = require("../core_state/types")
 
-const ExternalScheduler = require("../core_external/ExternalScheduler")
+const ExternalScheduler = require("@core_external/ExternalScheduler")
 const get_delta_time = ExternalScheduler.get_delta_time
 
-const ExternalLogger = require("../core_external/ExternalLogger")
-const log_warn, log_error = ExternalLogger.log_warn, ExternalLogger.log_error
+const ExternalLogger = require("@core_external/ExternalLogger")
+const log_error = ExternalLogger.log_error
 
-const Timer = require("../chrono/Timer")
-const change = require("../core_graph/change")
-const depend = require("../core_graph/depend")
-const evaluate = require("../core_graph/evaluate")
-const is_similar = require("../core_state/is_similar")
-const node_destructor = require("../core_graph/node_destructor")
+const Timer = require("@chrono/Timer")
+const change = require("@core_graph/change")
+const depend = require("@core_graph/depend")
+const destroy_node = require("@core_graph/destroy_node")
+const evaluate = require("@core_graph/evaluate")
+const is_similar = require("@core_state/is_similar")
 const pack_type = require("./pack_type")
-const peek = require("../core_state/peek")
+const peek = require("@core_state/peek")
 const spring_coefficients = require("./spring_coefficients")
 const unpack_type = require("./unpack_type")
 
 const EPSILON = 0.001
 
 type Self<T> = springs.Spring<T> & {
-	goal: state.UsedAs<T>,
-	speed: state.UsedAs<number>,
-	damping: state.UsedAs<number>,
+	goal: core.UsedAs<T>,
+	speed: core.UsedAs<number>,
+	damping: core.UsedAs<number>,
 
 	target_pos: { number },
 	start_pos: { number },
@@ -202,10 +201,10 @@ const CLASS_MT = table.freeze({
 })
 
 const function Spring<T>(
-	scope: memory.Scope,
-	goal: state.UsedAs<T>,
-	speed: state.UsedAs<T>?,
-	damping: state.UsedAs<T>?
+	scope: core.Scope,
+	goal: core.UsedAs<T>,
+	speed: core.UsedAs<T>?,
+	damping: core.UsedAs<T>?
 ): springs.Spring<T>
 	speed = speed or 10
 	damping = damping or 1
@@ -238,7 +237,9 @@ const function Spring<T>(
 		timer = timer,
 	}, CLASS_MT) :: any
 
-	const oldest_task = node_destructor(new_spring)
+	const function oldest_task()
+		destroy_node(new_spring)
+	end
 	new_spring.oldest_task = oldest_task
 	table.insert(scope, oldest_task)
 

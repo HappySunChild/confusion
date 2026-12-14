@@ -1,7 +1,6 @@
 --!strict
 
-const memory = require("../core_memory/types")
-const state = require("../core_state/types")
+const core = require("@core/types")
 
 export type EasingStyle = (number) -> number
 export type EasingStyles = {
@@ -59,11 +58,11 @@ export type TweenInfoConstructor = (
 	delay_time: number?
 ) -> TweenInfo
 
-export type Tween<T> = state.StateNode<T>
+export type Tween<T> = core.StateNode<T>
 export type TweenConstructor = <T>(
-	scope: memory.Scope,
-	goal: state.UsedAs<T>,
-	info: state.UsedAs<TweenInfo>
+	scope: core.Scope,
+	goal: core.UsedAs<T>,
+	info: core.UsedAs<TweenInfo>
 ) -> Tween<T>
 
 return nil

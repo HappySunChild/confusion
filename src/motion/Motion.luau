@@ -35,7 +35,7 @@ const function determine_has_settled(jet: { { number } }): boolean
 end
 
 type Self<T> = {
-	mover: state.UsedAs<motion.Mover>,
+	mover: core.UsedAs<motion.Mover>,
 	timer: chrono.Timer,
 	compose: ({ number }) -> T,
 	decompose: (T) -> { number },
@@ -146,8 +146,8 @@ const CLASS_MT = table.freeze({
 })
 
 const function Motion<T>(
-	scope: memory.Scope,
-	mover: state.UsedAs<motion.Mover>,
+	scope: core.Scope,
+	mover: core.UsedAs<motion.Mover>,
 	compositor: composition.Compositor<T>,
 	initial_values: { T }?
 ): motion.Motion<T>

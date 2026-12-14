@@ -1,19 +1,18 @@
-const composition = require("../composition/types")
-const memory = require("../core_memory/types")
+const composition = require("@composition/types")
+const core = require("@core/types")
 const motion = require("./types")
-const state = require("../core_state/types")
 
 const Computed = require("../core_state/Computed")
 
 const function with_goal<T>(
-	scope: memory.Scope,
+	scope: core.Scope,
 	transition: motion.Transition,
-	goal: state.UsedAs<T>,
+	goal: core.UsedAs<T>,
 	compositor: composition.Compositor<T>
-): state.Computed<motion.Mover>
+): core.Computed<motion.Mover>
 	const decompose, space = compositor.decompose, compositor.space
 
-	return Computed(scope, function(use: state.Use)
+	return Computed(scope, function(use: core.Use)
 		return transition(decompose(use(goal)), space)
 	end)
 end

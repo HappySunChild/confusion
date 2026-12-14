@@ -4,6 +4,6 @@ author = "HappySunChild (Eli)"
 dependencies = ["core", "colour", "motion"]
 
 
-[exports.members.Spring]
-source.path = "Spring.luau"
-type.reference = "SpringConstructor"
+[exports.members.spring_mover]
+source.path = "spring_mover.luau"
+type.reference = "SpringMover"

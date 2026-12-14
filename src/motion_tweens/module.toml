@@ -4,18 +4,18 @@ author = "HappySunChild (Eli)"
 dependencies = ["core", "lerp", "motion"]
 
 
-[exports.types.TweenInfo]
-reference = "TweenInfo"
+[exports.types.DifferentialTweenInfo]
+reference = "DifferentialTweenInfo"
 
 
-[exports.members.Tween]
-source.path = "Tween.luau"
-type.reference = "TweenConstructor"
+[exports.members.differential_easing_styles]
+source.path = "differential_easing_styles.luau"
+type.reference = "differential_easing_styles"
 
-[exports.members.TweenInfo]
-source.path = "TweenInfo.luau"
-type.reference = "TweenInfoConstructor"
+[exports.members.DifferentialTweenInfo]
+source.path = "DifferentialTweenInfo.luau"
+type.reference = "DifferentialTweenInfo"
 
-[exports.members.easing_styles]
-source.path = "easing_styles.luau"
-type.reference = "EasingStyles"
+[exports.members.tween_mover]
+source.path = "tween_mover.luau"
+type.reference = "TweenMover"

@@ -1,0 +1,12 @@
+name = "Motion: Friction"
+category = "animation"
+description = "WIP"
+dependencies = ["motion"]
+
+[exports.members.friction_mover]
+source.path = "friction_mover.luau"
+type.literal = "(decay_factor: number) -> motion.Mover"
+
+# [export_members.friction_mover]
+# source = "friction_mover.luau"
+# type = "(decay_factor: number) -> motion.Mover"

@@ -1,0 +1,19 @@
+name = "Tweens"
+description = "Provides a constructor for creating specialized tween-driven state with configurable timing and easing."
+author = "HappySunChild (Eli)"
+dependencies = ["core", "chrono", "lerp"]
+
+[exports.types.TweenInfo]
+reference = "TweenInfo"
+
+[exports.members.Tween]
+source.path = "Tween.luau"
+type.reference = "TweenConstructor"
+
+[exports.members.TweenInfo]
+source.path = "TweenInfo.luau"
+type.reference = "TweenInfoConstructor"
+
+[exports.members.easing_styles]
+source.path = "easing_styles.luau"
+type.reference = "EasingStyles"

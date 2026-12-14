@@ -1,26 +1,25 @@
 --!strict
 
-const chrono = require("../chrono/types")
-const memory = require("../core_memory/types")
-const state = require("../core_state/types")
+const chrono = require("@chrono/types")
+const core = require("@core/types")
 const tweens = require("./types")
 
-const ExternalScheduler = require("../core_external/ExternalScheduler")
+const ExternalScheduler = require("@core_external/ExternalScheduler")
 const get_delta_time = ExternalScheduler.get_delta_time
 
-const Timer = require("../chrono/Timer")
-const depend = require("../core_graph/depend")
-const evaluate = require("../core_graph/evaluate")
+const Timer = require("@chrono/Timer")
+const depend = require("@core_graph/depend")
+const destroy_node = require("@core_graph/destroy_node")
+const evaluate = require("@core_graph/evaluate")
 const get_tween_alpha = require("./get_tween_alpha")
 const get_tween_duration = require("./get_tween_duration")
-const is_similar = require("../core_state/is_similar")
-const lerp_type = require("../lerp/lerp_type")
-const node_destructor = require("../core_graph/node_destructor")
-const peek = require("../core_state/peek")
+const is_similar = require("@core_state/is_similar")
+const lerp_type = require("@lerp/lerp_type")
+const peek = require("@core_state/peek")
 
 type Self<T> = tweens.Tween<T> & {
-	goal: state.UsedAs<T>,
-	info: state.UsedAs<tweens.TweenInfo>,
+	goal: core.UsedAs<T>,
+	info: core.UsedAs<tweens.TweenInfo>,
 
 	active_start: T,
 	active_finish: T,
@@ -75,7 +74,7 @@ const CLASS_MT = table.freeze({
 	}),
 })
 
-const function Tween<T>(scope: memory.Scope, goal: state.UsedAs<T>, info: state.UsedAs<tweens.TweenInfo>): tweens.Tween<T>
+const function Tween<T>(scope: core.Scope, goal: core.UsedAs<T>, info: core.UsedAs<tweens.TweenInfo>): tweens.Tween<T>
 	const timer = Timer(scope)
 
 	const new_tween: Self<T> = setmetatable({
@@ -97,7 +96,9 @@ const function Tween<T>(scope: memory.Scope, goal: state.UsedAs<T>, info: state.
 		timer = timer,
 	}, CLASS_MT) :: any
 
-	const oldest_task = node_destructor(new_tween)
+	const function oldest_task()
+		destroy_node(new_tween)
+	end
 	new_tween.oldest_task = oldest_task
 	table.insert(scope, oldest_task)
 
