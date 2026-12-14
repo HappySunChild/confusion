@@ -15,4 +15,4 @@ type.nominal = "MotionConstructor"
 
 [exports.members.with_goal]
 source.path = "with_goal.luau"
-type.reference = "WithGoal"
+type.nominal = "WithGoal"
