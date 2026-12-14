@@ -1,0 +1,8 @@
+name = "Roblox: Composition"
+description = "WIP"
+dependencies = ["composition"]
+runtime = "roblox"
+
+[exports.members.compositors]
+source.path = "public_compositors.luau"
+type.nominal = "Compositors"

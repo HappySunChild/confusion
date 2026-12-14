@@ -1,7 +1,7 @@
 name = "Motion"
 description = "Provides a reactive motion primitive for animating values over time."
 author = "HappySunChild (Eli)"
-dependencies = ["core", "chrono"]
+dependencies = ["core", "chrono", "composition"]
 
 
 [exports.types."Motion<T>"]
@@ -11,3 +11,8 @@ nominal = "Motion<T>"
 [exports.members.Motion]
 source.path = "Motion.luau"
 type.nominal = "MotionConstructor"
+
+
+[exports.members.with_goal]
+source.path = "with_goal.luau"
+type.nominal = "WithGoal"

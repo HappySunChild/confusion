@@ -5,6 +5,7 @@ author = "HappySunChild (Eli)"
 repository = "https://github.com/HappySunChild/confusion"
 modules = [
 	"core",
+	"rblx_composition",
 	"rblx_external",
 	"rblx_instances",
 	"rblx_lerp",
@@ -14,6 +15,7 @@ modules = [
 	"chain",
 	"chrono",
 	"colour",
+	"composition",
 	"context",
 	"iter",
 	"iter_for",
@@ -22,5 +24,8 @@ modules = [
 	"motion",
 	"motion_springs",
 	"motion_tweens",
+	"motion_friction",
+	"springs",
+	"tweens",
 	"safe",
 ]

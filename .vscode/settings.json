@@ -2,6 +2,10 @@
 	"material-icon-theme.folders.associations": {
 		"motion_springs": "animation",
 		"motion_tweens": "animation",
+		"motion_friction": "animation",
+		"tweens": "animation",
+		"springs": "animation",
+		"composition": "functions",
 		"lerp": "animation",
 		"keyframes": "animation",
 		"roblox_binds": "roblox",
@@ -17,6 +21,7 @@
 		"rblx_templates": "console",
 		"rblx_lerp": "console",
 		"rblx_stylesheets": "console",
+		"rblx_composition": "console",
 	},
 	"luau-lsp.sourcemap.rojoProjectFile": "dev.project.json",
 	"luau-lsp.platform.type": "roblox",
