@@ -2,10 +2,10 @@
 --!native
 --!optimize 2
 
-const composition = require("../../composition/types")
+const composition = require("@composition/types")
 
-const linear = require("../../composition/spaces/linear")
-const make_composite_space = require("../../composition/make_composite_space")
+const linear_space = require("@composition/spaces/linear")
+const make_composite_space = require("@composition/make_composite_space")
 const quaternion = require("../spaces/quaternion")
 
 const QUATERNION: composition.Compositor<CFrame> = {
@@ -16,10 +16,9 @@ const QUATERNION: composition.Compositor<CFrame> = {
 	compose = function(vec: { number }): CFrame
 		return CFrame.new(vec[1], vec[2], vec[3], vec[4], vec[5], vec[6], vec[7])
 	end,
-	space = make_composite_space({ from = 1, to = 3, space = linear }, { from = 4, to = 7, space = quaternion }),
+	space = make_composite_space({ from = 1, to = 3, space = linear_space }, { from = 4, to = 7, space = quaternion }),
 }
 
 return {
-	linear = QUATERNION,
-	default = QUATERNION,
+	quaternion = QUATERNION,
 }

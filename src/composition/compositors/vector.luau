@@ -46,6 +46,4 @@ return {
 	linear = LINEAR,
 	colour_oklab = COLOUR_SRGB_AS_OKLAB,
 	colour_linear = COLOUR_SRGB_AS_LINEAR,
-
-	default = LINEAR,
 }

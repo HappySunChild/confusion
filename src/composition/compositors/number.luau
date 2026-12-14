@@ -18,5 +18,4 @@ const LINEAR: composition.Compositor<number> = {
 
 return {
 	linear = LINEAR,
-	default = LINEAR,
 }

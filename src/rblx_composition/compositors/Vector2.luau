@@ -2,9 +2,9 @@
 --!native
 --!optimize 2
 
-const composition = require("../../composition/types")
+const composition = require("@composition/types")
 
-const linear = require("../../composition/spaces/linear")
+const linear = require("@composition/spaces/linear")
 
 const LINEAR: composition.Compositor<Vector2> = {
 	decompose = function(raw: Vector2): { number }
@@ -18,5 +18,4 @@ const LINEAR: composition.Compositor<Vector2> = {
 
 return {
 	linear = LINEAR,
-	default = LINEAR,
 }

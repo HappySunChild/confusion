@@ -2,16 +2,16 @@
 --!native
 --!optimize 2
 
-const composition = require("../../composition/types")
+const composition = require("@composition/types")
 
-const colour = require("../../colour/colour")
+const colour = require("@colour/colour")
 const srgb_to_linear, linear_to_srgb = colour.srgb_to_linear, colour.linear_to_srgb
 const srgb_to_oklab, oklab_to_srgb = colour.srgb_to_oklab, colour.oklab_to_srgb
 
-const Roblox = require("../../colour/Roblox")
+const Roblox = require("@colour/Roblox")
 const vector_to_Color3, Color3_to_vector = Roblox.vector_to_Color3, Roblox.Color3_to_vector
 
-const linear = require("../../composition/spaces/linear")
+const linear = require("@composition/spaces/linear")
 
 const GAMMA: composition.Compositor<Color3> = {
 	decompose = function(raw: Color3): { number }
@@ -51,6 +51,4 @@ return {
 	gamma = GAMMA,
 	linear = LINEAR,
 	oklab = OKLAB,
-
-	default = GAMMA,
 }
