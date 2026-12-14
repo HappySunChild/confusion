@@ -39,8 +39,8 @@ def _gen_require_expr_vs(
 def _gen_module_type(module: ConfusionModule, type: ModuleType) -> str:
     if type.literal:
         return type.literal
-    if type.reference:
-        return f"{module.id}.{type.reference}"
+    if type.nominal:
+        return f"{module.id}.{type.nominal}"
     return "unknown"
 
 
