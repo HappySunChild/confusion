@@ -1,7 +1,7 @@
 from pathlib import Path
 
 from packageutils.discovery import discover_available_modules
-from packageutils.generator import generate_package_luau_config_source
+from packageutils.luau_generation import generate_package_luau_config_source
 
 
 def main():

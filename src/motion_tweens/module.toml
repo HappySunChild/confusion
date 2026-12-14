@@ -5,17 +5,17 @@ dependencies = ["core", "lerp", "motion"]
 
 
 [exports.types.TweenInfo]
-reference = "TweenInfo"
+nominal = "TweenInfo"
 
 
 [exports.members.Tween]
 source.path = "Tween.luau"
-type.reference = "TweenConstructor"
+type.nominal = "TweenConstructor"
 
 [exports.members.TweenInfo]
 source.path = "TweenInfo.luau"
-type.reference = "TweenInfoConstructor"
+type.nominal = "TweenInfoConstructor"
 
 [exports.members.easing_styles]
 source.path = "easing_styles.luau"
-type.reference = "EasingStyles"
+type.nominal = "EasingStyles"

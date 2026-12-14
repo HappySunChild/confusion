@@ -5,9 +5,9 @@ dependencies = ["core"]
 
 
 [exports.types."Contextual<T>"]
-reference = "Contextual<T>"
+nominal = "Contextual<T>"
 
 
 [exports.members.Contextual]
 source.path = "Contextual.luau"
-type.reference = "ContextConstructor"
+type.nominal = "ContextConstructor"

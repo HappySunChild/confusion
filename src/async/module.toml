@@ -5,13 +5,13 @@ dependencies = ["core"]
 
 
 [exports.types."Eventual<T>"]
-reference = "Eventual<T>"
+nominal = "Eventual<T>"
 
 
 [exports.members.Eventual]
 source.path = "Eventual.luau"
-type.reference = "EventualConstructor"
+type.nominal = "EventualConstructor"
 
 [exports.members.await]
 source.path = "await.luau"
-type.reference = "Await"
+type.nominal = "Await"

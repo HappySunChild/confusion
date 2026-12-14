@@ -5,9 +5,9 @@ dependencies = ["core", "lerp"]
 
 
 [exports.types."Keyframes<T>"]
-reference = "Keyframes<T>"
+nominal = "Keyframes<T>"
 
 
 [exports.members.Keyframes]
 source.path = "Keyframes.luau"
-type.reference = "KeyframesConstructor"
+type.nominal = "KeyframesConstructor"

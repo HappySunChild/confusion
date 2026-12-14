@@ -5,9 +5,9 @@ dependencies = ["core"]
 
 
 [exports.types.Timer]
-reference = "Timer"
+nominal = "Timer"
 
 
 [exports.members.Timer]
 source.path = "Timer.luau"
-type.reference = "TimerConstructor"
+type.nominal = "TimerConstructor"

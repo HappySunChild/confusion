@@ -6,4 +6,4 @@ dependencies = ["core", "colour", "motion"]
 
 [exports.members.Spring]
 source.path = "Spring.luau"
-type.reference = "SpringConstructor"
+type.nominal = "SpringConstructor"
