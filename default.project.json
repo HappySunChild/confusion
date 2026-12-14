@@ -1,9 +1,6 @@
 {
-	"name": "confusion-package",
+	"name": "package",
 	"tree": {
 		"$path": "rojo/confusion"
-	},
-	"globIgnorePaths": [
-		"**/module.json"
-	]
+	}
 }
