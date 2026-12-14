@@ -50,7 +50,7 @@ export type StateNode<T> = {
 
 export type UsedAs<T> = StateNode<T> | T
 export type Use = <T>(UsedAs<T>) -> T
-export type Flatten = <T>(use: Use, x: UsedAs<T>) -> T
+export type Flatten = <T>(use: Use, x: UsedAs<any>) -> T
 
 --- A state object whose value can be set by the user at any time.
 export type Value<T> = {
