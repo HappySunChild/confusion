@@ -6,12 +6,12 @@ dependencies = ["core", "iter"]
 
 [exports.members.ForPairs]
 source.path = "ForPairs.luau"
-type.reference = "ForPairsConstructor"
+type.nominal = "ForPairsConstructor"
 
 [exports.members.ForKeys]
 source.path = "ForKeys.luau"
-type.reference = "ForKeysConstructor"
+type.nominal = "ForKeysConstructor"
 
 [exports.members.ForValues]
 source.path = "ForValues.luau"
-type.reference = "ForValuesConstructor"
+type.nominal = "ForValuesConstructor"

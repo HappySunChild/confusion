@@ -15,7 +15,7 @@ class ModuleValueSource(BaseModel):
 
 
 class ModuleType(BaseModel):
-    reference: str | None = None
+    nominal: str | None = None
     literal: str | None = None
 
 

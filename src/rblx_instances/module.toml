@@ -6,19 +6,19 @@ dependencies = ["core"]
 
 
 [exports.types."SpecialKey<T = string>"]
-reference = "SpecialKey<T>"
+nominal = "SpecialKey<T>"
 
 [exports.types.Child]
-reference = "Child"
+nominal = "Child"
 
 
 [exports.members.New]
 source.path = "New.luau"
-type.reference = "NewConstructor"
+type.nominal = "NewConstructor"
 
 [exports.members.Hydrate]
 source.path = "Hydrate.luau"
-type.reference = "HydrateConstructor"
+type.nominal = "HydrateConstructor"
 
 [exports.members.AttributeChange]
 source.path = "keys/AttributeChange.luau"
@@ -30,11 +30,11 @@ type.literal = "(attribute: string) -> SpecialKey<\"AttributeOut\">"
 
 [exports.members.Attributes]
 source.path = "keys/Attributes.luau"
-type.reference = "SpecialKey<\"Attributes\">"
+type.nominal = "SpecialKey<\"Attributes\">"
 
 [exports.members.Children]
 source.path = "keys/Children.luau"
-type.reference = "SpecialKey<\"Children\">"
+type.nominal = "SpecialKey<\"Children\">"
 
 [exports.members.OnChange]
 source.path = "keys/OnChange.luau"
@@ -50,8 +50,8 @@ type.literal = "(property: string) -> SpecialKey<\"Out\">"
 
 [exports.members.Refs]
 source.path = "keys/Refs.luau"
-type.reference = "SpecialKey<\"Refs\">"
+type.nominal = "SpecialKey<\"Refs\">"
 
 [exports.members.Tags]
 source.path = "keys/Tags.luau"
-type.reference = "SpecialKey<\"Tags\">"
+type.nominal = "SpecialKey<\"Tags\">"

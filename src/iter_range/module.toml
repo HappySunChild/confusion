@@ -6,4 +6,4 @@ dependencies = ["core", "iter"]
 
 [exports.members.ForRange]
 source.path = "ForRange.luau"
-type.reference = "ForRangeConstructor"
+type.nominal = "ForRangeConstructor"

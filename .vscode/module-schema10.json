@@ -91,7 +91,7 @@
                 {
                     "type": "object",
                     "properties": {
-                        "reference": {
+                        "nominal": {
                             "description": "The non-qualified name of the type from the module to export. Ex: `SomeType` instead of `module.SomeType`",
                             "type": [
                                 "string",
@@ -100,7 +100,7 @@
                         }
                     },
                     "required": [
-                        "reference"
+                        "nominal"
                     ]
                 },
                 {

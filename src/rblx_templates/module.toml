@@ -7,8 +7,8 @@ dependencies = ["core", "rblx_instances"]
 
 [exports.members.FromTemplate]
 source.path = "FromTemplate.luau"
-type.reference = "FromTemplateConstructor"
+type.nominal = "FromTemplateConstructor"
 
 [exports.members.QueryDescendants]
 source.path = "QueryDescendants.luau"
-type.reference = "QueryDescendants"
+type.nominal = "QueryDescendants"

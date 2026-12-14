@@ -5,9 +5,9 @@ dependencies = ["core", "iter_for", "motion_tweens", "motion_springs"]
 
 
 [exports.types."Chain<S, T = unknown>"]
-reference = "Chain<T, S>"
+nominal = "Chain<T, S>"
 
 
 [exports.members.Chain]
 source.path = "Chain.luau"
-type.reference = "ChainConstructor"
+type.nominal = "ChainConstructor"

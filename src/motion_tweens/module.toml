@@ -5,17 +5,17 @@ dependencies = ["core", "lerp", "motion"]
 
 
 [exports.types.DifferentialTweenInfo]
-reference = "DifferentialTweenInfo"
+nominal = "DifferentialTweenInfo"
 
 
 [exports.members.differential_easing_styles]
 source.path = "differential_easing_styles.luau"
-type.reference = "differential_easing_styles"
+type.nominal = "differential_easing_styles"
 
 [exports.members.DifferentialTweenInfo]
 source.path = "DifferentialTweenInfo.luau"
-type.reference = "DifferentialTweenInfo"
+type.nominal = "DifferentialTweenInfo"
 
 [exports.members.tween_mover]
 source.path = "tween_mover.luau"
-type.reference = "TweenMover"
+type.nominal = "TweenMover"

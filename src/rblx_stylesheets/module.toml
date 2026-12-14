@@ -7,11 +7,11 @@ dependencies = ["core", "rblx_instances"]
 
 [exports.members.StyleSheet]
 source.path = "StyleSheet.luau"
-type.reference = "StyleSheetConstructor"
+type.nominal = "StyleSheetConstructor"
 
 [exports.members.StyleRule]
 source.path = "StyleRule.luau"
-type.reference = "StyleRuleConstructor"
+type.nominal = "StyleRuleConstructor"
 
 [exports.members.StyleSheetDerives]
 source.path = "keys/StyleSheetDerives.luau"

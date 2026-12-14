@@ -5,12 +5,12 @@ dependencies = ["core", "chrono"]
 
 
 [exports.types."Motion<T>"]
-reference = "Motion<T>"
+nominal = "Motion<T>"
 
 
 [exports.members.Motion]
 source.path = "Motion.luau"
-type.reference = "MotionConstructor"
+type.nominal = "MotionConstructor"
 
 
 [exports.members.with_goal]

@@ -13,73 +13,73 @@ core_state = "state"
 # Graph
 
 [exports.types.GraphNode]
-reference = "GraphNode"
+nominal = "GraphNode"
 
 
 [exports.members.observe]
 source.path = "graph/observe.luau"
-type.reference = "Observe"
+type.nominal = "Observe"
 
 [exports.members.observe_immediate]
 source.path = "graph/observe_immediate.luau"
-type.reference = "Observe"
+type.nominal = "Observe"
 
 # Memory
 
 [exports.types."Scope<T = Confusion>"]
-reference = "Scope<T>"
+nominal = "Scope<T>"
 
 
 [exports.members.scoped]
 source.path = "memory/scoped.luau"
-type.reference = "Scoped"
+type.nominal = "Scoped"
 
 [exports.members.derive_scope]
 source.path = "memory/derive_scope.luau"
-type.reference = "Scoped"
+type.nominal = "Scoped"
 
 [exports.members.inner_scope]
 source.path = "memory/inner_scope.luau"
-type.reference = "Scoped"
+type.nominal = "Scoped"
 
 [exports.members.cleanup]
 source.path = "memory/cleanup.luau"
-type.reference = "Cleanup"
+type.nominal = "Cleanup"
 
 [exports.members.insert]
 source.path = "memory/insert.luau"
-type.reference = "Insert"
+type.nominal = "Insert"
 
 # State
 
 [exports.types."StateNode<T>"]
-reference = "StateNode<T>"
+nominal = "StateNode<T>"
 
 [exports.types."UsedAs<T>"]
-reference = "UsedAs<T>"
+nominal = "UsedAs<T>"
 
 [exports.types."Value<T>"]
-reference = "Value<T>"
+nominal = "Value<T>"
 
 [exports.types."Computed<T>"]
-reference = "Computed<T>"
+nominal = "Computed<T>"
 
 [exports.types.Use]
-reference = "Use"
+nominal = "Use"
 
 
 [exports.members.Computed]
 source.path = "state/Computed.luau"
-type.reference = "ComputedConstructor"
+type.nominal = "ComputedConstructor"
 
 [exports.members.Value]
 source.path = "state/Value.luau"
-type.reference = "ValueConstructor"
+type.nominal = "ValueConstructor"
 
 [exports.members.peek]
 source.path = "state/peek.luau"
-type.reference = "Use"
+type.nominal = "Use"
 
 [exports.members.flatten]
 source.path = "state/flatten.luau"
-type.reference = "Flatten"
+type.nominal = "Flatten"

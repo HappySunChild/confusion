@@ -6,4 +6,4 @@ dependencies = ["core", "colour", "motion"]
 
 [exports.members.spring_mover]
 source.path = "spring_mover.luau"
-type.reference = "SpringMover"
+type.nominal = "SpringMover"
