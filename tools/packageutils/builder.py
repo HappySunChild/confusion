@@ -18,9 +18,9 @@ LOGGER = logging.getLogger(__name__)
 def build_package(
     selection: dict[str, ConfusionModule],
     output_dir: Path,
-    package_name: str = "confusion",
-    author: str = "HappySunChild (Eli)",
-    repository: str = "https://github.com/HappySunChild/confusion",
+    package_name: str,
+    author: str,
+    repository: str,
     *,
     overwrite: bool = False,
     include_mirror_warning: bool = True,
