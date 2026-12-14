@@ -4,7 +4,7 @@
 		"motion_tweens": "animation",
 		"motion_friction": "animation",
 		"tweens": "animation",
-		"spring": "animation",
+		"springs": "animation",
 		"composition": "functions",
 		"lerp": "animation",
 		"keyframes": "animation",
