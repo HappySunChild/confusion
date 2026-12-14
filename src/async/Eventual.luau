@@ -12,7 +12,6 @@ const schedule_task_immediate = ExternalScheduler.schedule_task_immediate
 const ExternalLogger = require("@core_external/ExternalLogger")
 const log_error_nonfatal = ExternalLogger.log_error_nonfatal
 
-const cast_to_state = require("@core_state/cast_to_state")
 const change = require("@core_graph/change")
 const cleanup = require("@core_memory/cleanup")
 const depend = require("@core_graph/depend")
@@ -20,6 +19,7 @@ const derive_scope = require("@core_memory/derive_scope")
 const destroy_node = require("@core_graph/destroy_node")
 const evaluate = require("@core_graph/evaluate")
 const is_similar = require("@core_state/is_similar")
+const is_state = require("@core_state/is_state")
 const parse_error = require("@core_logging/parse_error")
 const peek = require("@core_state/peek")
 
@@ -63,7 +63,7 @@ const function generate_eventual_callbacks<T, S>(eventual: Self<T, S>): (core.Us
 	const session_used = eventual.session_used
 
 	const function use(target: core.UsedAs<any>) -- using any to silence the nonsensical type error
-		if cast_to_state(target) ~= nil then
+		if is_state(target) then
 			depend(eventual, target)
 
 			session_used[target] = true

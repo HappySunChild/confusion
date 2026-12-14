@@ -9,8 +9,8 @@ const nicknames = require("@core_logging/nicknames")
 
 const check_lifetime = require("@core_memory/check_lifetime")
 
-const cast_to_graph = require("./cast_to_graph")
 const evaluate = require("./evaluate")
+const is_graph = require("./is_graph")
 
 const function observe_lifetime_formatter(_, b: unknown): { case_description: string, subject_description: string }
 	return {
@@ -26,7 +26,7 @@ end
 	Returns a disconnect function that removes the observer callback from the node.
 ]]
 const function observe(scope: core.Scope, subject: any, callback: () -> ()): (() -> ())?
-	if cast_to_graph(subject) == nil then
+	if not is_graph(subject) then
 		return nil
 	end
 

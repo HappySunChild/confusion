@@ -5,7 +5,7 @@
 const core = require("@core/types")
 const rblx_instances = require("@rblx_instances/types")
 
-const cast_to_state = require("@core_state/cast_to_state")
+const is_state = require("@core_state/is_state")
 const observe = require("@core_graph/observe")
 const peek = require("@core_state/peek")
 
@@ -17,7 +17,7 @@ return {
 		for property, value in properties do
 			apply_to:SetProperty(property, peek(value))
 
-			if cast_to_state(value) ~= nil then
+			if is_state(value) then
 				observe(scope, value, function()
 					apply_to:SetProperty(property)
 				end)

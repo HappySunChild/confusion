@@ -7,9 +7,9 @@ const core = require("../types")
 const ExternalLogger = require("@core_external/ExternalLogger")
 const log_error = ExternalLogger.log_error
 
-const cast_to_graph = require("./cast_to_graph")
 const check_lifetime = require("@core_memory/check_lifetime")
 const evaluate = require("./evaluate")
+const is_graph = require("./is_graph")
 const name_of = require("@core_logging/name_of")
 
 const function depend_lifetime_formatter(
@@ -26,7 +26,7 @@ end
 	Forms a dependency on a graph object.
 ]]
 const function depend(user: core.GraphNode, dependency: any?)
-	if cast_to_graph(dependency) == nil then
+	if not is_graph(dependency) then
 		return
 	end
 
