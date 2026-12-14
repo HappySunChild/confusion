@@ -34,8 +34,8 @@ export type MotionConstructor = <T>(
 export type WithGoal = <T>(
 	scope: core.Scope,
 	transition: Transition,
-	goal: core.UsedAs<T>,
-	compositor: composition.Compositor<T>
+	compositor: composition.Compositor<T>,
+	goal: core.UsedAs<T>
 ) -> core.Computed<T>
 
 return nil

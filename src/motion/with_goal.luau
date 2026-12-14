@@ -7,8 +7,8 @@ const Computed = require("@core_state/Computed")
 const function with_goal<T>(
 	scope: core.Scope,
 	transition: motion.Transition,
-	goal: core.UsedAs<T>,
-	compositor: composition.Compositor<T>
+	compositor: composition.Compositor<T>,
+	goal: core.UsedAs<T>
 ): core.Computed<motion.Mover>
 	const decompose, space = compositor.decompose, compositor.space
 
