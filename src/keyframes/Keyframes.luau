@@ -18,7 +18,7 @@ type Self<T> = {
 
 const CLASS_MT = table.freeze({
 	__index = table.freeze({
-		type = "core",
+		type = "state",
 		kind = "Keyframes",
 		timeliness = "lazy",
 

@@ -32,7 +32,7 @@ type Self<S, IK, IV, OK, OV> = iter_for.ComputedPair<IK, IV, OK, OV> & {
 
 const CLASS_MT = table.freeze({
 	__index = table.freeze({
-		type = "core",
+		type = "state",
 		kind = "ComputedPair",
 
 		evaluate = function<S, IK, IV, OK, OV>(self: Self<S, IK, IV, OK, OV>)

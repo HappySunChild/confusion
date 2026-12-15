@@ -23,7 +23,7 @@ type Self<T, S> = {
 
 const CLASS_MT = table.freeze({
 	__index = table.freeze({
-		type = "core",
+		type = "state",
 		kind = "RangePair",
 		timeliness = "lazy",
 

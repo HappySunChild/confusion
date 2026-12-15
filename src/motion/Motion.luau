@@ -59,7 +59,7 @@ end
 
 const CLASS_MT = table.freeze({
 	__index = table.freeze({
-		type = "core",
+		type = "state",
 		kind = "Motion",
 		timeliness = "eager",
 
